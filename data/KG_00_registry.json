@@ -1,0 +1,405 @@
+{
+ "version": "1.0",
+ "series": "제조 AX 연구실",
+ "updated": "2026-12-04",
+ "domain": "ax",
+ "ids": {
+  "lab:topic/axlab-ch01": {
+   "ko": "오리엔테이션",
+   "en": "Orientation: the 160-hour map of a shop-floor AX instructor",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:topic/manufacturing-ax": {
+   "ko": "제조 AX",
+   "en": "manufacturing AI transformation",
+   "type": "Area",
+   "pages": [
+    "axlab_ch01",
+    "axlab_ch02",
+    "axlab_ch05",
+    "axlab_ch06"
+   ]
+  },
+  "lab:concept/course-structure-160-hours": {
+   "ko": "과정 구조",
+   "en": "course structure 160 hours",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:concept/time-reduction-rate": {
+   "ko": "시간 절감률",
+   "en": "time reduction rate",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:concept/tool-knowledge-field-knowledge-quadrant": {
+   "ko": "현장형 강사 사분면",
+   "en": "tool knowledge field knowledge quadrant",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:concept/shop-floor-issue-diagnosis": {
+   "ko": "현장 이슈 진단",
+   "en": "shop floor issue diagnosis",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:term/harness": {
+   "ko": "하네스",
+   "en": "harness",
+   "type": "Term",
+   "pages": [
+    "axlab_ch01",
+    "axlab_ch06"
+   ]
+  },
+  "lab:term/time-reduction-rate": {
+   "ko": "절감률",
+   "en": "time reduction rate",
+   "type": "Term",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:term/de-identification": {
+   "ko": "비식별화",
+   "en": "de identification",
+   "type": "Term",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:work/a01": {
+   "ko": "A01 오리엔테이션 — AI 활용 제조현장 AX 실무 전문강사 양성과정",
+   "en": "A01 오리엔테이션 — AI 활용 제조현장 AX 실무 전문강사 양성과정",
+   "type": "Work",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:work/notion": {
+   "ko": "AI 활용 제조현장 AX 실무 전문강사 양성과정 : 온라인 (노션 강좌 안내)",
+   "en": "AI 활용 제조현장 AX 실무 전문강사 양성과정 : 온라인 (노션 강좌 안내)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch01",
+    "axlab_ch02"
+   ]
+  },
+  "lab:method/axlab_ch01-fly": {
+   "ko": "운영보고서 (주 5회 · 60→15분)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:method/axlab_ch01-robo": {
+   "ko": "SOP (월 2회 · 90→30분)",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch01"
+   ]
+  },
+  "lab:topic/axlab-ch02": {
+   "ko": "인공지능 모델 vs 딥러닝",
+   "en": "AI, machine learning, deep learning and generative AI: one map",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:concept/rule-based-vs-learning-based": {
+   "ko": "규칙 기반과 학습 기반",
+   "en": "rule based vs learning based",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:concept/ai-nesting-map": {
+   "ko": "AI 포함관계",
+   "en": "AI nesting map",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:concept/data-feature-label-training-model-inference": {
+   "ko": "데이터·특징·라벨·학습·모델·추론",
+   "en": "data feature label training model inference",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:concept/discriminative-vs-generative": {
+   "ko": "판별형과 생성형",
+   "en": "discriminative vs generative",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:term/feature": {
+   "ko": "특징",
+   "en": "feature",
+   "type": "Term",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:term/label": {
+   "ko": "라벨",
+   "en": "label",
+   "type": "Term",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:term/inference": {
+   "ko": "추론",
+   "en": "inference",
+   "type": "Term",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:term/nesting": {
+   "ko": "포함관계",
+   "en": "nesting",
+   "type": "Term",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:work/md01": {
+   "ko": "머신러닝과 딥러닝 MD-1 「AI 지도 그리기 — 네 개의 이름, 하나의 지도」",
+   "en": "머신러닝과 딥러닝 MD-1 「AI 지도 그리기 — 네 개의 이름, 하나의 지도」",
+   "type": "Work",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:method/axlab_ch02-fly": {
+   "ko": "규칙 기반 (길이 + 비늘 색 조건)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:method/axlab_ch02-robo": {
+   "ko": "학습 기반 (예시 수천 장)",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch02"
+   ]
+  },
+  "lab:topic/axlab-ch05": {
+   "ko": "AX 프로젝트 실패 이유",
+   "en": "Why AX projects fail: structure before tools",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:concept/failed-ax-adoption-case": {
+   "ko": "AX 도입 실패 사례",
+   "en": "failed AX adoption case",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:concept/five-diagnoses-of-ax-failure": {
+   "ko": "실패의 다섯 가지 진단",
+   "en": "five diagnoses of AX failure",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:concept/ax-prescriptions": {
+   "ko": "AX 처방",
+   "en": "AX prescriptions",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:concept/harness-prompt-and-expert-review": {
+   "ko": "하네스와 전문가 검토",
+   "en": "harness prompt and expert review",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:term/pilot": {
+   "ko": "파일럿",
+   "en": "pilot",
+   "type": "Term",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:term/quality-gate": {
+   "ko": "품질 게이트",
+   "en": "quality gate",
+   "type": "Term",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:term/lel": {
+   "ko": "LEL",
+   "en": "lel",
+   "type": "Term",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:work/fde": {
+   "ko": "어느 병원의 FDE, 1년의 기록 — 현장형 AX 전문강사 교육 영상 자료(허구 사례)",
+   "en": "어느 병원의 FDE, 1년의 기록 — 현장형 AX 전문강사 교육 영상 자료(허구 사례)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:work/notion5": {
+   "ko": "05 챕터 : AX 프로젝트 실패 이유 — 작업 안전 FAQ 프롬프트 도출 과정 예시 노트",
+   "en": "05 챕터 : AX 프로젝트 실패 이유 — 작업 안전 FAQ 프롬프트 도출 과정 예시 노트",
+   "type": "Work",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:method/axlab_ch05-fly": {
+   "ko": "숫자·권한 먼저 (목표 한 줄 → 권한 문서 → 4주 파일럿 → 기록)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:method/axlab_ch05-robo": {
+   "ko": "최신 도구와 전문가 먼저 (최고 성능 도구 + FDE 채용)",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch05"
+   ]
+  },
+  "lab:topic/axlab-ch06": {
+   "ko": "하네스 엔지니어링 ① 경영환경 분석",
+   "en": "Harness engineering 1: from rough prompt to reusable skill",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:concept/rough-prompt-and-three-axis-feedback": {
+   "ko": "러프 지시와 피드백 3축",
+   "en": "rough prompt and three axis feedback",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:concept/four-elements-and-skill-saving": {
+   "ko": "개선 4요소와 스킬 저장",
+   "en": "four elements and skill saving",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:concept/pareto-analysis": {
+   "ko": "파레토 분석",
+   "en": "pareto analysis",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:concept/business-environment-briefing-harness": {
+   "ko": "경영환경 분석 하네스",
+   "en": "business environment briefing harness",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:term/pareto-analysis": {
+   "ko": "파레토",
+   "en": "pareto analysis",
+   "type": "Term",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:term/stratification": {
+   "ko": "층별",
+   "en": "stratification",
+   "type": "Term",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:term/trigger": {
+   "ko": "트리거",
+   "en": "trigger",
+   "type": "Term",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:work/h5": {
+   "ko": "프롬프트 생성 실습 — 러프 지시에서 원샷 프롬프팅까지 (제조 6직무 실습 워크북)",
+   "en": "프롬프트 생성 실습 — 러프 지시에서 원샷 프롬프팅까지 (제조 6직무 실습 워크북)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:work/notion6": {
+   "ko": "06 챕터 : 하네스 엔지니어링 ① 경영환경 분석 (노션)",
+   "en": "06 챕터 : 하네스 엔지니어링 ① 경영환경 분석 (노션)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:method/axlab_ch06-fly": {
+   "ko": "라인A 스크래치 집중 개선 (대상 22개, 절반 줄이기)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch06"
+   ]
+  },
+  "lab:method/axlab_ch06-robo": {
+   "ko": "전 라인·전 유형 일괄 교육 (대상 55개, 10% 줄이기)",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch06"
+   ]
+  }
+ }
+}
