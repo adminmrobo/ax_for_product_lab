@@ -145,7 +145,7 @@ cov = stage3d('practice', '흰 바닥 위에 파레토 불량 공장·하네스 
               '<b>실전 연습장</b> · 무대를 누르면 그 장면으로', SERIES + ' · 마지막 장', (('doc', 'front'), ('asst', 'smile'), ('fly', 'point'), ('robo', 'coin')))
 body = ('<nav class="top"><a class="brand" href="../index.html"><span class="hex">★</span>%s</a><div class="links"><a href="#pareto">파레토 불량 공장</a><a href="#harness">하네스 점검실</a><a href="#docs">문서 자동화</a><a href="../index.html">연구실 지도</a></div></nav>%s'
         '<main id="top"><header class="hero"><div class="wrap"><div class="kicker">마지막 장 · 실전 연습장</div><h1>실전 연습장<br><span style="font-size:.55em;color:#5b6874">세 개의 무대를 직접 운영해 보기</span></h1>'
-        '<p>해설이 열린 챕터 1·2·5·6에서 배운 것을 가상 현장에서 씁니다. 장면마다 <b>초록</b>은 바꿀 수 없는 환경 조건, <b>파랑</b>은 여러분의 결정입니다. 버튼과 손잡이를 움직이면 성적표와 네 캐릭터의 말이 바뀌고, 미션은 조작한 뒤에만 판정합니다. 주소 끝에 <code>#harness</code>처럼 장면 이름을 붙이면 그 장면이 바로 열립니다.</p>'
+        '<p>해설이 열린 챕터 1~8에서 배운 것을 가상 현장에서 씁니다. 장면마다 <b>초록</b>은 바꿀 수 없는 환경 조건, <b>파랑</b>은 여러분의 결정입니다. 버튼과 손잡이를 움직이면 성적표와 네 캐릭터의 말이 바뀌고, 미션은 조작한 뒤에만 판정합니다. 주소 끝에 <code>#harness</code>처럼 장면 이름을 붙이면 그 장면이 바로 열립니다.</p>'
         '<div class="talk">%s%s</div></div></header><div class="wrap">%s</div>%s'
         '<section class="level"><div class="wrap"><div class="slotbox"><h2>세 장면이 함께 묻는 질문</h2><p>파레토 공장의 수량·건수, 하네스 점검실의 조건 수, 문서 자동화의 횟수와 검토 시간 — 세 장면 모두 “숫자 하나가 좋아 보여도 <b>무엇을 기준으로 쟀는지</b> 밝히지 않으면 결론이 뒤집힌다”는 같은 질문을 던집니다. 여러분이 동료에게 이 결과를 가르친다면, 어떤 기준을 먼저 말하겠습니까?</p>'
         '<p style="font-size:14px;color:#5b6874">모형의 한계: 불량 데이터는 노션 챕터 6 실습 데이터, 문서 전·후 시간은 A01 교안 값이고, 집중 개선 효과 50%%·하네스 채점 가중치·월 횟수는 설명용 예시입니다. 숫자는 교육용이며 경영 판단의 권고가 아닙니다. 기록은 이 탭에만 있고 저장되지 않습니다.</p></div></div></section></main>') % (

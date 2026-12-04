@@ -19,8 +19,12 @@
    "pages": [
     "axlab_ch01",
     "axlab_ch02",
+    "axlab_ch03",
+    "axlab_ch04",
     "axlab_ch05",
-    "axlab_ch06"
+    "axlab_ch06",
+    "axlab_ch07",
+    "axlab_ch08"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -207,6 +211,223 @@
    "type": "Method",
    "pages": [
     "axlab_ch02"
+   ]
+  },
+  "lab:topic/axlab-ch03": {
+   "ko": "중간점검 ① 생성형 AI는 어떻게 말을 만드나",
+   "en": "Checkpoint 1: how generative AI builds a sentence",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:concept/tokenization": {
+   "ko": "토큰화",
+   "en": "tokenization",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:concept/embedding": {
+   "ko": "임베딩",
+   "en": "embedding",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:concept/next-token-prediction": {
+   "ko": "다음 토큰 예측",
+   "en": "next token prediction",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:concept/output-format-forcing": {
+   "ko": "출력 형식 강제",
+   "en": "output format forcing",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:term/token": {
+   "ko": "토큰",
+   "en": "token",
+   "type": "Term",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:term/embedding": {
+   "ko": "임베딩",
+   "en": "embedding",
+   "type": "Term",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:term/probability-distribution": {
+   "ko": "확률 분포",
+   "en": "probability distribution",
+   "type": "Term",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:term/not-recorded-tag": {
+   "ko": "미기재",
+   "en": "not recorded tag",
+   "type": "Term",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:work/md0401": {
+   "ko": "생성형 AI는 어떻게 만들어내는가 — 언어의 숫자화부터 어텐션까지 (MD 4-01)",
+   "en": "생성형 AI는 어떻게 만들어내는가 — 언어의 숫자화부터 어텐션까지 (MD 4-01)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:work/md0402": {
+   "ko": "환각 특집 — 왜 AI는 사실이 아니라 관련된 말을 하는가 (MD 4-02)",
+   "en": "환각 특집 — 왜 AI는 사실이 아니라 관련된 말을 하는가 (MD 4-02)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch03",
+    "axlab_ch08"
+   ]
+  },
+  "lab:method/axlab_ch03-fly": {
+   "ko": "구조 ①②③ + 서문 금지 + [미기재] 규칙",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:method/axlab_ch03-robo": {
+   "ko": "“생산일보 잘 써 줘” 한 줄",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch03"
+   ]
+  },
+  "lab:topic/axlab-ch04": {
+   "ko": "프롬프트 양산 제작 방법",
+   "en": "Prompt mass production: template, generate, select, measure",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:concept/templating-and-variables": {
+   "ko": "템플릿화와 변수화",
+   "en": "templating and variables",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:concept/candidate-generation": {
+   "ko": "후보군 대량 생성",
+   "en": "candidate generation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:concept/weighted-scoring": {
+   "ko": "5축 평가와 가중치",
+   "en": "weighted scoring",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:concept/before-after-evaluation": {
+   "ko": "Before/After 기대효과 평가",
+   "en": "before after evaluation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:term/prompt-template": {
+   "ko": "템플릿",
+   "en": "prompt template",
+   "type": "Term",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:term/verification-clause": {
+   "ko": "검증 조항",
+   "en": "verification clause",
+   "type": "Term",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:term/weight": {
+   "ko": "가중치",
+   "en": "weight",
+   "type": "Term",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:term/saving-rate": {
+   "ko": "절감률",
+   "en": "saving rate",
+   "type": "Term",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:work/p1": {
+   "ko": "프롬프트 양산 제작 방법 1회차 — 프롬프트 템플릿화와 변수 (MD 4-03)",
+   "en": "프롬프트 양산 제작 방법 1회차 — 프롬프트 템플릿화와 변수 (MD 4-03)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:work/p2": {
+   "ko": "프롬프트 양산 제작 방법 2회차 — 후보군 대량 생성과 선별",
+   "en": "프롬프트 양산 제작 방법 2회차 — 후보군 대량 생성과 선별",
+   "type": "Work",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:work/p3": {
+   "ko": "프롬프트 양산 제작 방법 3회차 — 종합 실습과 기대효과 평가",
+   "en": "프롬프트 양산 제작 방법 3회차 — 종합 실습과 기대효과 평가",
+   "type": "Work",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:method/axlab_ch04-fly": {
+   "ko": "후보 5개 생성 + 5축 점수표",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch04"
+   ]
+  },
+  "lab:method/axlab_ch04-robo": {
+   "ko": "후보 100개 생성 + 훑어보고 고르기",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch04"
    ]
   },
   "lab:topic/axlab-ch05": {
@@ -399,6 +620,198 @@
    "type": "Method",
    "pages": [
     "axlab_ch06"
+   ]
+  },
+  "lab:topic/axlab-ch07": {
+   "ko": "하네스 엔지니어링 ② 뉴스 수집·구조화",
+   "en": "Harness engineering 2: collecting and structuring news",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:concept/workflow-design": {
+   "ko": "워크플로 설계",
+   "en": "workflow design",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:concept/structured-prompt": {
+   "ko": "구조화 프롬프트",
+   "en": "structured prompt",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:concept/news-funnel": {
+   "ko": "뉴스 정제 깔때기",
+   "en": "news funnel",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:concept/fresh-session-and-claim-check": {
+   "ko": "새 대화창 실행과 주장 검증",
+   "en": "fresh session and claim check",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:term/workflow": {
+   "ko": "워크플로",
+   "en": "workflow",
+   "type": "Term",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:term/scr-structure": {
+   "ko": "SCR",
+   "en": "scr structure",
+   "type": "Term",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:term/output-schema": {
+   "ko": "OUTPUT SCHEMA",
+   "en": "output schema",
+   "type": "Term",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:term/cbam": {
+   "ko": "CBAM",
+   "en": "cbam",
+   "type": "Term",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:work/notion7": {
+   "ko": "07 챕터 : 하네스 엔지니어링 ② 뉴스 수집·구조화 (노션 실습)",
+   "en": "07 챕터 : 하네스 엔지니어링 ② 뉴스 수집·구조화 (노션 실습)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:method/axlab_ch07-fly": {
+   "ko": "검색식 고정 + 표 먼저 + 결론마다 표 번호",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:method/axlab_ch07-robo": {
+   "ko": "기사 300건 통째로 넣고 “요약해 줘”",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch07"
+   ]
+  },
+  "lab:topic/axlab-ch08": {
+   "ko": "하네스 엔지니어링 ③ 할루시네이션 제거",
+   "en": "Harness engineering 3: reducing hallucination",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:concept/cause-of-hallucination": {
+   "ko": "환각의 원인",
+   "en": "cause of hallucination",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:concept/attention-dilution-and-context-window": {
+   "ko": "주의 희석과 문맥창",
+   "en": "attention dilution and context window",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:concept/source-pinning-and-versioning": {
+   "ko": "출처 고정과 버전 관리",
+   "en": "source pinning and versioning",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:concept/four-principles-against-hallucination": {
+   "ko": "환각 대응 4원칙",
+   "en": "four principles against hallucination",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:term/hallucination": {
+   "ko": "할루시네이션",
+   "en": "hallucination",
+   "type": "Term",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:term/attention": {
+   "ko": "어텐션",
+   "en": "attention",
+   "type": "Term",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:term/context-window": {
+   "ko": "문맥창",
+   "en": "context window",
+   "type": "Term",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:term/needs-check-tag": {
+   "ko": "확인필요",
+   "en": "needs check tag",
+   "type": "Term",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:work/notion8": {
+   "ko": "08 챕터 : 하네스 엔지니어링 ③ 할루시네이션 제거 (노션 실습)",
+   "en": "08 챕터 : 하네스 엔지니어링 ③ 할루시네이션 제거 (노션 실습)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:method/axlab_ch08-fly": {
+   "ko": "4원칙 + [확인필요] 태그 강제",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch08"
+   ]
+  },
+  "lab:method/axlab_ch08-robo": {
+   "ko": "“정확하게, 환각 없이 답해!” 강조",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch08"
    ]
   }
  }

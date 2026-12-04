@@ -13,7 +13,7 @@
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 연구실 지도 — 3D 35챕터 캠퍼스, 강좌 안내, 챕터 지도, 원자료 점검 |
-| `chapters/ch01~ch34_*.html` | 해설이 열린 챕터 1·2·5·6과, 계획을 담은 준비 중 챕터 30개 (34·35는 한 페이지) |
+| `chapters/ch01~ch34_*.html` | 해설이 열린 챕터 1~8과, 계획을 담은 준비 중 챕터 26개 (34·35는 한 페이지) |
 | `practice/index.html` | 마지막 장 · 실전 연습장 — 파레토 불량 공장, 하네스 점검실, 문서 자동화 계산기 |
 | `assets/sf3d.js`, `assets/scenes.js` | three.js 3D 무대와 챕터별 장면 |
 | `assets/vendor/three/` | three.js 0.170 (MIT) 로컬 사본 |

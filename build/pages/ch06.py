@@ -123,7 +123,7 @@ outro=[('doc', 'verdict', '오늘 만든 스킬 카드가 첫 자산입니다. �
        ('fly', 'coffee', 'AI가 “상위 2개가 80%”라고 하면 직접 더해 봐. 오늘은 63.6%였어.'),
        ('robo', 'cry', '전 공장 교육이 질 줄이야… 집중이 이렇게 세다니.'),
        ('x3', 'joy', '저는 검색 주소 만드는 버튼이 제일 좋았어요!')],
-next_note='<p class="recap"><b>다음 —</b> 챕터 7(뉴스 수집·구조화)은 준비 중입니다. 오늘 배운 것을 <a href="../practice/index.html#pareto">실전 연습장 ① 파레토 불량 공장</a>과 <a href="../practice/index.html#harness">② 하네스 점검실</a>에서 미션으로 풀어 보세요.</p>',
+next_note='<p class="recap"><b>다음 —</b> <a href="ch07_harness2_news.html">챕터 7 뉴스 수집·구조화</a>에서 이 하네스를 일곱 단계 워크플로로 키웁니다. 오늘 배운 것을 <a href="../practice/index.html#pareto">실전 연습장 ① 파레토 불량 공장</a>과 <a href="../practice/index.html#harness">② 하네스 점검실</a>에서 미션으로 풀어 보세요.</p>',
 gloss={'하네스': ('하네스', '용어', 'AI에게 일을 맡길 때 역할·맥락·제약·출력형식·검증을 묶어 고정한 틀.', 'harness', 's2'),
        '파레토': ('파레토 분석', '용어', '원인을 많은 순서로 늘어놓고 누적 비율을 그려, 전체의 대부분을 차지하는 핵심 소수를 찾는 분석.', 'pareto-analysis', 's3'),
        '층별': ('층별', '용어', '데이터를 라인·작업자·시간대처럼 기준별로 쪼개 보는 품질 관리 방법.', 'stratification', 's3'),
