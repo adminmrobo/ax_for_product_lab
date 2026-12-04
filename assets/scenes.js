@@ -114,6 +114,80 @@ export const scenes = {
     }
   },
 
+  // 챕터 3 · 문장 공장 (토큰 → 번호 → 의미 지도 → 확률 → 형식)
+  ch03: {
+    opts: { cam: [2, 17, 24], target: [0, 1, -1], maxD: 55 },
+    async build(api, stage) {
+      wall(api, { title: '문장 공장 — 글자가 숫자가 되고, 숫자가 다음 말을 고른다', len: 44, z: -10 });
+      processLine(api, [
+        { type: 'cutter', name: '토큰화', tip: '문장을 조각으로 나눈다 · 한글은 1.5~2배 토큰' },
+        { type: 'panel', name: '번호 붙이기', tip: '조각마다 숫자 ID' },
+        { type: 'sensor', name: '의미 지도', tip: '함께 쓰이는 말을 가까이' },
+        { type: 'cnc', name: '확률 점수판', tip: '다음 조각 후보마다 점수' },
+        { type: 'rack', name: '형식 강제', tip: '① 요약 ② 표 ③ 조치 · 없는 값은 [미기재]' },
+      ], { z: 2, x0: -16, items: 8, colors: ['#c9d3da', '#f1b646', '#82b8ff', '#5ee39c'] });
+      const D = [['결정했습니다', 55], ['공유했습니다', 30], ['인사했습니다', 12], ['노래했습니다', 3]];
+      D.forEach(([t, v], i) => { const h = v / 9 + .2; api.box(1.3, h, 1.3, i === 0 ? '#0b7a86' : '#c9d3da', { x: 4 + i * 1.9, z: -5, tip: `<b>${t}</b> ${v}% (설명용)` }); api.label(`${v}%`, { x: 4 + i * 1.9, y: h + .7, z: -5, size: .45 }); });
+      api.label('“오늘 아침 회의에서 ___” 다음 말 후보', { x: 6.9, y: 8, z: -5, size: .55, bg: 'rgba(255,255,255,.95)', color: '#16212b', border: '#1e55c8' });
+      await api.chars([{ key: 'doctor', x: -8, z: 6.5, pose: 'explain', tip: '박사', unit: 2.2 }, { key: 'haru', x: -5.5, z: 6.7, pose: 'think', tip: '조수 하루', unit: 2.1 }, { key: 'x3', x: 9, z: 4.5, pose: 'wave', tip: 'X3', unit: 1.9 }]);
+    }
+  },
+
+  // 챕터 4 · 프롬프트 양산 라인 (금형 → 후보 → 선별)
+  ch04: {
+    opts: { cam: [2, 17, 24], target: [0, 1, -1], maxD: 55 },
+    async build(api, stage) {
+      wall(api, { title: '프롬프트 양산 — 금형 한 벌, 후보 여러 개, 기준으로 하나', len: 44, z: -10 });
+      processLine(api, [
+        { type: 'injection', name: '템플릿화', tip: '고정부 = 역할·대상·맥락·제약·형식·검증' },
+        { type: 'panel', name: '변수화', tip: '{라인} {기간} {불량 지표} · 3~7개' },
+        { type: 'robot', name: '대량 생성', tip: '복수 출력 · 변수 조합 표 · 변형 지시' },
+        { type: 'gate', name: '선별', tip: '5축 1~5점 + 가중치' },
+        { type: 'sensor', name: '평가·정착', tip: 'Before 40분 → After 15분 (가상 예시)' },
+      ], { z: 2, x0: -16, items: 8, colors: ['#c9d3da', '#f1b646', '#82b8ff', '#5ee39c'] });
+      for (let i = 0; i < 9; i++) { const ok = i === 4; api.box(.9, .9, .9, ok ? '#13733a' : '#c9d3da', { x: 3 + (i % 3) * 1.4, y: .45 + Math.floor(i / 3) * 1.0, z: -5, tip: ok ? '<b>선택된 후보</b><br>5축 가중 점수 1위' : '후보' }); }
+      api.label('3 × 3 = 9개 후보 중 하나', { x: 4.4, y: 4.6, z: -5, size: .55, bg: 'rgba(255,255,255,.95)', color: '#16212b', border: '#13733a' });
+      await api.chars([{ key: 'doctor', x: -8, z: 6.5, pose: 'explain', tip: '박사', unit: 2.2 }, { key: 'fruitfly', x: -5.5, z: 6.7, pose: 'think', tip: '초파리 연구원', unit: 2 }, { key: 'jupanbot', x: 10, z: 4, pose: 'cheer', tip: '주판봇', unit: 2.1 }]);
+    }
+  },
+
+  // 챕터 7 · 뉴스 공정 (검색 → 표 → 동향 → 결론 → 리스크 → 제안 → 검증)
+  ch07: {
+    opts: { cam: [2, 18, 26], target: [0, 1, -1], maxD: 58 },
+    async build(api, stage) {
+      wall(api, { title: '뉴스 공정 — 수십 건의 기사를 대표가 읽을 두 장으로', len: 48, z: -10 });
+      processLine(api, [
+        { type: 'hopper', name: '검색', tip: '검색 주소로 기사 모으기 · 링크 필수' },
+        { type: 'rack', name: '표', tip: '날짜·매체·제목·핵심 한 줄·링크 — 맨 앞에' },
+        { type: 'sensor', name: '동향', tip: '반복되는 흐름 3가지' },
+        { type: 'panel', name: '결론', tip: '대표가 알아야 할 1줄' },
+        { type: 'gate', name: '리스크', tip: '우리 회사 위험 3가지' },
+        { type: 'robot', name: '제안', tip: '담당·기한이 있는 할 일' },
+        { type: 'cnc', name: '검증', tip: '문장마다 표 번호 · 없으면 [확인필요]' },
+      ], { z: 2, x0: -18, items: 9, colors: ['#c9d3da', '#f1b646', '#82b8ff', '#5ee39c'] });
+      [30, 21, 8].forEach((v, i) => { const h = v / 6; api.box(1.6, h, 1.6, ['#c9d3da', '#82b8ff', '#0b7a86'][i], { x: 6 + i * 2.2, z: -5, tip: ['수집 30건', '중복 제거 21건', '관련 기사 약 8건'][i] + ' (예시)' }); api.label(['수집', '중복 제거', '표'][i] + ' ' + v, { x: 6 + i * 2.2, y: h + .7, z: -5, size: .45 }); });
+      await api.chars([{ key: 'doctor', x: -9, z: 6.5, pose: 'explain', tip: '박사', unit: 2.2 }, { key: 'x1', x: -6.5, z: 6.7, pose: 'think', tip: 'X1', unit: 1.9 }, { key: 'jupanbot', x: 11, z: 4.5, pose: 'hold', tip: '주판봇', unit: 2.1 }]);
+    }
+  },
+
+  // 챕터 8 · 환각 점검 공정
+  ch08: {
+    opts: { cam: [2, 17, 24], target: [0, 1, -1], maxD: 55 },
+    async build(api, stage) {
+      wall(api, { title: '환각 점검 — 관련성은 재지만 진위는 재지 않는다', len: 44, z: -10 });
+      processLine(api, [
+        { type: 'sensor', name: '관련성 계산', tip: '어울리면 답이 된다 · 모른다 스위치 없음' },
+        { type: 'oven', name: '주의 나눔', tip: '볼 것이 늘면 각자의 몫이 준다', opts: { len: 3 } },
+        { type: 'gate', name: '출처 고정', tip: '_01 저장 → _02 출처만 네이버로' },
+        { type: 'panel', name: '4원칙', tip: '새 대화 · 지시는 뒤에 · 필요한 부분만 · [확인필요]', opts: { screen: '#f1b646' } },
+        { type: 'cnc', name: '사람 검산', tip: '수치 · 고유명사 · 규격' },
+      ], { z: 2, x0: -16, items: 8, colors: ['#c9d3da', '#f1b646', '#82b8ff', '#5ee39c'] });
+      [20, 22, 31, 27].forEach((v, i) => { const h = v / 9; api.box(1.2, h, 1.2, i === 2 ? '#c9302c' : '#c9d3da', { x: 4 + i * 1.8, z: -5, tip: `후보 ${'ABCD'[i]} ${v}% — ${i === 2 ? '모두 낮아도 이것이 뽑힌다' : '낮음'}` }); });
+      api.label('없는 규격 KS-QX 4820 — 그래도 답은 나온다', { x: 6.7, y: 6, z: -5, size: .55, bg: 'rgba(255,255,255,.95)', color: '#16212b', border: '#c9302c' });
+      await api.chars([{ key: 'doctor', x: -8, z: 6.5, pose: 'explain', tip: '박사', unit: 2.2 }, { key: 'fruitfly', x: -5.5, z: 6.7, pose: 'think', tip: '초파리 연구원', unit: 2 }, { key: 'jupanbot', x: 9.5, z: 4, pose: 'cheer', tip: '주판봇', unit: 2.1 }]);
+    }
+  },
+
   // 실전 연습장 · 세 무대
   practice: {
     opts: { cam: [0, 13, 17], target: [0, 1, 0], maxD: 50 },
