@@ -46,7 +46,8 @@
     "axlab_ch27",
     "axlab_ch28",
     "axlab_ch29",
-    "axlab_ch30"
+    "axlab_ch30",
+    "axlab_ch31"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -1848,7 +1849,8 @@
    "type": "Work",
    "pages": [
     "axlab_ch19",
-    "axlab_ch28"
+    "axlab_ch28",
+    "axlab_ch31"
    ]
   },
   "lab:work/ai4i": {
@@ -2520,7 +2522,8 @@
    "type": "Work",
    "pages": [
     "axlab_ch26",
-    "axlab_ch28"
+    "axlab_ch28",
+    "axlab_ch31"
    ]
   },
   "lab:work/oee": {
@@ -2858,6 +2861,94 @@
    "type": "Method",
    "pages": [
     "axlab_ch30"
+   ]
+  },
+  "lab:topic/axlab-ch31": {
+   "ko": "시각화 · 대시보드",
+   "en": "Visualization and dashboards for the shop floor",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:concept/choosing-a-chart": {
+   "ko": "차트 선택",
+   "en": "choosing a chart",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:concept/kpi-dashboard": {
+   "ko": "KPI 대시보드",
+   "en": "KPI dashboard",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:concept/fn-first-metric-layout": {
+   "ko": "지표 배치",
+   "en": "FN-first metric layout",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:term/dashboard": {
+   "ko": "대시보드",
+   "en": "dashboard",
+   "type": "Term",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:term/kpi": {
+   "ko": "KPI",
+   "en": "kpi",
+   "type": "Term",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:term/chart-choice": {
+   "ko": "차트 선택",
+   "en": "chart choice",
+   "type": "Term",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:term/metric-layout": {
+   "ko": "지표 배치",
+   "en": "metric layout",
+   "type": "Term",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:work/cmd": {
+   "ko": "혼동행렬 대시보드 (강좌 실습 HTML)",
+   "en": "혼동행렬 대시보드 (강좌 실습 HTML)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:method/axlab_ch31-fly": {
+   "ko": "놓친 고장 먼저 화면 — 놓친 고장이 0인 가장 높은 기준",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch31"
+   ]
+  },
+  "lab:method/axlab_ch31-robo": {
+   "ko": "정확도 먼저 화면 — 정확도가 가장 높은 기준",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch31"
    ]
   }
  }
