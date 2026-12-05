@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>데이터 분석 M1 : 리뷰 — 결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 22 해설 — 의사결정 나무와 안전벨트 비유로 분류 · 회귀를 다시 잡고, AI4I 2020 실습 데이터 100행 위에 결정 경계를 직접 그어 참 양성 · 참 음성 · 거짓 양성 · 거짓 음성을 세고, 공구 사용 시간과 마모 점수 사이에 회귀 직선을 그어 잔차를 읽습니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="데이터 분석 M1 : 리뷰 — 결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch22_m1_review.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_22.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="데이터 분석 M1 : 리뷰 — 결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>데이터 분석 M1 : 리뷰 — 결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 22 해설 — 의사결정 나무와 안전벨트 비유로 분류 · 회귀를 다시 잡고, AI4I 2020 실습 데이터 100행 위에 결정 경계를 직접 그어 참 양성 · 참 음성 · 거짓 양성 · 거짓 음성을 세고, 공구 사용 시간과 마모 점수 사이에 회귀 직선을 그어 잔차를 읽습니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="데이터 분석 M1 : 리뷰 — 결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch22_m1_review.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_22.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="데이터 분석 M1 : 리뷰 — 결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,39 +457,115 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">22</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 결정 경계 한 줄</a><a href="#s2">2 두 변수 경계</a><a href="#s3">3 회귀와 잔차</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch22"><canvas aria-label="흰 작업대 위 투명한 판에 점 100개가 찍혀 있고, 한 줄의 경계선과 비스듬한 직선이 점들 사이를 지나는 3D 장면"></canvas><div class="hud"><b>M1 리뷰</b> · 결정 경계 → TP · TN · FP · FN → 회귀 직선과 잔차</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 22 · 실습</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 22 · 실습 단계 · 실습</div><h1>데이터 분석 M1 : 리뷰<br><span style="font-size:.55em;color:#5b6874">결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차</span></h1><p class="question">“AI가 ‘정상’과 ‘이상’을 가르는 선은, 실제 데이터 위에서 어떻게 생겼을까?”</p><p>챕터 20에서 질문을 분류와 회귀로 나눴습니다. 이번 챕터는 데이터 분석 실습 단계의 첫 장으로, 교안 1회차의 비유를 실제 숫자 위에 올려 봅니다. 코드는 한 줄도 쓰지 않습니다. 손잡이로 경계선과 직선을 움직이며, 모델이 하는 일을 눈으로 확인합니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>100행 · 고장 6</b><span>AI4I 2020 실습 파일</span></div><div><b>4가지</b><span>TP · TN · FP · FN</span></div><div><b>6 · 1 · 0</b><span>토크 45 이상 또는 공구 220분 이상 — 잡음 · 과잉 경보 · 놓침</span></div><div><b>÷ 253</b><span>공구 사용 시간 → 마모 점수 직선의 기울기(약 0.00395)</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>분류는 선을 긋는 일, 회귀는 선을 맞추는 일입니다. 오늘은 그 선을 직접 움직여 봅니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>선 하나로 고장 6개를 다 잡으면 끝이지! 토크 하나만 보면 되잖아?</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>토크로는 4개만 잡혀. 공구 마모로 고장 난 두 대는 토크가 평범해. 선이 하나 더 필요해.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_22.webp" width="1280" height="720" alt="데이터 분석 M1 : 리뷰 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 22 · 실습 단계 · 실습</div><h1>데이터 분석 M1 : 리뷰<br><span style="font-size:.55em;color:#5b6874">결정 경계 한 줄 → 두 변수의 경계와 TP · TN · FP · FN → 회귀 직선과 잔차</span></h1><p class="question">“AI가 ‘정상’과 ‘이상’을 가르는 선은, 실제 데이터 위에서 어떻게 생겼을까?”</p><p>챕터 20에서 질문을 분류와 회귀로 나눴습니다. 이번 챕터는 데이터 분석 실습 단계의 첫 장으로, 교안 1회차의 비유를 실제 숫자 위에 올려 봅니다. 코드는 한 줄도 쓰지 않습니다. 손잡이로 경계선과 직선을 움직이며, 모델이 하는 일을 눈으로 확인합니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>100행 · 고장 6</b><span>AI4I 2020 실습 파일</span></div><div><b>4가지</b><span>TP · TN · FP · FN</span></div><div><b>6 · 1 · 0</b><span>토크 45 이상 또는 공구 220분 이상 — 잡음 · 과잉 경보 · 놓침</span></div><div><b>÷ 253</b><span>공구 사용 시간 → 마모 점수 직선의 기울기(약 0.00395)</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>분류는 선을 긋는 일, 회귀는 선을 맞추는 일입니다. 오늘은 그 선을 직접 움직여 봅니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>선 하나로 고장 6개를 다 잡으면 끝이지! 토크 하나만 보면 되잖아?</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>토크로는 4개만 잡혀. 공구 마모로 고장 난 두 대는 토크가 평범해. 선이 하나 더 필요해.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 실제 데이터 100행 위에 정상 · 이상을 가르는 선을 긋고, 그 선이 맞힌 것과 틀린 것을 네 가지로 셉니다. 숫자 예측은 직선과의 거리(잔차)로 봅니다.</li><li><b>왜 중요한가</b> AI 모델이 낸 결과를 믿으려면, 그 모델이 어떤 선을 그었고 어디서 틀리는지 알아야 합니다.</li><li><b>업무에서는</b> 설비 점검 기준(토크 · 공구 사용 시간)을 데이터로 정하고, 과잉 경보와 놓침 중 무엇을 줄일지 현장과 합의합니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>결정 경계</b> — 분류 모델이 정상과 이상을 가르는 선</li><li><b>TP · TN · FP · FN</b> — 참 양성(이상을 이상으로) · 참 음성(정상을 정상으로) · 거짓 양성(정상을 이상으로, 과잉 경보) · 거짓 음성(이상을 정상으로, 놓침)</li><li><b>잔차</b> — 실제 값과 직선이 예측한 값의 차이</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 20에서 14개 컬럼을 입력 · 제외 · 분류 정답 · 회귀 정답으로 묶었습니다. 이번에는 입력 중 토크와 공구 사용 시간 두 개로 실제 선을 긋습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 22 페이지</a><span>강좌 안내에서 챕터 22로 이동 — 1회차 교안과 실습 데이터</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 20에서 14개 컬럼을 입력 · 제외 · 분류 정답 · 회귀 정답으로 묶었습니다. 이번에는 입력 중 토크와 공구 사용 시간 두 개로 실제 선을 긋습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 22 페이지</a><span>강좌 안내에서 챕터 22로 이동 — 1회차 교안과 실습 데이터</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>모델은 결국 선을 긋는다</b>복잡한 모델도 정상과 이상 사이에 경계를 긋는 일을 합니다.</div><div><span class="n">2</span><b>틀리는 방식이 두 가지다</b>과잉 경보(FP)와 놓침(FN)은 현장 비용이 전혀 다릅니다.</div><div><span class="n">3</span><b>숫자 예측도 틀린다</b>회귀 직선은 점들과 정확히 맞지 않습니다. 얼마나 빗나가는지 봐야 믿을 수 있습니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 20(분류 · 회귀 라우팅) → <b>챕터 22(경계와 잔차를 눈으로)</b> → 챕터 23(같은 일을 AI에게 프롬프트로) → 챕터 24(분류기 평가와 정확도의 함정) → 챕터 28(이상 탐지)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>교안 1회차는 비유 → 분류의 직관(결정 경계) → 회귀의 직관(잔차) → 두 모델의 경계 순서예요. 숫자는 노션 실습 파일 100행으로 직접 셌어요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>결정 경계 한 줄 — 의사결정 나무의 첫 질문</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 결정 경계</span><span class="tag a">방법: 변수 하나 · 기준값 하나로 정상과 이상을 가른다</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>건강검진 결과는 “정상 · 경계 · 이상”처럼 라벨로 나옵니다. 설비도 같습니다. 토크가 몇 Nm 이상이면 이상이라고 부를까요? 실제 100대로 기준을 정해 봅시다.</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — “토크가 높으면 위험”은 어디서부터 높은지 알려 주지 않습니다.</li><li><b>앞 방법의 한계</b> — 기준을 감으로 정하면, 너무 낮으면 경보가 넘치고 너무 높으면 고장을 놓칩니다.</li><li><b>그래서 이렇게</b> — 교안의 의사결정 나무 비유처럼 질문 하나(“토크가 기준 이상인가?”)로 100대를 둘로 가릅니다. 그 기준이 결정 경계입니다. 기준을 움직이며 맞힌 것(TP · TN)과 틀린 것(FP · FN)을 셉니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 체온 37.5도를 기준으로 발열 여부를 가르는 것과 같습니다. 기준을 36.5도로 내리면 멀쩡한 사람도 발열로 분류됩니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>변수를 고르고 기준값을 움직여 보세요. 100대가 네 가지로 다시 나뉩니다. 토크와 공구 사용 시간 중 어느 쪽이 고장을 더 많이 잡는지 비교해 보세요.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>기준을 아주 낮게 하면 고장을 다 잡겠지!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>공구 사용 150분으로 내려 봐. 고장 3개 잡자고 정상 25대에 경보가 울려.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 한 줄 결정 경계 (AI4I 2020 실습 100행)</p><div class="w-row"><label class="sl">변수 <select id="v1"><option value="4">토크(Nm)</option><option value="5">공구 사용(분)</option></select></label><label class="sl">기준값 <input type="range" id="t1" min="30" max="80" step="0.5" value="45"> <b id="t1v"></b></label></div><svg id="g1" viewBox="0 0 400 90" style="width:100%;max-width:560px;display:block"></svg><div class="tbl"><table><thead><tr><th></th><th>실제 고장</th><th>실제 정상</th></tr></thead><tbody id="c1"></tbody></table></div><div class="w-out" id="o1"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>네 가지 결과는 이렇게 읽습니다. ① 참 양성(TP): 고장을 이상으로 맞힘 ② 참 음성(TN): 정상을 정상으로 맞힘 ③ 거짓 양성(FP): 정상인데 이상이라 함, 과잉 경보 ④ 거짓 음성(FN): 고장인데 정상이라 함, 놓침. 교안은 “TP와 TN은 모델이 옳은 자리, FP와 FN은 틀린 자리이며, 어느 비용이 더 무거운가는 현장의 책임이 결정한다”고 말합니다.</p><p>실습 데이터에서 토크 45Nm 기준은 고장 6대 중 4대(열 · 전력 · 과부하 고장)를 과잉 경보 없이 잡습니다. 나머지 2대는 공구 마모 고장이라 토크가 38.8 · 42.0Nm로 평범합니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 한 줄 경계로 놓친 2대는 “이 변수로는 보이지 않는 고장”입니다. 선을 더 낮추기보다 다른 변수를 함께 봐야 한다는 신호입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 변수 하나로 그은 선은 그 변수에 드러나지 않는 고장을 놓칩니다. 다음 단계에서 변수 두 개로 경계를 긋습니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 한 줄 경계로 놓친 2대는 “이 변수로는 보이지 않는 고장”입니다. 선을 더 낮추기보다 다른 변수를 함께 봐야 한다는 신호입니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — “토크가 높으면 위험”은 어디서부터 높은지 알려 주지 않습니다.</li><li><b>앞 방법의 한계</b> — 기준을 감으로 정하면, 너무 낮으면 경보가 넘치고 너무 높으면 고장을 놓칩니다.</li><li><b>그래서 이렇게</b> — 교안의 의사결정 나무 비유처럼 질문 하나(“토크가 기준 이상인가?”)로 100대를 둘로 가릅니다. 그 기준이 결정 경계입니다. 기준을 움직이며 맞힌 것(TP · TN)과 틀린 것(FP · FN)을 셉니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 체온 37.5도를 기준으로 발열 여부를 가르는 것과 같습니다. 기준을 36.5도로 내리면 멀쩡한 사람도 발열로 분류됩니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>네 가지 결과는 이렇게 읽습니다. ① 참 양성(TP): 고장을 이상으로 맞힘 ② 참 음성(TN): 정상을 정상으로 맞힘 ③ 거짓 양성(FP): 정상인데 이상이라 함, 과잉 경보 ④ 거짓 음성(FN): 고장인데 정상이라 함, 놓침. 교안은 “TP와 TN은 모델이 옳은 자리, FP와 FN은 틀린 자리이며, 어느 비용이 더 무거운가는 현장의 책임이 결정한다”고 말합니다.</p><p>실습 데이터에서 토크 45Nm 기준은 고장 6대 중 4대(열 · 전력 · 과부하 고장)를 과잉 경보 없이 잡습니다. 나머지 2대는 공구 마모 고장이라 토크가 38.8 · 42.0Nm로 평범합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 변수 하나로 그은 선은 그 변수에 드러나지 않는 고장을 놓칩니다. 다음 단계에서 변수 두 개로 경계를 긋습니다.</p></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>두 변수의 경계 — 토크 또는 공구 사용 시간</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: 다변수 결정 경계와 오류 비용</span><span class="tag a">방법: 토크 ≥ A 또는 공구 사용 ≥ B → 이상 · FP와 FN의 비용 비교</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>토크 기준으로 놓친 2대는 공구를 228분, 238분 쓴 설비였습니다. 토크와 공구 사용 시간을 함께 보면 고장 6대를 모두 잡을 수 있을까요? 그 대가로 경보는 몇 개 늘어날까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 고장 유형마다 드러나는 변수가 다릅니다. 과부하는 토크, 공구 마모는 사용 시간에 드러납니다.</li><li><b>앞 방법의 한계</b> — 변수를 늘리면 경보도 늘 수 있습니다. 놓침을 줄이는 대가를 함께 봐야 합니다.</li><li><b>그래서 이렇게</b> — 두 변수로 경계를 긋습니다. “토크 ≥ A 이거나 공구 사용 ≥ B면 이상”. 산점도 위에서 두 선을 움직이며 TP · FP · FN이 어떻게 바뀌는지 보고, 교안의 네 번째 질문 “FP와 FN 중 우리 현장에서 어느 쪽이 더 비싼가”로 기준을 정합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 공항 보안 검색이 금속 탐지기와 X선을 함께 쓰는 것과 같습니다. 하나로 못 잡는 것을 다른 하나가 잡습니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>두 손잡이로 세로선(토크)과 가로선(공구 사용)을 움직여 보세요. 빨간 점이 실제 고장입니다. 오른쪽 위 영역에 들어가면 이상으로 판정됩니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>두 선 다 아주 낮추면 고장 6개 다 잡고 끝!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>토크 45, 공구 220분이면 고장 6개를 다 잡고 과잉 경보는 1대뿐이야. 더 낮추면 경보만 늘어.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 토크 × 공구 사용 시간 산점도와 경계 (AI4I 2020 실습 100행)</p><div class="w-row"><label class="sl">토크 기준 <input type="range" id="ta" min="35" max="80" step="0.5" value="45"> <b id="tav"></b></label><label class="sl">공구 사용 기준 <input type="range" id="tb" min="100" max="250" step="5" value="220"> <b id="tbv"></b></label></div><svg id="g2" viewBox="0 0 400 260" style="width:100%;max-width:560px;display:block"></svg><div class="w-out" id="o2"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안은 결정 경계를 두 경우로 비교합니다. 신호가 강하고 결측이 거의 없으면 기준 한 줄로 두 영역을 가를 수 있고, 그렇지 않으면 어떤 경계도 깔끔히 가르지 못하므로 TP · TN · FP · FN의 비용을 함께 봐야 합니다. 이 실습 데이터는 앞쪽에 가깝습니다. 100행이라 운 좋게 잘 갈리는 면도 있습니다.</p><p>과잉 경보(FP)의 비용은 점검 시간과 설비 멈춤이고, 놓침(FN)의 비용은 고장 · 불량 · 안전 사고입니다. 대부분의 설비 현장은 놓침이 더 비싸서 경계를 보수적으로(조금 낮게) 둡니다(챕터 19의 보수형 분기).</p><p class="interp"><b>이 숫자는 업무에서 —</b> 토크 45Nm 또는 공구 220분 기준은 이 100대에서 고장 6대를 모두 잡고 정상 1대에만 경보를 울립니다. 점검자가 하루 7대를 보면 된다는 뜻입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 이 경계는 100대로 정한 것이라, 새 설비 데이터에서도 똑같이 맞을지는 모릅니다. 챕터 24에서 학습용 · 검증용으로 나눠 확인하는 방법을 봅니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 토크 45Nm 또는 공구 220분 기준은 이 100대에서 고장 6대를 모두 잡고 정상 1대에만 경보를 울립니다. 점검자가 하루 7대를 보면 된다는 뜻입니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 고장 유형마다 드러나는 변수가 다릅니다. 과부하는 토크, 공구 마모는 사용 시간에 드러납니다.</li><li><b>앞 방법의 한계</b> — 변수를 늘리면 경보도 늘 수 있습니다. 놓침을 줄이는 대가를 함께 봐야 합니다.</li><li><b>그래서 이렇게</b> — 두 변수로 경계를 긋습니다. “토크 ≥ A 이거나 공구 사용 ≥ B면 이상”. 산점도 위에서 두 선을 움직이며 TP · FP · FN이 어떻게 바뀌는지 보고, 교안의 네 번째 질문 “FP와 FN 중 우리 현장에서 어느 쪽이 더 비싼가”로 기준을 정합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 공항 보안 검색이 금속 탐지기와 X선을 함께 쓰는 것과 같습니다. 하나로 못 잡는 것을 다른 하나가 잡습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안은 결정 경계를 두 경우로 비교합니다. 신호가 강하고 결측이 거의 없으면 기준 한 줄로 두 영역을 가를 수 있고, 그렇지 않으면 어떤 경계도 깔끔히 가르지 못하므로 TP · TN · FP · FN의 비용을 함께 봐야 합니다. 이 실습 데이터는 앞쪽에 가깝습니다. 100행이라 운 좋게 잘 갈리는 면도 있습니다.</p><p>과잉 경보(FP)의 비용은 점검 시간과 설비 멈춤이고, 놓침(FN)의 비용은 고장 · 불량 · 안전 사고입니다. 대부분의 설비 현장은 놓침이 더 비싸서 경계를 보수적으로(조금 낮게) 둡니다(챕터 19의 보수형 분기).</p><p class="limit"><b>이 단계의 한계 —</b> 이 경계는 100대로 정한 것이라, 새 설비 데이터에서도 똑같이 맞을지는 모릅니다. 챕터 24에서 학습용 · 검증용으로 나눠 확인하는 방법을 봅니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>AI에게 이 데이터로 고장 판정 규칙을 만들어 달라고 했더니 이렇게 답했습니다. <b>“회전수 1,500rpm 미만이면 고장입니다. 이 규칙의 정확도는 95%입니다.”</b></p><ol><li>실습 데이터에서 회전수 1,500 미만인 설비는 고장 6대 중 4대지만, 정상 설비도 많이 포함됩니다. 직접 세어 보지 않으면 95%를 믿게 됩니다.</li><li>정확도 95%는 “모두 정상”이라고만 해도 나오는 94%와 거의 같습니다. 이 숫자만으로는 쓸모를 알 수 없습니다.</li><li>TP · FP · FN을 함께 달라고 다시 물어야 합니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>고장이 6%뿐인 데이터에서 정확도 95%는 자랑할 숫자가 아닙니다. 놓친 고장이 몇 대인지부터 물으세요.</p></div></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>회귀 직선과 잔차 — 공구 사용 시간으로 마모 점수 맞히기</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 선형 회귀와 잔차</span><span class="tag a">방법: 마모 점수 ≈ 기울기 × 공구 사용 시간 · 잔차 = 실제 − 예측</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>교안의 안전벨트 비유입니다. 벨트는 쓸수록 닳고, 몇 번 더 쓸 수 있는지가 중요합니다. 공구 사용 시간으로 마모 점수를 숫자로 맞히려면 어떤 직선을 그어야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 회귀는 라벨이 아니라 숫자를 맞혀야 하므로 “맞았다 · 틀렸다”로 셀 수 없습니다.</li><li><b>앞 방법의 한계</b> — 직선을 눈대중으로 그으면 어떤 직선이 더 나은지 비교할 수 없습니다.</li><li><b>그래서 이렇게</b> — 직선과 각 점 사이의 거리(잔차)를 잽니다. 잔차가 작을수록 좋은 직선입니다. 잔차를 제곱해 평균한 뒤 제곱근을 씌운 RMSE(챕터 20)로 직선끼리 비교합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 과녁에 화살 여러 발을 쏜 뒤, 각 화살이 중심에서 얼마나 떨어졌는지 재는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“직선은 어떻게 생겼고, 잔차는 어떻게 재요?”</p></div><p><b>학교 수학으로 보면</b> — 일차함수 y = ax</p><div class="eqline">예측 마모 점수 = a × 공구 사용 시간 · 잔차 = 실제 − 예측</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>a</td><td>기울기 — 공구를 1분 더 쓸 때 늘어나는 마모 점수</td></tr><tr><td>예측</td><td>직선 위의 값</td></tr><tr><td>잔차</td><td>실제 점과 직선의 세로 거리</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>a = 0.00395이면 공구 238분 → 0.00395 × 238 = <b>0.940</b> (실제 0.94, 잔차 ≈ 0)<br>공구 100분 → 0.395 · 200분 → 0.790<br>이 실습 데이터에서 a ≈ 0.003955, 즉 마모 점수 ≈ 공구 사용 시간 ÷ 253</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>253분이면 마모 점수 1.0이 되는 직선이네요. 그래서 챕터 19 앱이 ÷ 253으로 어림했군요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>기울기 손잡이를 움직여 직선을 점들에 맞춰 보세요. 점선이 잔차이고, 아래에 RMSE가 나옵니다. 가장 작아지는 기울기를 찾아보세요.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>기울기 0.005가 더 크니까 더 정확하겠지! 클수록 좋아!</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>기울기는 크고 작은 게 아니라 점들에 맞느냐야. 0.005면 200분 이후 점들이 전부 직선 아래로 떨어져.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 공구 사용 시간 × 마모 점수 회귀 직선 (AI4I 2020 실습 100행)</p><label class="sl">기울기 a <input type="range" id="sl" min="0.0020" max="0.0060" step="0.0001" value="0.0030"> <b id="slv"></b></label><svg id="g3" viewBox="0 0 400 240" style="width:100%;max-width:560px;display:block"></svg><div class="w-out" id="o3"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안은 회귀 그림을 이렇게 읽게 합니다. 검은 점은 측정한 값, 직선 위의 점은 추정값, 점선은 잔차, 굵은 선은 추정식입니다. 잔차가 작을수록 선이 데이터를 잘 설명합니다. 교안은 직선뿐 아니라 곡선에 가까운 경우도 있다고 덧붙입니다.</p><p>이 실습 파일에서는 마모 점수가 공구 사용 시간과 상관 0.9999로 거의 완벽한 직선 관계입니다. 마모 점수 자체가 사용 시간으로 계산된 값이기 때문으로 보입니다. 실제 현장 데이터에서는 잔차가 훨씬 큽니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 최적 기울기에서 RMSE 0.003은 마모 점수를 평균 0.003 빗나간다는 뜻입니다. 구간 폭(0.30)에 비하면 아주 작아서, 이 직선으로 낸 정상 · 주의 · 위험 판정은 실제와 거의 같습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 손으로 맞추는 것은 변수가 하나일 때만 됩니다. 입력이 다섯 개면 AI에게 맡겨야 합니다. 다음 챕터에서 같은 일을 AI에게 프롬프트 카드로 부탁합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 최적 기울기에서 RMSE 0.003은 마모 점수를 평균 0.003 빗나간다는 뜻입니다. 구간 폭(0.30)에 비하면 아주 작아서, 이 직선으로 낸 정상 · 주의 · 위험 판정은 실제와 거의 같습니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 회귀는 라벨이 아니라 숫자를 맞혀야 하므로 “맞았다 · 틀렸다”로 셀 수 없습니다.</li><li><b>앞 방법의 한계</b> — 직선을 눈대중으로 그으면 어떤 직선이 더 나은지 비교할 수 없습니다.</li><li><b>그래서 이렇게</b> — 직선과 각 점 사이의 거리(잔차)를 잽니다. 잔차가 작을수록 좋은 직선입니다. 잔차를 제곱해 평균한 뒤 제곱근을 씌운 RMSE(챕터 20)로 직선끼리 비교합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 과녁에 화살 여러 발을 쏜 뒤, 각 화살이 중심에서 얼마나 떨어졌는지 재는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“직선은 어떻게 생겼고, 잔차는 어떻게 재요?”</p></div><p><b>학교 수학으로 보면</b> — 일차함수 y = ax</p><div class="eqline">예측 마모 점수 = a × 공구 사용 시간 · 잔차 = 실제 − 예측</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>a</td><td>기울기 — 공구를 1분 더 쓸 때 늘어나는 마모 점수</td></tr><tr><td>예측</td><td>직선 위의 값</td></tr><tr><td>잔차</td><td>실제 점과 직선의 세로 거리</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>a = 0.00395이면 공구 238분 → 0.00395 × 238 = <b>0.940</b> (실제 0.94, 잔차 ≈ 0)<br>공구 100분 → 0.395 · 200분 → 0.790<br>이 실습 데이터에서 a ≈ 0.003955, 즉 마모 점수 ≈ 공구 사용 시간 ÷ 253</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>253분이면 마모 점수 1.0이 되는 직선이네요. 그래서 챕터 19 앱이 ÷ 253으로 어림했군요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안은 회귀 그림을 이렇게 읽게 합니다. 검은 점은 측정한 값, 직선 위의 점은 추정값, 점선은 잔차, 굵은 선은 추정식입니다. 잔차가 작을수록 선이 데이터를 잘 설명합니다. 교안은 직선뿐 아니라 곡선에 가까운 경우도 있다고 덧붙입니다.</p><p>이 실습 파일에서는 마모 점수가 공구 사용 시간과 상관 0.9999로 거의 완벽한 직선 관계입니다. 마모 점수 자체가 사용 시간으로 계산된 값이기 때문으로 보입니다. 실제 현장 데이터에서는 잔차가 훨씬 큽니다.</p><p class="limit"><b>이 단계의 한계 —</b> 손으로 맞추는 것은 변수가 하나일 때만 됩니다. 입력이 다섯 개면 AI에게 맡겨야 합니다. 다음 챕터에서 같은 일을 AI에게 프롬프트 카드로 부탁합니다.</p></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>변수 하나로 결정 경계를 긋고 TP · TN · FP · FN을 셌다</li><li>두 변수 경계로 고장 6대를 잡을 때 과잉 경보가 몇 대인지 확인하고, FP와 FN 중 무엇이 더 비싼지 정했다</li><li>회귀 직선의 기울기를 움직여 잔차와 RMSE가 가장 작은 곳을 찾았다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>우리 설비 데이터를 줄게. 고장을 가르는 규칙을 “변수 ≥ 기준값” 형태로 두 개까지 제안하고, 각 규칙의 TP · TN · FP · FN을 표로 보여 줘. 정확도만 말하지 말고 놓친 고장 수를 꼭 함께 적어 줘.</q></p></div>
 <div class="quiz" data-quiz="s3"></div>
 </div></section>
@@ -696,6 +772,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

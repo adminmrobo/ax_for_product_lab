@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AI 현장 보고서 자동화 ① — 관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 17 해설 — 센서가 관찰한 데이터와 사람·시스템이 생성한 데이터를 나누고, 집계표·시계열·샘플표 세 가지 모양마다 정상 기준선(가동률 0.85, 평균 ± 3σ, 불량률 2%)을 세우고, 병목·공정 이상·불량품의 세 비정상을 인과 사슬로 이어 생산일보 초안을 만듭니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="AI 현장 보고서 자동화 ① — 관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch17_report1.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_17.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="AI 현장 보고서 자동화 ① — 관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AI 현장 보고서 자동화 ① — 관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 17 해설 — 센서가 관찰한 데이터와 사람·시스템이 생성한 데이터를 나누고, 집계표·시계열·샘플표 세 가지 모양마다 정상 기준선(가동률 0.85, 평균 ± 3σ, 불량률 2%)을 세우고, 병목·공정 이상·불량품의 세 비정상을 인과 사슬로 이어 생산일보 초안을 만듭니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="AI 현장 보고서 자동화 ① — 관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch17_report1.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_17.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="AI 현장 보고서 자동화 ① — 관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,38 +457,115 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">17</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 관찰 · 생성</a><a href="#s2">2 정상 기준선</a><a href="#s3">3 3유형 · 보고서</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch17"><canvas aria-label="흰 공장 바닥 위에 오븐·검사대·포장대가 이어져 있고, 오븐 옆 온도 그래프에 위아래 기준선이 그어진 3D 장면"></canvas><div class="hud"><b>현장 보고서 ①</b> · 관찰 · 생성 → 정상 기준선 → 비정상 3유형 · 인과 사슬</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 17 · 특화</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 17 · 특화 단계 · 실습</div><h1>AI 현장 보고서 자동화 ①<br><span style="font-size:.55em;color:#5b6874">관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기</span></h1><p class="question">“AI에게 생산일보를 맡기려면, 먼저 무엇을 ‘정상’이라고 알려 줘야 할까?”</p><p>생산일보나 설비 점검 기록을 AI가 대신 쓰게 하려면, AI가 숫자를 보고 “평소와 같다 / 다르다”를 판단할 수 있어야 합니다. 그 기준은 AI가 아니라 현장이 정합니다. 이번 챕터는 교안 M1의 울산 제조 데이터 이야기로 데이터의 종류와 정상 기준선을 세우고, 그 위에서 보고서 초안을 만듭니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>O · G</b><span>관찰(센서) · 생성(MES 기록) 데이터</span></div><div><b>3모양</b><span>집계표 · 시계열 · 샘플표</span></div><div><b>173.6~179.4°C</b><span>오븐 정상 범위 (평균 176.5 ± 3σ, 교안 예시)</span></div><div><b>T+0 → T+30</b><span>공정 이상 → 불량 → 재작업 → 병목</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>보고서 자동화의 첫 단계는 글쓰기가 아니라 “정상의 모양”을 숫자로 적는 일입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>데이터만 통째로 넣으면 AI가 알아서 이상한 걸 찾아 보고서 써 주겠지!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>정상 범위를 안 주면 AI는 175도도 156도도 “안정적”이라고 써. 기준은 우리가 줘야 해.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_17.webp" width="1280" height="720" alt="AI 현장 보고서 자동화 ① 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 17 · 특화 단계 · 실습</div><h1>AI 현장 보고서 자동화 ①<br><span style="font-size:.55em;color:#5b6874">관찰 · 생성 데이터 → 정상 기준선 → 비정상 3유형과 인과 사슬로 생산일보 쓰기</span></h1><p class="question">“AI에게 생산일보를 맡기려면, 먼저 무엇을 ‘정상’이라고 알려 줘야 할까?”</p><p>생산일보나 설비 점검 기록을 AI가 대신 쓰게 하려면, AI가 숫자를 보고 “평소와 같다 / 다르다”를 판단할 수 있어야 합니다. 그 기준은 AI가 아니라 현장이 정합니다. 이번 챕터는 교안 M1의 울산 제조 데이터 이야기로 데이터의 종류와 정상 기준선을 세우고, 그 위에서 보고서 초안을 만듭니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>O · G</b><span>관찰(센서) · 생성(MES 기록) 데이터</span></div><div><b>3모양</b><span>집계표 · 시계열 · 샘플표</span></div><div><b>173.6~179.4°C</b><span>오븐 정상 범위 (평균 176.5 ± 3σ, 교안 예시)</span></div><div><b>T+0 → T+30</b><span>공정 이상 → 불량 → 재작업 → 병목</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>보고서 자동화의 첫 단계는 글쓰기가 아니라 “정상의 모양”을 숫자로 적는 일입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>데이터만 통째로 넣으면 AI가 알아서 이상한 걸 찾아 보고서 써 주겠지!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>정상 범위를 안 주면 AI는 175도도 156도도 “안정적”이라고 써. 기준은 우리가 줘야 해.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 데이터를 관찰(센서)과 생성(기록)으로 나누고, 세 가지 모양마다 정상 기준선을 세운 뒤, 벗어난 것만 골라 원인 → 결과 순서로 보고서를 씁니다.</li><li><b>왜 중요한가</b> 기준선 없이 AI에게 보고서를 맡기면 이상을 놓치거나 평범한 변동을 이상으로 씁니다. 둘 다 현장의 신뢰를 잃습니다.</li><li><b>업무에서는</b> 생산일보, 설비 점검 기록, 교대 인수인계 메모를 AI 초안 + 담당자 확인으로 바꿉니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>MES</b> — 생산 실행 시스템. 작업 지시·실적·로트 같은 생산 기록을 남기는 시스템</li><li><b>σ(시그마)</b> — 표준편차. 값들이 평균에서 보통 얼마나 떨어져 있는지 나타내는 값</li><li><b>드리프트 · 스파이크</b> — 값이 서서히 한쪽으로 멀어지는 것 · 한순간 급하게 튀는 것</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 12에서 병목을 사이클 타임 · 가동률 · 재공재고로 찾았습니다. 이번에는 병목을 포함한 세 가지 비정상을 한 장의 보고서로 묶습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 17 페이지</a><span>강좌 안내에서 챕터 17로 이동 — M1 개관 교안</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 12에서 병목을 사이클 타임 · 가동률 · 재공재고로 찾았습니다. 이번에는 병목을 포함한 세 가지 비정상을 한 장의 보고서로 묶습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 17 페이지</a><span>강좌 안내에서 챕터 17로 이동 — M1 개관 교안</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>AI는 우리 공장의 정상을 모른다</b>같은 177°C도 어떤 오븐에는 정상, 어떤 오븐에는 이상입니다.</div><div><span class="n">2</span><b>데이터마다 정상의 모양이 다르다</b>집계표·시계열·샘플표는 보는 법과 기준선이 모두 다릅니다.</div><div><span class="n">3</span><b>비정상은 따로 오지 않는다</b>공정 이상이 불량을 낳고, 불량이 재작업을 낳고, 재작업이 병목을 낳습니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 12(병목) → 챕터 16(자동화 운영) → <b>챕터 17(데이터 모양 · 기준선 · 보고서 초안)</b> → 챕터 18(품질 판정 기준서와 검수) → 챕터 26~28(탐색 · 원인 · 이상 탐지)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>교안 M1은 여섯 모듈 중 첫 번째예요. 울산 6대 업종 중 내 지역 제품 고르기, O/G 퀴즈 8문항, 세 데이터 모양, 정상 기준선, 상황 카드, 인과 사슬 순서로 가요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>관찰(O)인가 생성(G)인가 — 데이터가 태어나는 곳</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 관찰 데이터와 생성 데이터</span><span class="tag a">방법: 센서가 잰 값은 O · 사람과 시스템이 기록한 값은 G</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>생산일보에 들어갈 항목 여덟 개가 있습니다. 오븐 온도, 생산 수량, 진동, 작업자, 로트 번호, 전력, 합격 판정, 압력. 이 중 무엇이 센서에서 오고 무엇이 사람 손에서 올까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 데이터가 어디서 왔는지 모르면 틀렸을 때 어디를 고쳐야 할지 모릅니다.</li><li><b>앞 방법의 한계</b> — 모든 숫자를 같은 무게로 믿으면, 사람이 잘못 입력한 값과 센서 고장을 구분하지 못합니다.</li><li><b>그래서 이렇게</b> — 교안은 데이터를 둘로 나눕니다. O(관찰)는 센서가 잰 물리량(오븐 온도·진동·전력·압력), G(생성)는 사람과 시스템이 남긴 기록(생산 수량·작업자·로트·합격 판정)입니다. O는 센서 점검으로, G는 입력 절차로 품질을 지킵니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 체온계로 잰 열(O)과 환자가 적은 문진표(G)를 구분하는 것과 같습니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>여덟 개의 카드를 O 또는 G로 나눠 보세요. 교안 퀴즈 그대로입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>숫자면 다 센서 데이터 아냐? 생산 수량도 숫자잖아!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>생산 수량은 MES에 사람이 확정한 기록이야. 숫자라도 G야.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — O/G 분류 퀴즈 8문항 (교안)</p><div id="og"></div><div class="w-out" id="ogout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안의 답은 O(관찰 = 센서): ① 오븐 온도 ③ 진동 ⑥ 전력 ⑧ 압력, G(생성 = MES 기록): ② 생산 수량 ④ 작업자 ⑤ 로트 ⑦ 합격 판정입니다. 다품종·다로트 현장에서는 관찰 60% · 생성 40% 정도로 섞여 있다고 봅니다.</p><p>교안은 공통 공정 뼈대를 다섯 단계(센서 → 수집 → 저장 → 분석 → 행동)로 그립니다. O 데이터는 센서에서, G 데이터는 수집·저장 단계의 기록에서 태어납니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 보고서에서 이상한 값이 나오면 O인지 G인지부터 봅니다. O면 센서·설비 점검, G면 입력 실수 확인으로 첫 행동이 갈립니다.</p><p class="limit"><b>이 단계의 한계 —</b> 출처를 나눠도 “얼마면 이상인가”는 아직 모릅니다. 다음 단계에서 데이터 모양마다 정상 기준선을 세웁니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 보고서에서 이상한 값이 나오면 O인지 G인지부터 봅니다. O면 센서·설비 점검, G면 입력 실수 확인으로 첫 행동이 갈립니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 데이터가 어디서 왔는지 모르면 틀렸을 때 어디를 고쳐야 할지 모릅니다.</li><li><b>앞 방법의 한계</b> — 모든 숫자를 같은 무게로 믿으면, 사람이 잘못 입력한 값과 센서 고장을 구분하지 못합니다.</li><li><b>그래서 이렇게</b> — 교안은 데이터를 둘로 나눕니다. O(관찰)는 센서가 잰 물리량(오븐 온도·진동·전력·압력), G(생성)는 사람과 시스템이 남긴 기록(생산 수량·작업자·로트·합격 판정)입니다. O는 센서 점검으로, G는 입력 절차로 품질을 지킵니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 체온계로 잰 열(O)과 환자가 적은 문진표(G)를 구분하는 것과 같습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안의 답은 O(관찰 = 센서): ① 오븐 온도 ③ 진동 ⑥ 전력 ⑧ 압력, G(생성 = MES 기록): ② 생산 수량 ④ 작업자 ⑤ 로트 ⑦ 합격 판정입니다. 다품종·다로트 현장에서는 관찰 60% · 생성 40% 정도로 섞여 있다고 봅니다.</p><p>교안은 공통 공정 뼈대를 다섯 단계(센서 → 수집 → 저장 → 분석 → 행동)로 그립니다. O 데이터는 센서에서, G 데이터는 수집·저장 단계의 기록에서 태어납니다.</p><p class="limit"><b>이 단계의 한계 —</b> 출처를 나눠도 “얼마면 이상인가”는 아직 모릅니다. 다음 단계에서 데이터 모양마다 정상 기준선을 세웁니다.</p></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>세 가지 데이터 모양과 정상 기준선 — 오븐 온도 ± 3σ</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: 정상 기준선</span><span class="tag a">기준: 집계표 가동률 0.85 이상 · 시계열 평균 ± 3σ · 샘플표 불량률 2% 이하</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>건조 오븐의 08:00~08:05 온도가 175 · 176 · 176 · 177 · 177 · 178°C였습니다. 그런데 8시 30분부터 10분 동안 156°C까지 내려갔습니다. 어디서부터 “이상”이라고 써야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — “평소보다 낮다”는 말은 사람마다 기준이 달라 보고서에 쓸 수 없습니다.</li><li><b>앞 방법의 한계</b> — 한 번 정한 숫자(예: 170°C 미만)를 모든 오븐에 쓰면 설비마다 다른 정상 폭을 무시합니다.</li><li><b>그래서 이렇게</b> — 교안은 데이터 모양별 기준선을 씁니다. ① 집계표(라인 일별 실적): 가동률 0.85 이상 ② 시계열(1분 간격 센서): 정상 구간의 평균 ± 3σ 이내 ③ 샘플표(제품 1건 1행): 불량 라벨 비율 2% 이하. 시계열은 정상 구간에서 평균과 σ를 계산해 범위를 만듭니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 아이의 키가 또래 평균에서 얼마나 떨어졌는지로 성장을 보는 것과 같습니다. 그 아이 반의 평균과 흩어짐이 기준입니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“± 3σ 범위는 어떻게 계산해요?”</p></div><p><b>학교 수학으로 보면</b> — 평균, 표준편차</p><div class="eqline">정상 범위 = 평균 − 3σ ~ 평균 + 3σ</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>평균</td><td>정상 구간 값의 합 ÷ 개수</td></tr><tr><td>σ(시그마)</td><td>표준편차 — 각 값이 평균에서 떨어진 거리의 제곱 평균에 제곱근</td></tr><tr><td>3σ</td><td>정상이라면 값 대부분이 들어오는 폭</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>평균 = (175+176+176+177+177+178) ÷ 6 = <b>176.5</b><br>편차 제곱 = 2.25+0.25+0.25+0.25+0.25+2.25 = 5.5 → ÷ 6 = 0.917 → √0.917 ≈ <b>0.957</b><br>범위 = 176.5 ± 3 × 0.957 = <b>173.6 ~ 179.4°C</b> → 156°C는 크게 벗어남</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>175도에서 178도는 정상 폭 안이고, 156도는 범위 아래로 17도 넘게 벗어났네요. 이제 “이상”이라고 쓸 근거가 생겼어요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>아래 손잡이로 드리프트 크기와 스파이크를 넣어 보세요. 기준선 밖으로 나간 점이 빨갛게 표시되고, 보고서 한 줄이 바뀝니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>평균에서 1도만 벗어나도 이상이라고 쓰자! 꼼꼼할수록 좋잖아!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>그러면 매일 이상 보고가 수십 건이야. 늑대 소년이 돼. 3σ는 진짜 이상만 남기는 폭이야.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 건조 오븐 1분 간격 온도와 ± 3σ 기준선 (교안 예시 기반)</p><div class="w-row"><label class="sl">드리프트(8:30부터 내려간 폭) <input type="range" id="dr" min="0" max="20" value="20"> <b id="drv"></b></label><label class="sl"><input type="checkbox" id="sp"> 8:15 스파이크</label><label class="sl"><input type="checkbox" id="ms"> 8:45 결측 구간</label></div><svg id="ov" viewBox="0 0 400 170" style="width:100%;max-width:560px;display:block"></svg><div class="w-out" id="ovout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안은 정상 시계열의 단서 네 가지를 듭니다. ① 평균선에 가까움 ② 변동 폭이 작음 ③ 추세 변화 없음 ④ 연속 결측 없음. 반대로 비정상 단서는 세 가지입니다. ① 드리프트(정상 범위에서 점점 멀어짐) ② 스파이크(단발성으로 급하게 튐) ③ 결측 구간(신호가 끊김).</p><p>교안의 다른 두 모양도 같은 방식입니다. 집계표에서는 가공 공정 가동률 0.71이 기준 0.85 아래이고, 샘플표에서는 H빔 500개 중 불량 라벨 비율 8%가 기준 2%를 넘습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 평균 ± 3σ 밖의 점은 “평소 흔들림으로는 설명하기 어려운 값”입니다. 보고서에는 이 점들만 시각과 함께 적고, 나머지는 “정상 범위”로 한 줄 요약합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 기준선은 정상 구간이 정말 정상이었을 때만 믿을 수 있습니다. 또 여러 비정상이 동시에 나오면 무엇이 원인인지 기준선만으로는 모릅니다. 다음 단계에서 인과 사슬로 풉니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 평균 ± 3σ 밖의 점은 “평소 흔들림으로는 설명하기 어려운 값”입니다. 보고서에는 이 점들만 시각과 함께 적고, 나머지는 “정상 범위”로 한 줄 요약합니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — “평소보다 낮다”는 말은 사람마다 기준이 달라 보고서에 쓸 수 없습니다.</li><li><b>앞 방법의 한계</b> — 한 번 정한 숫자(예: 170°C 미만)를 모든 오븐에 쓰면 설비마다 다른 정상 폭을 무시합니다.</li><li><b>그래서 이렇게</b> — 교안은 데이터 모양별 기준선을 씁니다. ① 집계표(라인 일별 실적): 가동률 0.85 이상 ② 시계열(1분 간격 센서): 정상 구간의 평균 ± 3σ 이내 ③ 샘플표(제품 1건 1행): 불량 라벨 비율 2% 이하. 시계열은 정상 구간에서 평균과 σ를 계산해 범위를 만듭니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 아이의 키가 또래 평균에서 얼마나 떨어졌는지로 성장을 보는 것과 같습니다. 그 아이 반의 평균과 흩어짐이 기준입니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“± 3σ 범위는 어떻게 계산해요?”</p></div><p><b>학교 수학으로 보면</b> — 평균, 표준편차</p><div class="eqline">정상 범위 = 평균 − 3σ ~ 평균 + 3σ</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>평균</td><td>정상 구간 값의 합 ÷ 개수</td></tr><tr><td>σ(시그마)</td><td>표준편차 — 각 값이 평균에서 떨어진 거리의 제곱 평균에 제곱근</td></tr><tr><td>3σ</td><td>정상이라면 값 대부분이 들어오는 폭</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>평균 = (175+176+176+177+177+178) ÷ 6 = <b>176.5</b><br>편차 제곱 = 2.25+0.25+0.25+0.25+0.25+2.25 = 5.5 → ÷ 6 = 0.917 → √0.917 ≈ <b>0.957</b><br>범위 = 176.5 ± 3 × 0.957 = <b>173.6 ~ 179.4°C</b> → 156°C는 크게 벗어남</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>175도에서 178도는 정상 폭 안이고, 156도는 범위 아래로 17도 넘게 벗어났네요. 이제 “이상”이라고 쓸 근거가 생겼어요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안은 정상 시계열의 단서 네 가지를 듭니다. ① 평균선에 가까움 ② 변동 폭이 작음 ③ 추세 변화 없음 ④ 연속 결측 없음. 반대로 비정상 단서는 세 가지입니다. ① 드리프트(정상 범위에서 점점 멀어짐) ② 스파이크(단발성으로 급하게 튐) ③ 결측 구간(신호가 끊김).</p><p>교안의 다른 두 모양도 같은 방식입니다. 집계표에서는 가공 공정 가동률 0.71이 기준 0.85 아래이고, 샘플표에서는 H빔 500개 중 불량 라벨 비율 8%가 기준 2%를 넘습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 기준선은 정상 구간이 정말 정상이었을 때만 믿을 수 있습니다. 또 여러 비정상이 동시에 나오면 무엇이 원인인지 기준선만으로는 모릅니다. 다음 단계에서 인과 사슬로 풉니다.</p></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>비정상 3유형과 인과 사슬 — 생산일보 초안 쓰기</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 비정상 3유형과 인과 사슬</span><span class="tag a">방법: 병목(흐름) · 공정 이상(원인) · 불량품(결과) → T+0 → T+30 순서로</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>오늘 같은 시간대에 카드 세 장이 들어왔습니다. 가공 공정 사이클 88초 → 128초, 오븐 온도 8:30부터 156°C로 하강, H빔 불량 라벨 비율 8%. 생산일보에는 이걸 어떤 순서로 써야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 이상을 들어온 순서대로 나열하면 원인과 결과가 뒤섞입니다.</li><li><b>앞 방법의 한계</b> — “불량이 늘었다, 라인이 막혔다”만 쓰면 다음 날 무엇을 고칠지 알 수 없습니다.</li><li><b>그래서 이렇게</b> — 교안의 3유형으로 먼저 나눕니다. ① 병목은 흐름의 문제(집계표) ② 공정 이상은 원인의 문제(시계열) ③ 불량품은 결과의 문제(샘플표). 그리고 시간 순서로 잇습니다. 공정 이상(T+0) → 불량품(T+10) → 재작업(T+15) → 병목(T+30). 보고서는 이 사슬 순서로 씁니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 교통사고 보고서를 “정체 발생”부터가 아니라 “빗길 미끄러짐 → 추돌 → 차로 막힘 → 정체” 순서로 쓰는 것과 같습니다.</div></div></div>
+<div class="linesim" data-cfg="{&quot;st&quot;: [{&quot;name&quot;: &quot;가공&quot;, &quot;ct&quot;: 88, &quot;up&quot;: 95}, {&quot;name&quot;: &quot;건조 오븐&quot;, &quot;ct&quot;: 70, &quot;up&quot;: 95}, {&quot;name&quot;: &quot;검사&quot;, &quot;ct&quot;: 40, &quot;up&quot;: 98}, {&quot;name&quot;: &quot;포장&quot;, &quot;ct&quot;: 30, &quot;up&quot;: 99}], &quot;uptime&quot;: true, &quot;speed&quot;: 60, &quot;presets&quot;: [{&quot;label&quot;: &quot;가공 사이클 88→128초&quot;, &quot;ct&quot;: [1.4545454545454546, 1, 1, 1]}, {&quot;label&quot;: &quot;오븐 가동률 95→70%&quot;, &quot;up&quot;: [0, -25, 0, 0]}]}"></div><p class="fxcap">▶ 오늘 들어온 카드 ①(가공 사이클 88→128초)과 ②(오븐 이상)를 버튼으로 재현해 보세요. 어느 쪽이 라인 전체 생산량을 끌어내리는지가 생산일보의 첫 줄이 됩니다.</p><div class="aidemo" data-cfg="{&quot;title&quot;: &quot;생산일보 초안 · 인과 순서로&quot;, &quot;turns&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;text&quot;: &quot;오늘 카드 세 장으로 생산일보 초안을 써 줘. ① 가공 사이클 88초→128초 ② 오븐 온도 8:30부터 156°C로 하강 ③ H빔 불량 라벨 8%. 관찰값과 추정을 나누고, 원인→결과 순서로 써. 모르는 값은 [확인필요].&quot;}, {&quot;role&quot;: &quot;ai&quot;, &quot;text&quot;: &quot;# 생산일보 초안 (예시)\n| 구분 | 내용 | 근거 |\n| 관찰 | 오븐 온도 08:30부터 156°C (기준 175~178°C) | 온도 센서 |\n| 관찰 | 가공 사이클 88초 → 128초 | 설비 로그 |\n| 관찰 | H빔 불량 라벨 비율 8% | 검사 기록 |\n| 추정 | 오븐 저온 → 건조 부족 → 불량 증가 | [확인필요] 같은 로트 대조 |\n**조치 제안** — 오븐 히터 점검을 먼저, 가공 사이클 지연 원인은 [확인필요]로 담당자 확인.&quot;}]}"></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>카드 세 장에 유형을 붙이고, 아래 네 단계 사슬을 시간 순서로 눌러 보세요. 다 맞추면 생산일보 초안이 만들어집니다.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>라인이 막힌 게 제일 크니까 병목부터 보고하자! 병목이 원인이지!</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>병목은 T+30, 마지막 결과야. 오븐 온도가 먼저 떨어졌어. 원인부터 써야 내일 오븐을 고치지.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 상황 카드 분류 + 인과 사슬 순서 → 생산일보 초안</p><div id="cards"></div><div class="chipset" id="chain" style="margin-top:8px"></div><div class="promptbox" id="daily"></div><div class="w-out" id="cout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안의 3유형 비교표는 이렇습니다. 병목은 “흐름의 문제”로 사이클↑·가동률↓·WIP↑가 흔적이고 집계표에 담깁니다. 공정 이상은 “원인의 문제”로 드리프트·스파이크·결측이 흔적이고 시계열에 담깁니다. 불량품은 “결과의 문제”로 라벨 1 비율↑·치수 이탈·결집이 흔적이고 샘플표에 담깁니다.</p><p>세 유형은 독립 사건이 아닙니다. 교안의 예에서 오븐 드리프트(T+0) 뒤 10분 만에 검사 라인 불량 라벨이 5%에서 12%로 오르고, 재작업이 검사·포장 WIP를 늘려 30분 뒤 병목이 생깁니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 사슬 순서로 쓴 생산일보는 첫 줄이 곧 내일의 조치(오븐 점검)가 됩니다. 결과(병목)부터 쓴 보고서는 엉뚱한 공정에 사람을 보냅니다.</p><p class="limit"><b>이 단계의 한계 —</b> 초안의 판정(정상/이상, 합격/불합격)이 맞는지는 판정 기준이 얼마나 명확하냐에 달렸습니다. 다음 챕터에서 품질 판정 기준서를 다룹니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 사슬 순서로 쓴 생산일보는 첫 줄이 곧 내일의 조치(오븐 점검)가 됩니다. 결과(병목)부터 쓴 보고서는 엉뚱한 공정에 사람을 보냅니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 이상을 들어온 순서대로 나열하면 원인과 결과가 뒤섞입니다.</li><li><b>앞 방법의 한계</b> — “불량이 늘었다, 라인이 막혔다”만 쓰면 다음 날 무엇을 고칠지 알 수 없습니다.</li><li><b>그래서 이렇게</b> — 교안의 3유형으로 먼저 나눕니다. ① 병목은 흐름의 문제(집계표) ② 공정 이상은 원인의 문제(시계열) ③ 불량품은 결과의 문제(샘플표). 그리고 시간 순서로 잇습니다. 공정 이상(T+0) → 불량품(T+10) → 재작업(T+15) → 병목(T+30). 보고서는 이 사슬 순서로 씁니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 교통사고 보고서를 “정체 발생”부터가 아니라 “빗길 미끄러짐 → 추돌 → 차로 막힘 → 정체” 순서로 쓰는 것과 같습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안의 3유형 비교표는 이렇습니다. 병목은 “흐름의 문제”로 사이클↑·가동률↓·WIP↑가 흔적이고 집계표에 담깁니다. 공정 이상은 “원인의 문제”로 드리프트·스파이크·결측이 흔적이고 시계열에 담깁니다. 불량품은 “결과의 문제”로 라벨 1 비율↑·치수 이탈·결집이 흔적이고 샘플표에 담깁니다.</p><p>세 유형은 독립 사건이 아닙니다. 교안의 예에서 오븐 드리프트(T+0) 뒤 10분 만에 검사 라인 불량 라벨이 5%에서 12%로 오르고, 재작업이 검사·포장 WIP를 늘려 30분 뒤 병목이 생깁니다.</p><p class="limit"><b>이 단계의 한계 —</b> 초안의 판정(정상/이상, 합격/불합격)이 맞는지는 판정 기준이 얼마나 명확하냐에 달렸습니다. 다음 챕터에서 품질 판정 기준서를 다룹니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>세 카드를 AI에 넣고 “생산일보를 써 줘”라고만 했더니 이렇게 나왔습니다. <b>“금일 가공 공정에서 병목이 발생해 생산성이 저하되었으며, 이로 인해 작업자 피로가 누적되어 H빔 불량이 증가한 것으로 판단됩니다. 오븐 온도는 다소 변동이 있었으나 안정적이었습니다.”</b></p><ol><li>인과가 거꾸로입니다. 병목이 불량을 만든 것이 아니라 오븐 이상 → 불량 → 재작업 → 병목입니다.</li><li>“작업자 피로”는 카드 어디에도 없는 원인입니다. 논리 비약입니다.</li><li>156°C를 “다소 변동, 안정적”이라고 썼습니다. 기준선(173.6~179.4°C)을 주지 않은 결과입니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>AI에게 기준선과 3유형, 시간 순서를 함께 주고 다시 쓰게 하세요. 그리고 원인 문장마다 근거 카드를 달게 하세요.</p></div></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>보고서 항목을 O(관찰)와 G(생성)로 나눴다</li><li>집계표 · 시계열 · 샘플표마다 정상 기준선을 숫자로 적었다</li><li>비정상을 3유형으로 나누고 T+0 → T+30 사슬 순서로 생산일보 초안을 썼다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>오늘 라인 데이터를 줄게. 기준선은 가동률 0.85 이상, 오븐 온도 173.6~179.4°C, 불량률 2% 이하야. 기준선을 벗어난 것만 골라 병목 · 공정 이상 · 불량품으로 나누고, 시간 순서(원인 → 결과)로 생산일보 초안을 써 줘. 문장마다 근거 데이터를 괄호로 달고, 근거가 없는 추정은 쓰지 마.</q></p></div>
 <div class="quiz" data-quiz="s3"></div>
@@ -703,6 +780,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>시각화 · 대시보드 — 질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 31 해설 — 질문마다 맞는 그래프(막대 · 선 · 산점도 · 누적 막대 · 막대 분포)를 고르고 AI에게 자연어로 그래프를 부탁하는 법, AI4I 100행으로 정상 · 주의 · 위험 KPI 화면과 작업지시서 카드 목록을 만들고, 혼동행렬 대시보드에서 정확도 대신 놓친 고장을 맨 앞에 두는 배치를 비교합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="시각화 · 대시보드 — 질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch31_dashboard.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_31.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="시각화 · 대시보드 — 질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>시각화 · 대시보드 — 질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 31 해설 — 질문마다 맞는 그래프(막대 · 선 · 산점도 · 누적 막대 · 막대 분포)를 고르고 AI에게 자연어로 그래프를 부탁하는 법, AI4I 100행으로 정상 · 주의 · 위험 KPI 화면과 작업지시서 카드 목록을 만들고, 혼동행렬 대시보드에서 정확도 대신 놓친 고장을 맨 앞에 두는 배치를 비교합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="시각화 · 대시보드 — 질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch31_dashboard.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_31.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="시각화 · 대시보드 — 질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,38 +457,114 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">31</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 그래프 고르기</a><a href="#s2">2 KPI 화면</a><a href="#s3">3 놓친 고장 먼저</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch31"><canvas aria-label="흰 작업대 위에 큰 화면 하나가 서 있고, 화면 맨 위에 빨간 숫자 카드 하나와 그 아래 막대 · 선 그래프가 놓인 3D 장면"></canvas><div class="hud"><b>대시보드</b> · 질문 → 그래프 → KPI 화면 · 작업지시서 카드 → 놓친 고장 먼저 배치</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 31 · 실습</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 31 · 실습 단계 · 실습</div><h1>시각화 · 대시보드<br><span style="font-size:.55em;color:#5b6874">질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드</span></h1><p class="question">“분석 결과를 현장 사람들이 매일 함께 보게 하려면, 어떤 그래프를 어떤 순서로 한 화면에 놓아야 할까?”</p><p>챕터 24~30에서 분류 · 원인 · 이상 탐지 · 외관검사 결과를 만들었습니다. 결과가 분석한 사람 노트북에만 있으면 현장은 바뀌지 않습니다. 이번 챕터는 그 결과를 현장 사람들이 함께 보는 화면으로 옮깁니다. 강좌 실습의 작업지시서 카드 앱과 혼동행렬 대시보드가 바탕입니다. 그래프 고르기, KPI 화면, 무엇을 맨 앞에 둘지 세 가지를 봅니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>5가지</b><span>막대 · 선 · 산점도 · 누적 막대 · 막대 분포</span></div><div><b>3구간</b><span>정상 48 · 주의 39 · 위험 13 (AI4I 100행)</span></div><div><b>맨 앞</b><span>놓친 고장(FN) 카드</span></div><div><b>1화면</b><span>현장용은 스크롤 없이</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>대시보드는 예쁜 그림이 아니라, 아침 회의에서 “오늘 무엇부터 할지”를 정하게 하는 화면입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>정확도 95%를 제일 크게 띄우자! 보기만 해도 기분 좋게!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>그 화면에서 놓친 고장 네 대는 맨 아래 작은 글씨야. 아무도 안 봐.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_31.webp" width="1280" height="720" alt="시각화 · 대시보드 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 31 · 실습 단계 · 실습</div><h1>시각화 · 대시보드<br><span style="font-size:.55em;color:#5b6874">질문에 맞는 그래프 고르기 → 현장 공유용 KPI 화면 → 놓친 고장을 맨 앞에 두는 혼동행렬 대시보드</span></h1><p class="question">“분석 결과를 현장 사람들이 매일 함께 보게 하려면, 어떤 그래프를 어떤 순서로 한 화면에 놓아야 할까?”</p><p>챕터 24~30에서 분류 · 원인 · 이상 탐지 · 외관검사 결과를 만들었습니다. 결과가 분석한 사람 노트북에만 있으면 현장은 바뀌지 않습니다. 이번 챕터는 그 결과를 현장 사람들이 함께 보는 화면으로 옮깁니다. 강좌 실습의 작업지시서 카드 앱과 혼동행렬 대시보드가 바탕입니다. 그래프 고르기, KPI 화면, 무엇을 맨 앞에 둘지 세 가지를 봅니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>5가지</b><span>막대 · 선 · 산점도 · 누적 막대 · 막대 분포</span></div><div><b>3구간</b><span>정상 48 · 주의 39 · 위험 13 (AI4I 100행)</span></div><div><b>맨 앞</b><span>놓친 고장(FN) 카드</span></div><div><b>1화면</b><span>현장용은 스크롤 없이</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>대시보드는 예쁜 그림이 아니라, 아침 회의에서 “오늘 무엇부터 할지”를 정하게 하는 화면입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>정확도 95%를 제일 크게 띄우자! 보기만 해도 기분 좋게!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>그 화면에서 놓친 고장 네 대는 맨 아래 작은 글씨야. 아무도 안 봐.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 질문에 맞는 그래프를 고르고, 현장과 관리자에게 필요한 숫자를 한 화면에 순서대로 놓는 법을 배웁니다.</li><li><b>왜 중요한가</b> 그래프 종류가 질문과 맞지 않으면 잘못 읽히고, 보기 좋은 숫자(정확도)를 앞에 두면 위험한 숫자(놓친 고장)가 묻힙니다.</li><li><b>업무에서는</b> 아침 회의 화면 맨 위에 “위험 설비 수 · 놓친 고장”, 그 아래 추세, 맨 아래 상세 카드를 두는 대시보드를 만듭니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>KPI</b> — 핵심 성과 지표(Key Performance Indicator) — 매일 확인할 몇 개의 숫자</li><li><b>대시보드</b> — 여러 지표와 그래프를 한 화면에 모은 것. 자동차 계기판에서 온 말</li><li><b>FN</b> — 놓친 고장 · 놓친 불량(False Negative)</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 26에서 막대 분포와 산점도를 그렸고, 챕터 28에서 정상 · 주의 · 위험 구간과 담당을, 챕터 30에서 주간 점검 그래프를 봤습니다. 이번에는 그것들을 한 화면에 놓습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 31 페이지</a><span>강좌 안내에서 챕터 31로 이동 — 작업지시서 카드 앱과 혼동행렬 대시보드</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 26에서 막대 분포와 산점도를 그렸고, 챕터 28에서 정상 · 주의 · 위험 구간과 담당을, 챕터 30에서 주간 점검 그래프를 봤습니다. 이번에는 그것들을 한 화면에 놓습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 31 페이지</a><span>강좌 안내에서 챕터 31로 이동 — 작업지시서 카드 앱과 혼동행렬 대시보드</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>질문마다 맞는 그래프가 있다</b>추세를 원그래프로 그리면 아무것도 안 보입니다.</div><div><span class="n">2</span><b>보는 사람마다 필요한 숫자가 다르다</b>현장은 “지금 무엇을”, 관리자는 “추세가 어떻게”를 봅니다.</div><div><span class="n">3</span><b>배치가 판단을 바꾼다</b>맨 앞의 큰 숫자가 회의의 결론이 됩니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 26(분포 · 산점도) → 챕터 28(구간 · 알림) → 챕터 30(주간 점검) → <b>챕터 31(현장 공유 대시보드)</b> → 챕터 32(종합 프로젝트 · 배포)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>KPI 화면과 혼동행렬은 실습 데이터 AI4I 100행으로 브라우저에서 바로 계산해요. 그래프는 외부 라이브러리 없이 그렸어요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>질문에 맞는 그래프 — 그리고 AI에게 자연어로 부탁하기</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 차트 선택</span><span class="tag a">비교 → 막대 · 추세 → 선 · 관계 → 산점도 · 구성 → 누적 막대 · 분포 → 막대 분포(히스토그램)</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>아침 회의에서 여섯 가지 질문이 나왔습니다. “교대별 불량 수는?”, “8주 동안 판정 불가 비율은?”, “토크와 고장은 관계가 있나?” 질문마다 어떤 그래프가 맞을까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 같은 데이터도 그래프 종류에 따라 보이는 것이 다릅니다.</li><li><b>앞 방법의 한계</b> — AI에게 “그래프 그려 줘”라고만 하면 AI가 아무 그래프나 고릅니다. 원그래프 열두 조각처럼 읽을 수 없는 그림이 오기도 합니다.</li><li><b>그래서 이렇게</b> — 질문의 종류로 고릅니다. ① 묶음끼리 비교 → 막대 ② 시간에 따른 변화 → 선 ③ 두 값의 관계 → 산점도 ④ 전체 안의 구성 → 누적 막대 ⑤ 값이 어떻게 퍼져 있나 → 막대 분포. 그리고 AI에게 부탁할 때 “질문 · 그래프 종류 · 가로축 · 세로축 · 강조할 것”을 함께 적습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 길을 물을 때는 지도를, 시간을 물을 때는 시계를 보여 줍니다. 질문과 도구가 맞아야 답이 바로 보입니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>질문마다 그래프를 골라 보세요. 다 고르면 AI에게 보낼 그래프 요청문이 함께 나옵니다.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>원그래프가 제일 예쁘니까 다 원그래프로 하자!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>8주 추세를 원그래프로 그리면 여덟 조각 파이야. 오르는지 내리는지 하나도 안 보여.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 회의 질문 여섯 개에 그래프 고르기</p><div id="ch"></div><div class="w-out" id="chout"></div><div class="promptbox" id="chp"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>자연어로 그래프를 부탁할 때 가장 자주 빠지는 것은 “강조할 것”입니다. “8주 판정 불가 비율을 선그래프로, 가로축 주차, 세로축 %, 점검 기준 5%를 빨간 점선으로”처럼 기준선 하나를 넣으면 그래프가 판단의 도구가 됩니다. 챕터 30의 주간 점검 그래프가 그 예입니다.</p><p>색도 약속을 정합니다. 이 연구실은 빨강 = 위험 · 놓침, 주황 = 주의 · 기준선, 청록 = 정상으로 씁니다. 화면마다 색의 뜻이 바뀌면 사람들이 잘못 읽습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 질문의 종류(비교 · 추세 · 관계 · 구성 · 분포)를 먼저 정하면 그래프는 저절로 정해집니다. AI 요청문에는 축과 기준선을 꼭 적습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 그래프 하나를 잘 골라도 여러 그래프를 어떻게 한 화면에 놓을지는 별개의 문제입니다. 다음 단계에서 KPI 화면을 만듭니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 질문의 종류(비교 · 추세 · 관계 · 구성 · 분포)를 먼저 정하면 그래프는 저절로 정해집니다. AI 요청문에는 축과 기준선을 꼭 적습니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 같은 데이터도 그래프 종류에 따라 보이는 것이 다릅니다.</li><li><b>앞 방법의 한계</b> — AI에게 “그래프 그려 줘”라고만 하면 AI가 아무 그래프나 고릅니다. 원그래프 열두 조각처럼 읽을 수 없는 그림이 오기도 합니다.</li><li><b>그래서 이렇게</b> — 질문의 종류로 고릅니다. ① 묶음끼리 비교 → 막대 ② 시간에 따른 변화 → 선 ③ 두 값의 관계 → 산점도 ④ 전체 안의 구성 → 누적 막대 ⑤ 값이 어떻게 퍼져 있나 → 막대 분포. 그리고 AI에게 부탁할 때 “질문 · 그래프 종류 · 가로축 · 세로축 · 강조할 것”을 함께 적습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 길을 물을 때는 지도를, 시간을 물을 때는 시계를 보여 줍니다. 질문과 도구가 맞아야 답이 바로 보입니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>자연어로 그래프를 부탁할 때 가장 자주 빠지는 것은 “강조할 것”입니다. “8주 판정 불가 비율을 선그래프로, 가로축 주차, 세로축 %, 점검 기준 5%를 빨간 점선으로”처럼 기준선 하나를 넣으면 그래프가 판단의 도구가 됩니다. 챕터 30의 주간 점검 그래프가 그 예입니다.</p><p>색도 약속을 정합니다. 이 연구실은 빨강 = 위험 · 놓침, 주황 = 주의 · 기준선, 청록 = 정상으로 씁니다. 화면마다 색의 뜻이 바뀌면 사람들이 잘못 읽습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 그래프 하나를 잘 골라도 여러 그래프를 어떻게 한 화면에 놓을지는 별개의 문제입니다. 다음 단계에서 KPI 화면을 만듭니다.</p></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>현장 공유 KPI 화면 — 정상 · 주의 · 위험과 작업지시서 카드</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: KPI 대시보드</span><span class="tag a">위에서 아래로: KPI 카드 네 개 → 구간 막대 → 위험 설비 카드 목록(책임자 · 행동 · 시한)</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>AI4I 설비 100대의 마모 점수로 아침 회의 화면을 만듭니다. 현장 반장은 “지금 무엇을 해야 하나”, 공장장은 “전체가 괜찮은가”를 봅니다. 한 화면에 무엇을 어떤 순서로 놓을까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 숫자를 다 넣으면 화면이 표가 되고, 아무것도 눈에 들어오지 않습니다.</li><li><b>앞 방법의 한계</b> — 보는 사람마다 필요한 숫자가 달라 한 화면에 다 맞추기 어렵습니다.</li><li><b>그래서 이렇게</b> — ① 맨 위 KPI 카드 네 개(위험 설비 수 · 주의 설비 수 · 평균 마모 점수 · 고장 수) ② 그 아래 구간 막대(정상 · 주의 · 위험) ③ 맨 아래 위험 설비 카드 목록 — 교안의 작업지시서 카드처럼 책임자 · 행동 · 시한을 붙입니다. 현장용은 스크롤 없이 한 화면, 상세는 눌러서 엽니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 자동차 계기판은 속도 · 연료 · 경고등만 크게 보여 줍니다. 엔진 온도 기록 전체는 정비소에서 봅니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>구간 경계와 보기 대상을 바꿔 보세요. 카드 숫자와 아래 목록이 함께 바뀝니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>설비 100대 표를 통째로 띄우자! 정보는 많을수록 좋아!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>반장님은 위험 13대만 보면 돼. 그 13대에 누가 언제까지 뭘 할지가 붙어 있어야 해.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — AI4I 100행으로 아침 회의 화면 만들기</p><label class="sl">주의 경계 <input type="range" id="k1" min="0.2" max="0.6" step="0.05" value="0.40"> <b id="k1v"></b></label><label class="sl">위험 경계 <input type="range" id="k2" min="0.5" max="0.9" step="0.05" value="0.70"> <b id="k2v"></b></label><div class="chipset"><button type="button" class="bt" id="vw0" aria-pressed="true">현장 반장용</button><button type="button" class="bt" id="vw1" aria-pressed="false">공장장용</button></div><div id="kc" class="chipset" style="gap:10px"></div><svg id="kb" viewBox="0 0 600 90" role="img" aria-label="정상 · 주의 · 위험 설비 수 막대"></svg><div id="kl"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안의 작업지시서 카드 앱은 위험 자리의 카드를 “책임자 / 행동 / 시한”이 단단한 카드로 만듭니다. 대시보드의 맨 아래 목록이 바로 그 카드 묶음입니다. 숫자를 본 사람이 같은 화면에서 바로 누구에게 무엇을 시킬지 알 수 있어야 합니다.</p><p>현장 반장용 화면은 “지금 할 일” 중심(위험 목록 위로), 공장장용 화면은 “전체 상태” 중심(구간 비율 · 평균 · 고장 수 위로)으로 순서만 바꿉니다. 같은 데이터, 같은 계산에서 순서만 다른 두 화면이면 숫자가 어긋날 일이 없습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 0.40 · 0.70 경계에서 위험 설비는 13대이고, 화면 맨 아래에 13장의 작업지시서 카드가 팀장 · 안전요원 · 1시간 시한과 함께 나옵니다.</p><p class="limit"><b>이 단계의 한계 —</b> 이 화면은 “지금 상태”만 보여 줍니다. 판정기 자체가 얼마나 믿을 만한지(놓친 고장)는 따로 보여 줘야 합니다. 다음 단계에서 봅니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 0.40 · 0.70 경계에서 위험 설비는 13대이고, 화면 맨 아래에 13장의 작업지시서 카드가 팀장 · 안전요원 · 1시간 시한과 함께 나옵니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 숫자를 다 넣으면 화면이 표가 되고, 아무것도 눈에 들어오지 않습니다.</li><li><b>앞 방법의 한계</b> — 보는 사람마다 필요한 숫자가 달라 한 화면에 다 맞추기 어렵습니다.</li><li><b>그래서 이렇게</b> — ① 맨 위 KPI 카드 네 개(위험 설비 수 · 주의 설비 수 · 평균 마모 점수 · 고장 수) ② 그 아래 구간 막대(정상 · 주의 · 위험) ③ 맨 아래 위험 설비 카드 목록 — 교안의 작업지시서 카드처럼 책임자 · 행동 · 시한을 붙입니다. 현장용은 스크롤 없이 한 화면, 상세는 눌러서 엽니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 자동차 계기판은 속도 · 연료 · 경고등만 크게 보여 줍니다. 엔진 온도 기록 전체는 정비소에서 봅니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안의 작업지시서 카드 앱은 위험 자리의 카드를 “책임자 / 행동 / 시한”이 단단한 카드로 만듭니다. 대시보드의 맨 아래 목록이 바로 그 카드 묶음입니다. 숫자를 본 사람이 같은 화면에서 바로 누구에게 무엇을 시킬지 알 수 있어야 합니다.</p><p>현장 반장용 화면은 “지금 할 일” 중심(위험 목록 위로), 공장장용 화면은 “전체 상태” 중심(구간 비율 · 평균 · 고장 수 위로)으로 순서만 바꿉니다. 같은 데이터, 같은 계산에서 순서만 다른 두 화면이면 숫자가 어긋날 일이 없습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 이 화면은 “지금 상태”만 보여 줍니다. 판정기 자체가 얼마나 믿을 만한지(놓친 고장)는 따로 보여 줘야 합니다. 다음 단계에서 봅니다.</p></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>혼동행렬 대시보드 — 정확도 대신 놓친 고장을 맨 앞에</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 지표 배치</span><span class="tag a">배치 순서: ① 놓친 고장(FN) ② 재현율 ③ 헛걸음(FP) · 알림 수 ④ 정확도</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>마모 점수 알림 기준을 정하는 회의입니다. 화면 맨 위 큰 숫자가 “정확도 96%”인 화면과 “놓친 고장 4대”인 화면이 있습니다. 같은 기준, 같은 데이터입니다. 어느 화면이 회의를 바른 결론으로 이끌까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 사람은 화면 맨 위의 큰 숫자를 결론으로 받아들입니다.</li><li><b>앞 방법의 한계</b> — 고장이 드물면 정확도는 늘 높게 나옵니다(챕터 24의 “정확도는 다수를 따라간다”). 정확도를 맨 앞에 두면 위험한 기준이 좋아 보입니다.</li><li><b>그래서 이렇게</b> — 혼동행렬 대시보드의 순서를 정해 둡니다. ① 놓친 고장(FN) — 빨간 큰 카드 ② 재현율 ③ 헛걸음(FP)과 알림 수 ④ 정확도는 맨 뒤 작게. 그리고 기준 손잡이를 같은 화면에 두어 “기준을 바꾸면 무엇이 바뀌는지”를 회의에서 함께 봅니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 건강검진 결과지에서 “정상 항목 48개”보다 “재검 필요 1개”가 맨 위에 있어야 합니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>알림 기준을 움직이고, 배치를 바꿔 보세요. 같은 숫자인데 맨 위에 무엇이 오느냐에 따라 느낌이 달라집니다.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>기준 0.90이면 정확도 96%! 최고 기준이야, 이걸로 정하자!</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>0.90이면 고장 6대 중 4대를 놓쳐. 놓친 고장 카드를 맨 위에 두면 아무도 0.90을 고르지 않아.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 알림 기준과 혼동행렬 대시보드 (AI4I 100행)</p><label class="sl">마모 알림 기준 <input type="range" id="ft" min="0.1" max="0.95" step="0.05" value="0.90"> <b id="ftv"></b></label><div class="chipset"><button type="button" class="bt" id="fl0" aria-pressed="true">놓친 고장 먼저</button><button type="button" class="bt" id="fl1" aria-pressed="false">정확도 먼저</button></div><div id="fc"></div><div class="tbl"><table id="fm"></table></div></div>
-<div class="explain"><b>풀어서 보면</b><p>강좌 실습의 혼동행렬 대시보드는 네 자리 표와 지표 카드를 한 화면에 둡니다. 여기서 정할 것은 계산이 아니라 순서입니다. 이 연구실의 기본 순서는 놓친 고장 → 재현율 → 헛걸음 · 알림 수 → 정확도입니다. 챕터 24 교안의 한 줄 “몇 개 맞혔냐 말고, 몇 개 놓쳤냐로 보고하라”를 화면 배치로 옮긴 것입니다.</p><p>기준 0.30에서는 놓친 고장 0대, 알림 65대입니다. 0.40에서는 놓친 고장 1대, 알림 52대입니다. 어느 쪽을 고를지는 챕터 24 · 28처럼 놓침과 알림의 비용으로 정합니다. 대시보드는 그 맞교환을 회의 자리에서 바로 보이게 하는 도구입니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 기준 0.90은 정확도 96%로 가장 높지만 놓친 고장이 4대입니다. 놓친 고장을 맨 앞에 두면 회의는 0.30~0.40 사이에서 알림 수와 맞바꾸는 논의로 갑니다.</p><p class="limit"><b>이 단계의 한계 —</b> 대시보드는 분석 결과를 보여 주는 화면입니다. 이 결과를 현장에서 매일 쓰는 도구로 배포하는 방식은 다음 챕터 종합 프로젝트에서 정합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 기준 0.90은 정확도 96%로 가장 높지만 놓친 고장이 4대입니다. 놓친 고장을 맨 앞에 두면 회의는 0.30~0.40 사이에서 알림 수와 맞바꾸는 논의로 갑니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 사람은 화면 맨 위의 큰 숫자를 결론으로 받아들입니다.</li><li><b>앞 방법의 한계</b> — 고장이 드물면 정확도는 늘 높게 나옵니다(챕터 24의 “정확도는 다수를 따라간다”). 정확도를 맨 앞에 두면 위험한 기준이 좋아 보입니다.</li><li><b>그래서 이렇게</b> — 혼동행렬 대시보드의 순서를 정해 둡니다. ① 놓친 고장(FN) — 빨간 큰 카드 ② 재현율 ③ 헛걸음(FP)과 알림 수 ④ 정확도는 맨 뒤 작게. 그리고 기준 손잡이를 같은 화면에 두어 “기준을 바꾸면 무엇이 바뀌는지”를 회의에서 함께 봅니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 건강검진 결과지에서 “정상 항목 48개”보다 “재검 필요 1개”가 맨 위에 있어야 합니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>강좌 실습의 혼동행렬 대시보드는 네 자리 표와 지표 카드를 한 화면에 둡니다. 여기서 정할 것은 계산이 아니라 순서입니다. 이 연구실의 기본 순서는 놓친 고장 → 재현율 → 헛걸음 · 알림 수 → 정확도입니다. 챕터 24 교안의 한 줄 “몇 개 맞혔냐 말고, 몇 개 놓쳤냐로 보고하라”를 화면 배치로 옮긴 것입니다.</p><p>기준 0.30에서는 놓친 고장 0대, 알림 65대입니다. 0.40에서는 놓친 고장 1대, 알림 52대입니다. 어느 쪽을 고를지는 챕터 24 · 28처럼 놓침과 알림의 비용으로 정합니다. 대시보드는 그 맞교환을 회의 자리에서 바로 보이게 하는 도구입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 대시보드는 분석 결과를 보여 주는 화면입니다. 이 결과를 현장에서 매일 쓰는 도구로 배포하는 방식은 다음 챕터 종합 프로젝트에서 정합니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>AI에게 대시보드 요약 문장을 부탁했더니 이렇게 왔습니다. <b>“알림 기준 0.90 적용 시 정확도 96.0%로 최적입니다. 헛걸음 0건으로 현장 부담이 없습니다. 도입을 권고합니다.”</b></p><ol><li>정확도와 헛걸음 숫자는 맞습니다. 그런데 놓친 고장 4대(재현율 33%)가 빠졌습니다.</li><li>“최적”의 기준이 정확도 하나입니다. 고장이 6%뿐인 데이터에서는 “전부 정상”도 94%입니다.</li><li>요약 문장에도 대시보드와 같은 순서(놓친 고장 먼저)를 지키라고 다시 부탁합니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>AI의 요약도 화면 배치처럼 순서가 결론을 만듭니다. 요약 첫 문장에 놓친 고장 수가 오게 부탁하세요.</p></div></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>질문의 종류(비교 · 추세 · 관계 · 구성 · 분포)로 그래프를 고르고, AI 요청문에 축과 기준선을 적었다</li><li>KPI 카드 → 구간 막대 → 작업지시서 카드 순으로 현장용 화면을 만들었다</li><li>혼동행렬 대시보드에서 놓친 고장을 맨 앞, 정확도를 맨 뒤에 두었다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>설비 데이터(AI4I 100행)로 HTML 한 장짜리 아침 회의 대시보드를 만들어 줘. [맨 위] KPI 카드 네 개: 놓친 고장(빨강, 가장 크게) · 위험 설비 수 · 알림 수 · 정확도(가장 작게). [가운데] 정상(0~0.40) · 주의(0.40~0.70) · 위험(0.70 이상) 설비 수 가로 막대, 색은 청록 · 주황 · 빨강. [아래] 위험 설비 카드: UID · 마모 점수 · 책임자(팀장 + 안전요원) · 행동(즉시 가동 중지 · 교체) · 시한(1시간 내). [조건] 외부 라이브러리 없이, 휴대폰 화면에서 가로 스크롤이 생기지 않게.</q></p></div>
 <div class="quiz" data-quiz="s3"></div>
@@ -702,6 +778,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

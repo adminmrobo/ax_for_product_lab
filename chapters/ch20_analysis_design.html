@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>데이터 분석 프로젝트 설계 — 질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 20 해설 — 현장 질문을 분류(정상인가)와 회귀(얼마나 더 쓸 수 있나)로 나누고, AI4I 2020 실습 데이터 14개 컬럼을 입력 · 제외 · 분류 정답 · 회귀 정답의 네 묶음으로 정리하고, 결과를 JSON 한 줄로 받는 약속과 평가 지표(정확도 · MAE · RMSE)를 미리 정하는 분석 계획을 세웁니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="데이터 분석 프로젝트 설계 — 질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch20_analysis_design.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_20.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="데이터 분석 프로젝트 설계 — 질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>데이터 분석 프로젝트 설계 — 질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 20 해설 — 현장 질문을 분류(정상인가)와 회귀(얼마나 더 쓸 수 있나)로 나누고, AI4I 2020 실습 데이터 14개 컬럼을 입력 · 제외 · 분류 정답 · 회귀 정답의 네 묶음으로 정리하고, 결과를 JSON 한 줄로 받는 약속과 평가 지표(정확도 · MAE · RMSE)를 미리 정하는 분석 계획을 세웁니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="데이터 분석 프로젝트 설계 — 질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch20_analysis_design.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_20.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="데이터 분석 프로젝트 설계 — 질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,38 +457,114 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">20</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 질문 라우팅</a><a href="#s2">2 컬럼 네 묶음</a><a href="#s3">3 출력 · 채점</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch20"><canvas aria-label="흰 작업대 위에 질문 카드가 두 갈래(라벨 상자와 눈금자)로 나뉘고, 그 아래 데이터 열이 네 묶음으로 정리된 3D 장면"></canvas><div class="hud"><b>분석 설계</b> · 질문 라우팅 → 컬럼 네 묶음 → 출력 약속 · 평가 지표</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 20 · 특화</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 20 · 특화 단계 · 실습</div><h1>데이터 분석 프로젝트 설계<br><span style="font-size:.55em;color:#5b6874">질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표</span></h1><p class="question">“분석을 시작하기 전에, 무엇을 정해 두어야 결과가 현장 행동으로 이어질까?”</p><p>챕터 19의 작업지시서 카드는 “마모 점수 0.78”이라는 숫자에서 시작했습니다. 그 숫자는 누가, 어떤 데이터로, 어떤 질문에 답해 만든 걸까요? 이번 챕터는 분석에 들어가기 전에 정할 것 세 가지를 실습 데이터로 정합니다. 무엇을 물을지, 어떤 열을 쓸지, 답을 어떤 모양으로 받고 어떻게 채점할지입니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>2갈래</b><span>분류(라벨) · 회귀(숫자)</span></div><div><b>14열 → 4묶음</b><span>입력 5 · 제외 1 · 분류 정답 6 · 회귀 정답 2</span></div><div><b>JSON 한 줄</b><span>{prediction, confidence} · {estimated_wear, rationale}</span></div><div><b>MAE 0.063</b><span>예시 세 건의 평균 절대 오차</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>분석 프로젝트의 절반은 분석 전에 끝납니다. 질문과 열과 답의 모양을 먼저 정하세요.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>데이터 파일 통째로 AI에 넣고 “분석해 줘” 하면 되지! 열이 많을수록 좋잖아?</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>UID 같은 부품 번호를 입력으로 넣으면 AI가 번호 순서로 고장을 맞히는 척해. 빼야 할 열이 있어.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_20.webp" width="1280" height="720" alt="데이터 분석 프로젝트 설계 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 20 · 특화 단계 · 실습</div><h1>데이터 분석 프로젝트 설계<br><span style="font-size:.55em;color:#5b6874">질문 → 분류인가 회귀인가 → 컬럼 네 묶음 → 출력 약속과 평가 지표</span></h1><p class="question">“분석을 시작하기 전에, 무엇을 정해 두어야 결과가 현장 행동으로 이어질까?”</p><p>챕터 19의 작업지시서 카드는 “마모 점수 0.78”이라는 숫자에서 시작했습니다. 그 숫자는 누가, 어떤 데이터로, 어떤 질문에 답해 만든 걸까요? 이번 챕터는 분석에 들어가기 전에 정할 것 세 가지를 실습 데이터로 정합니다. 무엇을 물을지, 어떤 열을 쓸지, 답을 어떤 모양으로 받고 어떻게 채점할지입니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>2갈래</b><span>분류(라벨) · 회귀(숫자)</span></div><div><b>14열 → 4묶음</b><span>입력 5 · 제외 1 · 분류 정답 6 · 회귀 정답 2</span></div><div><b>JSON 한 줄</b><span>{prediction, confidence} · {estimated_wear, rationale}</span></div><div><b>MAE 0.063</b><span>예시 세 건의 평균 절대 오차</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>분석 프로젝트의 절반은 분석 전에 끝납니다. 질문과 열과 답의 모양을 먼저 정하세요.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>데이터 파일 통째로 AI에 넣고 “분석해 줘” 하면 되지! 열이 많을수록 좋잖아?</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>UID 같은 부품 번호를 입력으로 넣으면 AI가 번호 순서로 고장을 맞히는 척해. 빼야 할 열이 있어.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 현장 질문을 분류와 회귀로 나누고, 데이터 열을 네 묶음으로 정리하고, 답의 모양(JSON)과 채점 방법을 분석 전에 정합니다.</li><li><b>왜 중요한가</b> 이 세 가지 없이 시작하면 결과를 받아도 현장 행동(작업지시서)으로 옮길 수 없고, 잘했는지도 판단할 수 없습니다.</li><li><b>업무에서는</b> 설비 예지 보전, 불량 예측, 공구 교체 시점 예측 같은 과제를 한 장의 분석 계획서로 시작합니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>분류</b> — 정해진 라벨(정상/이상 등) 중 하나를 고르는 예측</li><li><b>회귀</b> — 연속된 숫자(마모 점수, 남은 시간 등)를 맞히는 예측</li><li><b>MAE · RMSE</b> — 평균 절대 오차 · 제곱 평균 제곱근 오차. 회귀 예측이 평균 얼마나 빗나갔는지</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 19에서 마모 점수를 정상 · 주의 · 위험으로 나눠 작업지시서 카드를 만들었습니다. 이번에는 그 점수를 만들 분석을 거꾸로 설계합니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 20 페이지</a><span>강좌 안내에서 챕터 20으로 이동 — 2회차 교안과 실습 데이터</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 19에서 마모 점수를 정상 · 주의 · 위험으로 나눠 작업지시서 카드를 만들었습니다. 이번에는 그 점수를 만들 분석을 거꾸로 설계합니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 20 페이지</a><span>강좌 안내에서 챕터 20으로 이동 — 2회차 교안과 실습 데이터</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>질문이 흐리면 답도 흐리다</b>“분석해 줘”에는 분류로도 회귀로도 답할 수 있어 결과가 매번 다릅니다.</div><div><span class="n">2</span><b>모든 열이 입력은 아니다</b>부품 번호는 빼고, 정답 열은 입력에 섞지 않아야 합니다.</div><div><span class="n">3</span><b>채점 기준이 없으면 좋은지 모른다</b>숫자가 나와도 얼마나 맞았는지 재는 방법을 미리 정해야 합니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 17·18(기준선 · 판정 기준서) → 챕터 19(작업지시서) → <b>챕터 20(분석 설계)</b> → 챕터 21(중간 발표 · 환각 방지) → 챕터 22·23(분류 · 회귀 프롬프트로 실제 분석) → 챕터 24(평가 지표의 함정)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>교안 2회차는 데이터 살펴보기 → 분류 프롬프트 → 회귀 프롬프트 → 결과 비교 → 자주 하는 실수 순서예요. 이 챕터는 그중 “분석 전에 정할 것”만 모았어요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>질문 라우팅 — 정상인가(분류), 얼마나 더(회귀)</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 분류와 회귀 라우팅</span><span class="tag a">방법: 답이 라벨이면 분류, 숫자면 회귀</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>팀장님이 질문 다섯 개를 줬습니다. “이 공구 지금 고장 날까?”, “이 공구 몇 분 더 쓸 수 있어?”, “불량 유형이 뭐야?”, “다음 달 불량률은 몇 %야?”, “이 댓글은 불만이야 칭찬이야?” 각각 어떤 분석으로 답해야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 질문의 모양을 정하지 않으면 같은 데이터에서 엉뚱한 모양의 답이 나옵니다.</li><li><b>앞 방법의 한계</b> — “고장 날까?”에 “마모 0.62”로 답하면 작업자는 고장인지 아닌지 다시 판단해야 합니다.</li><li><b>그래서 이렇게</b> — 교안은 공장의 두 가지 질문으로 나눕니다. “이 부품은 정상인가, 아닌가”는 분류(라벨로 답), “이 부품은 앞으로 얼마나 더 쓸 수 있는가”는 회귀(숫자로 답)입니다. 같은 데이터 한 줄도 분류로 읽으면 “이상 1”, 회귀로 읽으면 “마모 0.78”입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 건강검진에서 “정상 · 경계 · 이상”은 분류이고, “혈압 132”는 회귀입니다. 같은 사람, 다른 질문입니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>질문마다 분류와 회귀 중 하나를 눌러 보세요. 다 맞히면 이 프로젝트의 분석 계획 첫 줄이 만들어집니다.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>“몇 % 일까?”는 퍼센트니까 분류지! 확률 같은 거잖아!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>불량률 3.2%처럼 숫자로 답하면 회귀야. 라벨 중에 고르면 분류고.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 현장 질문 라우팅</p><div id="rq"></div><div class="w-out" id="rqout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안의 1회차는 두 모델을 비유로 잡습니다. 분류는 의사결정 나무 비유로 정상 · 이상의 경계를 긋고, 회귀는 안전벨트 · 수명 비유로 “몇 번 더 쓸 수 있는지”를 숫자로 읽습니다. 분석 계획서 첫 줄은 “이 프로젝트는 분류다 / 회귀다”입니다.</p><p>한 과제에 두 질문이 다 들어 있을 수도 있습니다. 챕터 19의 작업지시서는 분류(고장 유형)와 회귀(마모 점수)의 답을 한 카드에 함께 담았습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 질문을 분류로 정하면 채점은 “몇 개 맞혔나”로, 회귀로 정하면 “평균 얼마나 빗나갔나”로 합니다. 질문이 정해져야 채점 방법이 정해집니다.</p><p class="limit"><b>이 단계의 한계 —</b> 질문을 정해도 어떤 열로 답할지 정하지 않으면 AI는 모든 열을 섞어 씁니다. 다음 단계에서 열을 묶습니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 질문을 분류로 정하면 채점은 “몇 개 맞혔나”로, 회귀로 정하면 “평균 얼마나 빗나갔나”로 합니다. 질문이 정해져야 채점 방법이 정해집니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 질문의 모양을 정하지 않으면 같은 데이터에서 엉뚱한 모양의 답이 나옵니다.</li><li><b>앞 방법의 한계</b> — “고장 날까?”에 “마모 0.62”로 답하면 작업자는 고장인지 아닌지 다시 판단해야 합니다.</li><li><b>그래서 이렇게</b> — 교안은 공장의 두 가지 질문으로 나눕니다. “이 부품은 정상인가, 아닌가”는 분류(라벨로 답), “이 부품은 앞으로 얼마나 더 쓸 수 있는가”는 회귀(숫자로 답)입니다. 같은 데이터 한 줄도 분류로 읽으면 “이상 1”, 회귀로 읽으면 “마모 0.78”입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 건강검진에서 “정상 · 경계 · 이상”은 분류이고, “혈압 132”는 회귀입니다. 같은 사람, 다른 질문입니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안의 1회차는 두 모델을 비유로 잡습니다. 분류는 의사결정 나무 비유로 정상 · 이상의 경계를 긋고, 회귀는 안전벨트 · 수명 비유로 “몇 번 더 쓸 수 있는지”를 숫자로 읽습니다. 분석 계획서 첫 줄은 “이 프로젝트는 분류다 / 회귀다”입니다.</p><p>한 과제에 두 질문이 다 들어 있을 수도 있습니다. 챕터 19의 작업지시서는 분류(고장 유형)와 회귀(마모 점수)의 답을 한 카드에 함께 담았습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 질문을 정해도 어떤 열로 답할지 정하지 않으면 AI는 모든 열을 섞어 씁니다. 다음 단계에서 열을 묶습니다.</p></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>14개 컬럼을 네 묶음으로 — 입력 · 제외 · 분류 정답 · 회귀 정답</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: 변수 역할 정의</span><span class="tag a">방법: 입력 5 · 제외(UID) 1 · 분류 정답 6 · 회귀 정답 2</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>실습 데이터는 14개 컬럼입니다. 이 중 어떤 열을 AI에게 입력으로 주고, 어떤 열은 정답으로 숨겨 두고, 어떤 열은 아예 빼야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 정답 열이 입력에 섞이면 AI는 답을 보고 답을 맞힙니다. 실제 현장에서는 그 열이 없습니다.</li><li><b>앞 방법의 한계</b> — 부품 번호(UID) 같은 식별자는 숫자처럼 보이지만 아무 의미가 없어 엉뚱한 패턴을 만듭니다.</li><li><b>그래서 이렇게</b> — 교안대로 네 묶음으로 나눕니다. ① 입력 5개: 공기 온도 · 공정 온도 · 회전수 · 토크 · 공구 사용 시간 ② 제외: UID(부품 번호) ③ 분류 정답 6개: machine_failure + 고장 원인 5종(twf · hdf · pwf · osf · rnf) ④ 회귀 정답 2개: wear_proxy(마모 점수) · temp_diff(공정 − 공기 온도 차).</li></ol><div class="easy"><b>쉽게 말하면</b> 시험 문제지(입력)와 답안지(정답)를 한 장에 인쇄하면 시험이 되지 않습니다. 수험 번호(UID)는 문제에 넣지 않습니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>14개 열을 하나씩 눌러 네 묶음 중 하나로 보내 보세요. 다 맞히면 실습 데이터 100행의 기초 통계가 나옵니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>machine_failure도 입력에 넣으면 고장 예측이 100% 맞겠네!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>그건 답을 보고 맞히는 거야. 내일 아침 설비에는 machine_failure 열이 없어.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — AI4I 2020 14개 컬럼 네 묶음으로</p><div id="cols"></div><div class="w-out" id="colout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안은 컬럼을 수치형과 범주형으로도 나눕니다. 수치형은 공기 온도 · 공정 온도 · 회전수 · 토크 · 공구 사용 시간 · wear_proxy · temp_diff처럼 크기가 의미 있는 값이고, 범주형은 machine_failure와 다섯 원인처럼 0/1 라벨입니다. UID는 식별자입니다.</p><p>결측치도 미리 봅니다. 교안의 원본에서 결측은 극소수이고, 노션 실습 파일 100행에는 결측이 없습니다. 원자료 교안의 “AI4I 2024”는 이 페이지에서 데이터셋의 원래 이름 “AI4I 2020”으로 바꿉니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 실습 100행에서 고장(machine_failure = 1)은 6행, 6%입니다. 정상이 94%라 “모두 정상”이라고만 답해도 정확도가 94%가 됩니다. 이 함정은 챕터 24에서 다룹니다.</p><p class="limit"><b>이 단계의 한계 —</b> 묶음이 정해지면 AI에게 줄 입력과 받을 답의 모양을 약속해야 합니다. 다음 단계에서 JSON 출력과 채점 방법을 정합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 실습 100행에서 고장(machine_failure = 1)은 6행, 6%입니다. 정상이 94%라 “모두 정상”이라고만 답해도 정확도가 94%가 됩니다. 이 함정은 챕터 24에서 다룹니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 정답 열이 입력에 섞이면 AI는 답을 보고 답을 맞힙니다. 실제 현장에서는 그 열이 없습니다.</li><li><b>앞 방법의 한계</b> — 부품 번호(UID) 같은 식별자는 숫자처럼 보이지만 아무 의미가 없어 엉뚱한 패턴을 만듭니다.</li><li><b>그래서 이렇게</b> — 교안대로 네 묶음으로 나눕니다. ① 입력 5개: 공기 온도 · 공정 온도 · 회전수 · 토크 · 공구 사용 시간 ② 제외: UID(부품 번호) ③ 분류 정답 6개: machine_failure + 고장 원인 5종(twf · hdf · pwf · osf · rnf) ④ 회귀 정답 2개: wear_proxy(마모 점수) · temp_diff(공정 − 공기 온도 차).</li></ol><div class="easy"><b>쉽게 말하면</b> 시험 문제지(입력)와 답안지(정답)를 한 장에 인쇄하면 시험이 되지 않습니다. 수험 번호(UID)는 문제에 넣지 않습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안은 컬럼을 수치형과 범주형으로도 나눕니다. 수치형은 공기 온도 · 공정 온도 · 회전수 · 토크 · 공구 사용 시간 · wear_proxy · temp_diff처럼 크기가 의미 있는 값이고, 범주형은 machine_failure와 다섯 원인처럼 0/1 라벨입니다. UID는 식별자입니다.</p><p>결측치도 미리 봅니다. 교안의 원본에서 결측은 극소수이고, 노션 실습 파일 100행에는 결측이 없습니다. 원자료 교안의 “AI4I 2024”는 이 페이지에서 데이터셋의 원래 이름 “AI4I 2020”으로 바꿉니다.</p><p class="limit"><b>이 단계의 한계 —</b> 묶음이 정해지면 AI에게 줄 입력과 받을 답의 모양을 약속해야 합니다. 다음 단계에서 JSON 출력과 채점 방법을 정합니다.</p></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>답의 모양과 채점 방법 — JSON 한 줄과 MAE · RMSE</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 출력 형식과 평가 지표</span><span class="tag a">약속: 분류 {prediction, confidence} · 회귀 {estimated_wear, rationale} · 채점 정확도 · MAE · RMSE</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>AI에게 마모 점수를 물었더니 어떤 때는 “0.46 정도요”, 어떤 때는 “중간쯤 마모되었습니다”라고 답합니다. 그리고 그 답이 얼마나 맞았는지 어떻게 알 수 있을까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 답의 모양이 매번 다르면 작업지시서 앱에 자동으로 넣을 수 없습니다.</li><li><b>앞 방법의 한계</b> — “잘 맞는 것 같다”는 느낌으로는 프로젝트의 성과를 보고할 수 없습니다.</li><li><b>그래서 이렇게</b> — 교안은 JSON 한 줄을 약속합니다. 분류는 {"prediction": 0 또는 1, "confidence": 0.0~1.0}, 회귀는 {"estimated_wear": 0.0~1.0, "rationale": "한 줄 이유"}입니다. 채점은 분석 전에 정합니다. 분류는 정확도와 놓침(챕터 24), 회귀는 MAE(평균 절대 오차)와 RMSE(큰 오차를 더 무겁게 보는 오차)입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 납품 서류 양식이 정해져 있어야 받는 쪽이 자동으로 입고 처리를 합니다. 검수 기준도 납품 전에 정합니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“MAE랑 RMSE는 어떻게 달라요?”</p></div><p><b>학교 수학으로 보면</b> — 절댓값, 제곱근, 평균</p><div class="eqline">MAE = |오차|의 평균 · RMSE = √(오차²의 평균)</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>오차</td><td>예측값 − 실제값</td></tr><tr><td>|  |</td><td>절댓값 — 부호를 떼고 크기만</td></tr><tr><td>√( )</td><td>제곱근 — 제곱했던 단위를 되돌림</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>실제 0.21 · 0.52 · 0.78 / 예측 0.25 · 0.45 · 0.70 → 오차 +0.04 · −0.07 · −0.08<br>MAE = (0.04 + 0.07 + 0.08) ÷ 3 = <b>0.0633</b><br>RMSE = √((0.0016 + 0.0049 + 0.0064) ÷ 3) = √0.0043 = <b>0.0656</b></div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>RMSE가 MAE보다 조금 크네요. 큰 오차(0.08)를 제곱해서 더 무겁게 봐서 그렇군요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>아래 세 예측값을 움직여 보세요. MAE와 RMSE가 다시 계산됩니다. 한 건만 크게 틀리게 해 보면 두 값의 차이가 벌어집니다.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>평균만 맞으면 되지! 하나 크게 틀려도 나머지가 잘 맞으면 괜찮아!</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>위험 부근(0.78)을 0.40으로 예측하면 그 한 건이 교체를 놓치는 사고야. RMSE가 그걸 크게 보여 줘.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 출력 약속 + MAE · RMSE 계산기 (교안 예시 값)</p><div class="promptbox" id="ctr"></div><div id="pr"></div><div class="w-out" id="mout"></div><div class="promptbox" id="plan"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안이 JSON 한 줄을 고집하는 이유는 두 가지입니다. 파싱(기계가 읽기)이 쉽고, 3·4회차의 작업지시서 앱에서 같은 모양을 그대로 쓰기 때문입니다. confidence와 rationale은 사람이 결과를 믿을지 판단하는 근거입니다.</p><p>분석 계획서는 한 장이면 됩니다. ① 질문과 갈래(분류/회귀) ② 입력 열 · 정답 열 · 제외 열 ③ 출력 JSON ④ 채점 지표와 합격선 ⑤ 결과를 받을 행동(작업지시서 카드)입니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> MAE 0.063은 마모 점수를 평균 0.06 빗나간다는 뜻입니다. 정상 · 주의 · 위험 구간 폭(0.30~0.40)에 비하면 작아서, 구간 판정이 바뀌는 일은 경계 근처에서만 생깁니다.</p><p class="limit"><b>이 단계의 한계 —</b> 계획서가 있어도 발표 자리에서 숫자를 지어내면 프로젝트 전체의 신뢰가 무너집니다. 다음 챕터 중간 발표에서 환각 방지 점검을 함께 합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> MAE 0.063은 마모 점수를 평균 0.06 빗나간다는 뜻입니다. 정상 · 주의 · 위험 구간 폭(0.30~0.40)에 비하면 작아서, 구간 판정이 바뀌는 일은 경계 근처에서만 생깁니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 답의 모양이 매번 다르면 작업지시서 앱에 자동으로 넣을 수 없습니다.</li><li><b>앞 방법의 한계</b> — “잘 맞는 것 같다”는 느낌으로는 프로젝트의 성과를 보고할 수 없습니다.</li><li><b>그래서 이렇게</b> — 교안은 JSON 한 줄을 약속합니다. 분류는 {"prediction": 0 또는 1, "confidence": 0.0~1.0}, 회귀는 {"estimated_wear": 0.0~1.0, "rationale": "한 줄 이유"}입니다. 채점은 분석 전에 정합니다. 분류는 정확도와 놓침(챕터 24), 회귀는 MAE(평균 절대 오차)와 RMSE(큰 오차를 더 무겁게 보는 오차)입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 납품 서류 양식이 정해져 있어야 받는 쪽이 자동으로 입고 처리를 합니다. 검수 기준도 납품 전에 정합니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“MAE랑 RMSE는 어떻게 달라요?”</p></div><p><b>학교 수학으로 보면</b> — 절댓값, 제곱근, 평균</p><div class="eqline">MAE = |오차|의 평균 · RMSE = √(오차²의 평균)</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>오차</td><td>예측값 − 실제값</td></tr><tr><td>|  |</td><td>절댓값 — 부호를 떼고 크기만</td></tr><tr><td>√( )</td><td>제곱근 — 제곱했던 단위를 되돌림</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>실제 0.21 · 0.52 · 0.78 / 예측 0.25 · 0.45 · 0.70 → 오차 +0.04 · −0.07 · −0.08<br>MAE = (0.04 + 0.07 + 0.08) ÷ 3 = <b>0.0633</b><br>RMSE = √((0.0016 + 0.0049 + 0.0064) ÷ 3) = √0.0043 = <b>0.0656</b></div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>RMSE가 MAE보다 조금 크네요. 큰 오차(0.08)를 제곱해서 더 무겁게 봐서 그렇군요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안이 JSON 한 줄을 고집하는 이유는 두 가지입니다. 파싱(기계가 읽기)이 쉽고, 3·4회차의 작업지시서 앱에서 같은 모양을 그대로 쓰기 때문입니다. confidence와 rationale은 사람이 결과를 믿을지 판단하는 근거입니다.</p><p>분석 계획서는 한 장이면 됩니다. ① 질문과 갈래(분류/회귀) ② 입력 열 · 정답 열 · 제외 열 ③ 출력 JSON ④ 채점 지표와 합격선 ⑤ 결과를 받을 행동(작업지시서 카드)입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 계획서가 있어도 발표 자리에서 숫자를 지어내면 프로젝트 전체의 신뢰가 무너집니다. 다음 챕터 중간 발표에서 환각 방지 점검을 함께 합니다.</p></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>현장 질문을 분류와 회귀로 나눠 분석 계획서 첫 줄에 적었다</li><li>데이터 열을 입력 · 제외 · 분류 정답 · 회귀 정답으로 묶고, 정답 열이 입력에 섞이지 않게 했다</li><li>출력 JSON과 채점 지표(정확도 · MAE · RMSE)와 합격선을 분석 전에 정했다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>우리 공정 데이터의 열 목록을 줄게. 현장 질문 “(질문)”이 분류인지 회귀인지 정하고, 열을 입력 · 제외 · 정답으로 나눠 이유를 적고, 답을 받을 JSON 한 줄 형식과 채점 지표, 합격선을 포함한 분석 계획서 한 장을 써 줘.</q></p></div>
 <div class="quiz" data-quiz="s3"></div>
 </div></section>
@@ -699,6 +775,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

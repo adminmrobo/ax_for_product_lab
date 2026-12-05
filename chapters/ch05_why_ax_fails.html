@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AX 프로젝트 실패 이유 — 실패는 10장이 아니라 0장에서 시작된다 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 5 해설 — 어느 병원의 FDE 1년 기록(허구 사례)으로 본 다섯 가지 진단과 네 가지 처방, 월요일 체크리스트, 용접 안전 FAQ 하네스와 전문가 검토."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="AX 프로젝트 실패 이유 — 실패는 10장이 아니라 0장에서 시작된다"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch05_why_ax_fails.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_05.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="AX 프로젝트 실패 이유 — 실패는 10장이 아니라 0장에서 시작된다"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AX 프로젝트 실패 이유 — 실패는 10장이 아니라 0장에서 시작된다 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 5 해설 — 어느 병원의 FDE 1년 기록(허구 사례)으로 본 다섯 가지 진단과 네 가지 처방, 월요일 체크리스트, 용접 안전 FAQ 하네스와 전문가 검토."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="AX 프로젝트 실패 이유 — 실패는 10장이 아니라 0장에서 시작된다"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch05_why_ax_fails.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_05.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="AX 프로젝트 실패 이유 — 실패는 10장이 아니라 0장에서 시작된다"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,48 +457,125 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">5</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 1년의 기록</a><a href="#s2">2 5가지 진단</a><a href="#s3">3 4가지 처방</a><a href="#s4">4 현장 문서 검토</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch05"><canvas aria-label="흰 바닥 위의 길에 1국면 기대·2국면 마찰·3국면 정체·4국면 정리 네 개의 문이 서 있고, 파란 상자가 문을 차례로 지나간다. 앞에 박사·초파리 연구원·주판봇이 서 있는 3D 장면."></canvas><div class="hud"><b>AX 1년 — 네 국면</b> · 문에 손을 대면 국면 이름 · 파란 상자 = 프로젝트의 시간</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 5 · 특화</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 5 · 특화 단계 · 이론</div><h1>AX 프로젝트 실패 이유<br><span style="font-size:.55em;color:#5b6874">실패는 10장이 아니라 0장에서 시작된다</span></h1><p class="question">“AX, 다들 시작하는데 왜 조직 안에서 멈출까?”</p><p>이 챕터는 한 병원의 AX 도입 1년을 따라갑니다. 등장하는 병원·인물·사건은 <b>여러 현장에서 반복되는 패턴을 재구성한 허구</b>입니다. 특정 직군·제도·기관을 비난하지 않고, 실패의 <b>구조</b>를 꺼내 봅니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>11장면</b><span>4국면으로 묶은 1년의 기록</span></div><div><b>5가지</b><span>실패의 진단</span></div><div><b>4가지</b><span>처방</span></div><div><b>5개</b><span>월요일 아침 체크리스트</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>오늘은 실패 이야기입니다. 그런데 범인을 찾는 이야기가 아니에요. 구조를 찾는 이야기입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>실패한 건 사람을 잘못 뽑아서겠지! 더 뛰어난 엔지니어를 데려오면 돼!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>그 사람이 출입증 받는 데만 3주 걸렸대. 사람 문제일까, 순서 문제일까?</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_05.webp" width="1280" height="720" alt="AX 프로젝트 실패 이유 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 5 · 특화 단계 · 이론</div><h1>AX 프로젝트 실패 이유<br><span style="font-size:.55em;color:#5b6874">실패는 10장이 아니라 0장에서 시작된다</span></h1><p class="question">“AX, 다들 시작하는데 왜 조직 안에서 멈출까?”</p><p>이 챕터는 한 병원의 AX 도입 1년을 따라갑니다. 등장하는 병원·인물·사건은 <b>여러 현장에서 반복되는 패턴을 재구성한 허구</b>입니다. 특정 직군·제도·기관을 비난하지 않고, 실패의 <b>구조</b>를 꺼내 봅니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>11장면</b><span>4국면으로 묶은 1년의 기록</span></div><div><b>5가지</b><span>실패의 진단</span></div><div><b>4가지</b><span>처방</span></div><div><b>5개</b><span>월요일 아침 체크리스트</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>오늘은 실패 이야기입니다. 그런데 범인을 찾는 이야기가 아니에요. 구조를 찾는 이야기입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>실패한 건 사람을 잘못 뽑아서겠지! 더 뛰어난 엔지니어를 데려오면 돼!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>그 사람이 출입증 받는 데만 3주 걸렸대. 사람 문제일까, 순서 문제일까?</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 어느 병원이 AX 전문가(FDE)를 들였다가 1년 만에 “한 줄짜리 보고서”만 남긴 과정을 거꾸로 따라가, 실패의 다섯 가지 진단과 네 가지 처방을 정리합니다.</li><li><b>왜 중요한가</b> AX는 도구가 아니라 업무 자체를 다시 그리는 일입니다. 목표·권한·시간표가 정해지지 않으면 어떤 도구와 사람도 멈춥니다.</li><li><b>업무에서는</b> 월요일 회의에 “바꿀 업무, 목표 숫자, 4주 파일럿, 권한 문서, 지식 기록” 다섯 개만 가져가면 같은 실패를 피할 수 있습니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>AX</b> — AI Transformation — AI를 활용한 업무·비즈니스 전환</li><li><b>FDE</b> — Forward Deployed Engineer — 고객 현장에 상주하며 문제를 직접 해결하는 엔지니어</li><li><b>PoC</b> — Proof of Concept — 개념 검증용 시험 구축</li><li><b>KPI</b> — 핵심 성과 지표 — 성공을 재는 숫자 하나</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 1에서 “숫자로 시작해야 개선을 말할 수 있다”고 했습니다. 이 챕터는 숫자 없이 시작한 프로젝트가 어떻게 멈추는지 보여 줍니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/37117a4520ed8219a9738192d87bb5da" target="_blank" rel="noopener">노션 챕터 5 페이지</a><span>FDE 사례 PDF와 용접 안전 FAQ 예시 노트</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 1에서 “숫자로 시작해야 개선을 말할 수 있다”고 했습니다. 이 챕터는 숫자 없이 시작한 프로젝트가 어떻게 멈추는지 보여 줍니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/37117a4520ed8219a9738192d87bb5da" target="_blank" rel="noopener">노션 챕터 5 페이지</a><span>FDE 사례 PDF와 용접 안전 FAQ 예시 노트</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>도입 시도는 많고, 정착은 적다</b>도구를 들이는 회의는 쉽게 열리지만, 1년 뒤에 남는 것은 보고서 한 장인 경우가 많습니다.</div><div><span class="n">2</span><b>누구의 잘못도 아닌 실패</b>보안 규정도, 위원회도, 엔지니어도 제 일을 했습니다. 순서가 틀렸을 뿐입니다.</div><div><span class="n">3</span><b>강사가 가장 먼저 받는 질문</b>“우리 회사는 왜 안 될까요?”에 구조로 답할 수 있어야 현장형 강사입니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 2(AI 지도) → <b>챕터 5(왜 멈추나)</b> → 챕터 6(하네스: 숫자와 형식이 있는 지시) → 챕터 12(병목 찾기) → 챕터 32(종합 프로젝트)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>거꾸로 따라간다는 게 재밌네요. 마지막 장면부터 첫 회의까지요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>어느 병원의 1년 — 네 국면, 열한 장면</h2><span class="scene team-r">개인발표 · 주판봇팀 · 모아</span><span class="tag m">개념: AX 도입 실패 사례</span><span class="tag a">일상: 사례 따라가기</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>원장이 아침 회의에서 신문에서 읽은 “FDE”라는 이름을 꺼냅니다. 회의실의 아무도 “그래서 무엇을 바꾸죠?”라고 묻지 않았습니다.</p></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>모아 씨, 아래 네 국면을 차례로 눌러 보세요. 어느 장면에서 처음 이상한 신호가 보이나요?</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>보도까지 나왔으면 성공 아냐? 3국면이 제일 화려한데!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>보도가 나왔을 때 그 사람은 6개월째 계정이 없었어. 화려함과 진척은 달라.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 국면을 눌러 장면 보기</p><div class="tl" id="tl"></div><div class="w-out" id="tlout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>이야기의 끝은 “전산협력업체 퇴사”로 처리된 출입증과 한 줄짜리 보고서, 그리고 캐비닛 속 이전 실패 보고서들입니다. 하지만 그 결과는 마지막 장이 아니라 <b>0장(첫 회의)</b>에서 이미 정해졌습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 우리 회사의 AX가 “협의 진행 중”이라는 주간보고를 3주 넘게 반복하고 있다면, 2국면(대기와 검토)에 와 있다는 신호입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 이야기만으로는 “그래서 무엇이 원인인가”가 흐립니다. 다음 단계에서 끝에서부터 거꾸로 따라가 다섯 가지 진단을 꺼냅니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 우리 회사의 AX가 “협의 진행 중”이라는 주간보고를 3주 넘게 반복하고 있다면, 2국면(대기와 검토)에 와 있다는 신호입니다.</p>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>이야기의 끝은 “전산협력업체 퇴사”로 처리된 출입증과 한 줄짜리 보고서, 그리고 캐비닛 속 이전 실패 보고서들입니다. 하지만 그 결과는 마지막 장이 아니라 <b>0장(첫 회의)</b>에서 이미 정해졌습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 이야기만으로는 “그래서 무엇이 원인인가”가 흐립니다. 다음 단계에서 끝에서부터 거꾸로 따라가 다섯 가지 진단을 꺼냅니다.</p></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>거꾸로 따라가기 — 다섯 가지 진단</h2><span class="scene judge">토론 · 두 팀</span><span class="tag m">개념: 실패의 다섯 가지 진단</span><span class="tag a">방법: 결과에서 원인으로</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>여러분 회사에서 AX가 멈춘 적이 있다면, 아래 증상 중 몇 개가 보였나요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 실패한 프로젝트를 보면 “누가 잘못했나”부터 찾게 됩니다.</li><li><b>앞 방법의 한계</b> — 사람을 탓하면 다음 사람이 와도 같은 구조에서 같은 일이 반복됩니다.</li><li><b>그래서 이렇게</b> — 결과(한 줄 보고서)에서 출발해 화살표를 거꾸로 따라가며 결정되지 않은 것들을 찾습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 고장 난 기계를 볼 때 마지막에 멈춘 부품보다 처음 어긋난 톱니를 찾는 것과 같습니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>다섯 진단 중 위 셋은 사람·역할에 관한 것, 아래 둘은 시계와 형식에 관한 것입니다. 우리 회사 증상을 체크해 볼까요?</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>증상이 하나뿐이면 괜찮은 거지?</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>①번 하나만 켜져도 나머지가 줄줄이 따라와. 목표가 없으면 기준도 권한도 없으니까.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 우리 회사 증상 체크</p><div class="chipset" id="sym"></div><div class="w-out" id="symout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>① <b>목표의 부재</b> — “FDE를 데려오자”처럼 수단에서 시작, 바꿀 업무와 숫자가 없음. ② <b>직책의 선행 도입</b> — 역할·업무 범위가 정해지기 전에 사람부터 도착. ③ <b>권한 설계의 공백</b> — 출입증·결재 등급·데이터 조회 권한에 이 직무가 없음. ④ <b>시계의 불일치</b> — 심의위원회는 분기, 출입증은 주, 계약은 연 단위로 맞물리지 않음. ⑤ <b>성과의 연극, 지식의 개인 의존</b> — 시연 대시보드와 보도는 남았지만 진짜 노하우는 한 사람 머릿속에만.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 손발이 맞기까지 6개월, 그 시점에 계약 종료 통보 — ④번 시계 불일치가 성과를 직접 끊은 장면입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 진단은 무엇이 틀렸는지 알려 주지만, 내일 무엇을 할지는 아직 아닙니다. 다음 단계의 처방으로 넘어갑니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 손발이 맞기까지 6개월, 그 시점에 계약 종료 통보 — ④번 시계 불일치가 성과를 직접 끊은 장면입니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 실패한 프로젝트를 보면 “누가 잘못했나”부터 찾게 됩니다.</li><li><b>앞 방법의 한계</b> — 사람을 탓하면 다음 사람이 와도 같은 구조에서 같은 일이 반복됩니다.</li><li><b>그래서 이렇게</b> — 결과(한 줄 보고서)에서 출발해 화살표를 거꾸로 따라가며 결정되지 않은 것들을 찾습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 고장 난 기계를 볼 때 마지막에 멈춘 부품보다 처음 어긋난 톱니를 찾는 것과 같습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>① <b>목표의 부재</b> — “FDE를 데려오자”처럼 수단에서 시작, 바꿀 업무와 숫자가 없음. ② <b>직책의 선행 도입</b> — 역할·업무 범위가 정해지기 전에 사람부터 도착. ③ <b>권한 설계의 공백</b> — 출입증·결재 등급·데이터 조회 권한에 이 직무가 없음. ④ <b>시계의 불일치</b> — 심의위원회는 분기, 출입증은 주, 계약은 연 단위로 맞물리지 않음. ⑤ <b>성과의 연극, 지식의 개인 의존</b> — 시연 대시보드와 보도는 남았지만 진짜 노하우는 한 사람 머릿속에만.</p><p class="limit"><b>이 단계의 한계 —</b> 진단은 무엇이 틀렸는지 알려 주지만, 내일 무엇을 할지는 아직 아닙니다. 다음 단계의 처방으로 넘어갑니다.</p></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>네 가지 처방 — 숫자 · 권한 · 파일럿 · 기록</h2><span class="scene team-f">조별발표 · 초파리팀 · X2</span><span class="tag m">개념: AX 처방</span><span class="tag a">방법: 진단을 하나씩 뒤집기</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>그래도 시작은 해야 합니다. 안 하는 AX는 없습니다. 문제는 “어떤 AX를 어떤 순서로”뿐입니다.</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 진단만 알고 끝내면 다음 프로젝트도 같은 순서로 시작합니다.</li><li><b>앞 방법의 한계</b> — “장기 상주 + 대형 구축 + 1년 단위 보고”는 권한을 하면서 확보하고, 비용은 쌓이고, 검증 기준은 흐립니다.</li><li><b>그래서 이렇게</b> — ① 숫자에서 시작 ② 권한이 사람보다 먼저 도착 ③ 2~4주 파일럿(업무 1개 + 데이터 1개) ④ 지식을 문서로 조직에 남기기.</li></ol><div class="easy"><b>쉽게 말하면</b> 새 직원을 뽑기 전에 자리·계정·업무 범위를 먼저 준비해 두는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>““주 10시간 → 3시간”이 목표면, 4주 파일럿에서 뭘 재야 성공인지 알 수 있어요?”</p></div><p><b>학교 수학으로 보면</b> — 비율과 곱셈 — 줄어든 시간 × 기간</p><div class="eqline">파일럿 절감 = (전 − 후) × 주 수</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>전</td><td>지금 이 업무에 쓰는 주간 시간 (예: 10시간)</td></tr><tr><td>후</td><td>목표 주간 시간 (예: 3시간)</td></tr><tr><td>주 수</td><td>파일럿 기간 (2~4주)</td></tr><tr><td>KPI 한 줄</td><td>파일럿을 끝맺는 성공 기준 한 문장</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>(10 − 3) × 4주 = <b>28시간</b> 절감이 4주 파일럿의 목표<br>절감률 = 7 ÷ 10 = <b>70%</b><br>KPI 한 줄: “병상배정 보고 작성 주 10시간 → 3시간, 4주 연속 달성”</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>숫자가 있으니까 4주 뒤에 “됐다·안 됐다”를 바로 말할 수 있네요. 이 숫자는 예시라고 하셨죠?</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>X2 씨, 아래 계산기에 우리 업무의 전·후 시간을 넣어 보세요. 파일럿 4주의 목표가 한 줄로 나옵니다.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>목표는 크게! 주 10시간을 0시간으로!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>0시간이면 검토하는 사람도 없다는 뜻이야. 챕터 1의 안전 원칙 ①번 기억나?</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 파일럿 목표 한 줄 만들기</p><div class="w-row"><label class="sl">업무 이름 <input type="text" id="pname" value="병상배정 보고 작성" style="width:180px"></label></div><div class="w-row"><label class="sl">지금 (주 시간) <input type="range" id="pbefore" min="1" max="20" value="10"><b id="pbv">10</b></label><label class="sl">목표 (주 시간) <input type="range" id="pafter" min="0" max="20" value="3"><b id="pav">3</b></label><label class="sl">파일럿 <input type="range" id="pweeks" min="1" max="8" value="4"><b id="pwv">4주</b></label></div><div class="w-out" id="pout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>처방 ②의 순서는 <b>목표 확정 → 접근 범위 정의 → 권한·계정 사전 확보 → 결재·심의 통과 문서화 → 인력 투입</b>입니다. 기준은 하나, “도입 첫날 일할 수 있는가”입니다. 처방 ④의 핵심 산출물은 대시보드가 아니라 “누가 봐도 다시 시작할 수 있는 문서”입니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 처방 ③의 원칙은 “범용 도구를 먼저 검증하고, 데이터 한 종류, 업무 하나로 시작”입니다. 이미 접근할 수 있는 데이터부터 씁니다.</p><p class="limit"><b>이 단계의 한계 —</b> 처방은 조직 구조를 다룹니다. 실제 문서를 AI로 만들 때 생기는 위험(틀린 문장)은 다음 단계의 하네스와 전문가 검토로 다룹니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 처방 ③의 원칙은 “범용 도구를 먼저 검증하고, 데이터 한 종류, 업무 하나로 시작”입니다. 이미 접근할 수 있는 데이터부터 씁니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 진단만 알고 끝내면 다음 프로젝트도 같은 순서로 시작합니다.</li><li><b>앞 방법의 한계</b> — “장기 상주 + 대형 구축 + 1년 단위 보고”는 권한을 하면서 확보하고, 비용은 쌓이고, 검증 기준은 흐립니다.</li><li><b>그래서 이렇게</b> — ① 숫자에서 시작 ② 권한이 사람보다 먼저 도착 ③ 2~4주 파일럿(업무 1개 + 데이터 1개) ④ 지식을 문서로 조직에 남기기.</li></ol><div class="easy"><b>쉽게 말하면</b> 새 직원을 뽑기 전에 자리·계정·업무 범위를 먼저 준비해 두는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>““주 10시간 → 3시간”이 목표면, 4주 파일럿에서 뭘 재야 성공인지 알 수 있어요?”</p></div><p><b>학교 수학으로 보면</b> — 비율과 곱셈 — 줄어든 시간 × 기간</p><div class="eqline">파일럿 절감 = (전 − 후) × 주 수</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>전</td><td>지금 이 업무에 쓰는 주간 시간 (예: 10시간)</td></tr><tr><td>후</td><td>목표 주간 시간 (예: 3시간)</td></tr><tr><td>주 수</td><td>파일럿 기간 (2~4주)</td></tr><tr><td>KPI 한 줄</td><td>파일럿을 끝맺는 성공 기준 한 문장</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>(10 − 3) × 4주 = <b>28시간</b> 절감이 4주 파일럿의 목표<br>절감률 = 7 ÷ 10 = <b>70%</b><br>KPI 한 줄: “병상배정 보고 작성 주 10시간 → 3시간, 4주 연속 달성”</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>숫자가 있으니까 4주 뒤에 “됐다·안 됐다”를 바로 말할 수 있네요. 이 숫자는 예시라고 하셨죠?</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>처방 ②의 순서는 <b>목표 확정 → 접근 범위 정의 → 권한·계정 사전 확보 → 결재·심의 통과 문서화 → 인력 투입</b>입니다. 기준은 하나, “도입 첫날 일할 수 있는가”입니다. 처방 ④의 핵심 산출물은 대시보드가 아니라 “누가 봐도 다시 시작할 수 있는 문서”입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 처방은 조직 구조를 다룹니다. 실제 문서를 AI로 만들 때 생기는 위험(틀린 문장)은 다음 단계의 하네스와 전문가 검토로 다룹니다.</p></div></div></details>
 <p class="changed"><b>원자료와 다른 값 —</b> 원자료에서 통계를 넣으려고 비워 둔 자리(도입 정체율, 비용 규모, 평균 계약 기간)는 출처가 확인되지 않아 이 페이지에 숫자를 넣지 않았습니다. “10h → 3h”도 원자료가 밝힌 대로 예시 수치입니다.</p>
 <div class="quiz" data-quiz="s3"></div>
 </div></section>
 <section class="level" id="s4"><div class="wrap">
 <div class="lvhead"><span class="hex">4</span><div><h2>하네스로 만든 안전 FAQ, 전문가 넷이 다시 읽다</h2><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 하네스와 전문가 검토</span><span class="tag a">방법: 역할·맥락·입력·제약·출력·품질 게이트</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>울산 조선소의 용접 안전 FAQ를 AI로 만들었습니다. 그럴듯해 보이는 답 중에 사람을 다치게 할 문장이 숨어 있다면 어떻게 찾을까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 안전 문서는 한 문장만 틀려도 사고나 법적 문제로 이어집니다.</li><li><b>앞 방법의 한계</b> — “안전 FAQ 써 줘” 한 줄 지시로는 현장 말투도, 법 기준도, 검증 절차도 빠집니다.</li><li><b>그래서 이렇게</b> — 역할(25년 용접 반장)·맥락(조선소·중대재해처벌법)·입력(표준서 발췌)·작업·제약·출력형식·품질 게이트를 묶은 하네스로 초안을 만들고, 변호사·근로감독관·노무사·안전책임자(CSO) 관점으로 다시 읽게 합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 초안을 쓴 다음, 법무팀·안전팀·노무팀 결재를 한 번씩 받는 것과 같습니다.</div></div></div>
 <div class="pair"><div><h4>하네스의 일곱 항목</h4><p>① 역할 — 울산 조선소 25년 용접 반장, 거칠지만 동료를 생각하는 말투 ② 맥락 — 선체 블록 밀폐·고소·화기 작업, 중대재해처벌법 이후 원·하청 연쇄 처벌 구조 ③ 입력 — 표준서 발췌(용접 전 안전점검, 이상 발생 시 보고) ④ 작업 — FAQ 작성 ⑤ 제약 — 표준서에 없는 내용은 현장 관행으로 보완하되 표시 ⑥ 출력형식 ⑦ 품질 게이트 — 내보내기 전 스스로 점검</p></div><div><h4>전문가 상충 논쟁</h4><p>노무사는 “즉시 퇴출”이 징계 절차 위반이라 했고, 변호사는 중처법 대응을 위해 강한 통제 표현이 필요하다고 했습니다. 안전책임자와 근로감독관은 가스 구역 스마트폰 촬영이 폭발 위험이라고 짚었습니다. 결론은 “규정에 의거 즉시 작업 정지 후 정식 인사 조치 청구”로의 타협이었습니다.</p></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>아래 AI 초안 문장 세 개를 하나씩 눌러 보세요. 전문가 패널이 무엇을 고쳤는지 나옵니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>현장 반장 말투로 썼으니 완벽하지! 생생하잖아!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>생생한 거랑 안전한 건 달라. 가스 새는 곳에서 스마트폰을 꺼내라고?</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — AI 초안 문장 검토하기</p><div class="chipset" id="rev"></div><div class="w-out" id="revout">문장을 눌러 보세요.</div></div>
-<div class="explain"><b>풀어서 보면</b><p>AI 초안의 위험한 문장은 대개 <b>틀린 단어 하나</b>(가연성 → 인화성, LEL 기준 누락), <b>법 절차를 건너뛴 표현</b>(즉시 배제·사유서 징구), <b>현장의 2차 위험</b>(가스 구역 촬영)입니다. 하네스는 초안의 품질을 올리고, 전문가 검토는 남은 위험을 걸러냅니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 안전·법무 문서에 AI를 쓸 때는 “초안 작성”과 “검토 관점 넷”을 한 묶음으로 설계하세요. 이것이 챕터 8(할루시네이션 제거)의 출발점입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 전문가 역할을 AI가 흉내 낸 검토도 결국 AI의 글입니다. 최종 확인은 실제 안전관리자와 법령 원문으로 해야 합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 안전·법무 문서에 AI를 쓸 때는 “초안 작성”과 “검토 관점 넷”을 한 묶음으로 설계하세요. 이것이 챕터 8(할루시네이션 제거)의 출발점입니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 안전 문서는 한 문장만 틀려도 사고나 법적 문제로 이어집니다.</li><li><b>앞 방법의 한계</b> — “안전 FAQ 써 줘” 한 줄 지시로는 현장 말투도, 법 기준도, 검증 절차도 빠집니다.</li><li><b>그래서 이렇게</b> — 역할(25년 용접 반장)·맥락(조선소·중대재해처벌법)·입력(표준서 발췌)·작업·제약·출력형식·품질 게이트를 묶은 하네스로 초안을 만들고, 변호사·근로감독관·노무사·안전책임자(CSO) 관점으로 다시 읽게 합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 초안을 쓴 다음, 법무팀·안전팀·노무팀 결재를 한 번씩 받는 것과 같습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>AI 초안의 위험한 문장은 대개 <b>틀린 단어 하나</b>(가연성 → 인화성, LEL 기준 누락), <b>법 절차를 건너뛴 표현</b>(즉시 배제·사유서 징구), <b>현장의 2차 위험</b>(가스 구역 촬영)입니다. 하네스는 초안의 품질을 올리고, 전문가 검토는 남은 위험을 걸러냅니다.</p><p class="limit"><b>이 단계의 한계 —</b> 전문가 역할을 AI가 흉내 낸 검토도 결국 AI의 글입니다. 최종 확인은 실제 안전관리자와 법령 원문으로 해야 합니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>AI 초안 Q4의 답: <b>“가스 누출 부위, 연기 등 사진이나 영상으로 촬영하여 명확한 증거를 확보하라.”</b></p><ol><li>가스 누출 구역에서 방폭 인증 없는 스마트폰은 점화원이 될 수 있습니다.</li><li>수정 문장: “안전지대로 완전히 대피한 후, 외부 통제선 밖에서 촬영하거나 원·하청 안전 채널에 즉시 신고하여 증거를 확보하라.”</li><li>증거 확보라는 목적은 맞지만 순서(대피 먼저)가 빠졌습니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>목적이 옳아도 순서가 틀리면 위험한 문장이 됩니다. AI 초안은 “누가, 어디서, 어떤 순서로”를 꼭 다시 읽으세요.</p></div></div></div></details>
 <details class="deep"><summary><span class="dt">교안의 하네스 원문으로 보면</span><span class="ds">몰라도 됩니다</span></summary><div class="in"><div class="tbl"><table><thead><tr><th>원문 한 줄</th><th>뜻</th></tr></thead><tbody><tr><td># 🎯 역할 부여 (Role) — 울산 조선소에서 25년 근무한 선체 접합부 용접 작업 반장</td><td>말투와 가치관까지 정해 현장 언어로 쓰게 한다</td></tr><tr><td># 📍 맥락 (Context) — 중대재해처벌법 시행 이후, 원청·하청 전원 연쇄 처벌 구조</td><td>왜 문장 하나가 중요한지 AI가 알게 한다</td></tr><tr><td># 📥 입력 자료 (Input) — [표준서 발췌] 3.1 용접 전 안전점검 · 3.2 이상 발생 시</td><td>AI가 지어내지 않도록 근거 문서를 붙인다</td></tr><tr><td>[Step 2] 전문가 상충 논쟁 (Cross-Examination)</td><td>변호사·근로감독관·노무사·CSO가 서로 반박하게 해 약점을 찾는다</td></tr><tr><td>[Step 3] 최종 수정 가이드라인 테이블 (Revision Matrix)</td><td>바꿀 문장 · 바뀐 문장 · 근거를 표로 남긴다</td></tr></tbody></table></div></div></details>
 <div class="quiz" data-quiz="s4"></div>
@@ -707,6 +784,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AI 현장 보고서 자동화 ② — 기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 18 해설 — 품질 판정 기준서 v1에 빠진 다섯 가지(경계값 · 반올림 · 종합 규칙 · 측정 실패 · 단위)를 찾고, 유효성 검사 → 항목 판정 → 종합 판정의 3단계 v2로 40건 샘플을 OK 25 · NG 11 · 보류 4로 판정하며, 보류를 사람 검수로 보내는 절차를 설계합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="AI 현장 보고서 자동화 ② — 기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch18_report2.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_18.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="AI 현장 보고서 자동화 ② — 기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AI 현장 보고서 자동화 ② — 기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 18 해설 — 품질 판정 기준서 v1에 빠진 다섯 가지(경계값 · 반올림 · 종합 규칙 · 측정 실패 · 단위)를 찾고, 유효성 검사 → 항목 판정 → 종합 판정의 3단계 v2로 40건 샘플을 OK 25 · NG 11 · 보류 4로 판정하며, 보류를 사람 검수로 보내는 절차를 설계합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="AI 현장 보고서 자동화 ② — 기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch18_report2.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_18.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="AI 현장 보고서 자동화 ② — 기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,38 +457,114 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">18</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 다섯 빈틈</a><a href="#s2">2 부등호 · 반올림</a><a href="#s3">3 3단계 · 보류</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch18"><canvas aria-label="흰 검사대 위에 측정값 카드 40장이 놓여 있고, 세 갈래 상자(OK · NG · 보류)로 나뉘어 들어가는 3D 장면"></canvas><div class="hud"><b>현장 보고서 ②</b> · 다섯 빈틈 → 부등호 · 반올림 → 3단계 판정과 보류</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 18 · 특화</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 18 · 특화 단계 · 실습</div><h1>AI 현장 보고서 자동화 ②<br><span style="font-size:.55em;color:#5b6874">기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류</span></h1><p class="question">“같은 규격서를 줬는데, 왜 사람마다 AI마다 판정이 다를까?”</p><p>챕터 17에서 정상 기준선을 세워 생산일보 초안을 만들었습니다. 이번에는 품질 보고서의 핵심인 합격·불합격 판정을 다룹니다. 교안은 “규격이 있다 ≠ 판정할 수 있다”로 시작합니다. 같은 표본을 보고 경력 15년 검사원은 양품, 신입은 불량, 교대 검사원은 모르겠다고 답합니다. AI도 같습니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>20% → 0%</b><span>기준서 v1 → v2의 판정 오류율 (교안)</span></div><div><b>5가지</b><span>v1에 빠진 것</span></div><div><b>3단계</b><span>유효성 → 항목 → 종합</span></div><div><b>25 · 11 · 4</b><span>40건 판정 결과 OK · NG · 보류</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>바꿔야 할 것은 AI가 아니라 기준서입니다. 기준이 명확하면 판정은 엑셀 수식 한 줄로도 됩니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>더 좋은 AI 모델을 쓰면 판정도 정확해지겠지! 비싼 걸로 바꾸자!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>“UT 30 이하면 정상”이라고 잘못 쓴 기준서는 어떤 AI가 읽어도 30.00을 OK로 판정해.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_18.webp" width="1280" height="720" alt="AI 현장 보고서 자동화 ② 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 18 · 특화 단계 · 실습</div><h1>AI 현장 보고서 자동화 ②<br><span style="font-size:.55em;color:#5b6874">기준서 v1의 다섯 빈틈 → 부등호와 반올림 → 유효성 · 항목 · 종합 3단계와 보류</span></h1><p class="question">“같은 규격서를 줬는데, 왜 사람마다 AI마다 판정이 다를까?”</p><p>챕터 17에서 정상 기준선을 세워 생산일보 초안을 만들었습니다. 이번에는 품질 보고서의 핵심인 합격·불합격 판정을 다룹니다. 교안은 “규격이 있다 ≠ 판정할 수 있다”로 시작합니다. 같은 표본을 보고 경력 15년 검사원은 양품, 신입은 불량, 교대 검사원은 모르겠다고 답합니다. AI도 같습니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>20% → 0%</b><span>기준서 v1 → v2의 판정 오류율 (교안)</span></div><div><b>5가지</b><span>v1에 빠진 것</span></div><div><b>3단계</b><span>유효성 → 항목 → 종합</span></div><div><b>25 · 11 · 4</b><span>40건 판정 결과 OK · NG · 보류</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>바꿔야 할 것은 AI가 아니라 기준서입니다. 기준이 명확하면 판정은 엑셀 수식 한 줄로도 됩니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>더 좋은 AI 모델을 쓰면 판정도 정확해지겠지! 비싼 걸로 바꾸자!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>“UT 30 이하면 정상”이라고 잘못 쓴 기준서는 어떤 AI가 읽어도 30.00을 OK로 판정해.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 판정 기준서에서 경계값 · 반올림 · 종합 규칙 · 측정 실패 · 단위의 빈틈을 메우고, 판정할 수 없는 건은 보류로 사람에게 보냅니다.</li><li><b>왜 중요한가</b> 기준서가 흐리면 AI는 그 흐린 부분을 그럴듯하게 메웁니다. 교안 실습에서 흐린 기준서는 40건 중 약 8건을 틀립니다.</li><li><b>업무에서는</b> 품질보고서 자동 작성에서 판정은 기준서 3단계로, 보류 건은 재측정 · 담당자 확인으로 돌리는 검수 절차를 만듭니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>UT</b> — 초음파 탐상. 초음파로 내부 결함 신호를 재는 검사(단위 dB)</li><li><b>보류(HOLD)</b> — 판정 불가. 재측정 뒤 다시 판정하도록 사람에게 넘기는 결과</li><li><b>−999</b> — 시스템이 측정 실패를 기록하는 값. 숫자로 해석하면 안 된다</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 11에서 꼭 지킬 규칙은 프롬프트 밖의 검사로 옮긴다고 했습니다. 판정 기준서는 그 검사의 설계도입니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 18 페이지</a><span>강좌 안내에서 챕터 18로 이동 — 품질 판정 자동화 교안과 판정 기준서</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 11에서 꼭 지킬 규칙은 프롬프트 밖의 검사로 옮긴다고 했습니다. 판정 기준서는 그 검사의 설계도입니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 18 페이지</a><span>강좌 안내에서 챕터 18로 이동 — 품질 판정 자동화 교안과 판정 기준서</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>규격이 있어도 판정은 갈린다</b>조도 5.01μm를 두고 세 검사원이 세 가지로 판정합니다.</div><div><span class="n">2</span><b>AI는 기준서의 빈틈을 그럴듯하게 메운다</b>빈틈이 있는 기준서로는 어떤 모델도 같은 실수를 합니다.</div><div><span class="n">3</span><b>판정할 수 없을 때 멈추는 장치가 필요하다</b>측정 실패나 단위 오류를 숫자로 읽으면 엉뚱한 판정이 나갑니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 17(정상 기준선 · 생산일보) → <b>챕터 18(판정 기준서 · 보류 · 검수)</b> → 챕터 19(판정을 작업지시로) → 챕터 24(기준서가 없을 때 — 학습으로 판정, 정확도의 함정)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>교안은 “기준치가 있는가”라는 갈림길에서 시작해요. 이 챕터는 기준치가 있는 쪽(PART 1), 챕터 24가 없는 쪽(PART 2)이에요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>기준서 v1의 다섯 빈틈 — 같은 AI, 다른 결과</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 판정 기준서의 빈틈</span><span class="tag a">방법: 경계값 · 반올림 · 종합 · 측정 실패 · 단위를 하나씩 점검</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>폭 300 ± 2mm, 조도 5.0μm 이하, UT 30.0dB 미만, 오븐 180 ± 3°C. 이 규격으로 조별 기준서 v1을 써서 AI에게 40건을 판정시켰더니 8건이 틀렸습니다. 기준서에 무엇이 빠졌을까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 규격을 그대로 옮겨 적었는데도 판정이 틀립니다.</li><li><b>앞 방법의 한계</b> — “폭이 298~302 사이면 정상” 같은 문장은 경계를 포함하는지, 302.04를 어떻게 볼지 알려 주지 않습니다.</li><li><b>그래서 이렇게</b> — 교안의 다섯 빈틈을 점검합니다. ① 경계값 포함 여부(이하/미만) ② 반올림 규칙 ③ 여러 항목을 합치는 규칙 ④ 측정 실패(−999) 처리 ⑤ 단위 확인. v1은 3항에 “UT 30 이하”라고 규격(30 미만)과 다른 부등호까지 적었습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> “적당히 익히세요”라는 레시피로는 요리사마다 굽기가 다릅니다. “속 온도 72도 이상, 2분 유지”라고 써야 같은 결과가 나옵니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>애매한 샘플을 하나씩 골라 v1과 v2의 판정을 비교해 보세요. 정답 열과 다른 판정은 빨간색입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>302.04면 302.0이랑 거의 같으니까 OK지!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>반올림하라는 말이 기준서에 없어. 원본 값 302.04는 상한 302.0을 넘었어. NG야.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 애매한 샘플 10건, v1과 v2 판정 비교 (교안 판정 샘플)</p><div class="tbl"><table><thead><tr><th>샘플</th><th>폭</th><th>조도</th><th>UT</th><th>오븐</th><th>v1</th><th>v2</th><th>정답</th></tr></thead><tbody id="vt"></tbody></table></div><div class="w-out" id="vout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안의 판정 샘플 40건에는 애매한 건 10건이 섞여 있습니다. 경계값 3건(폭 302.00, 조도 5.00, UT 30.00), 반올림 1건(폭 302.04), 신호 충돌 2건, 측정 실패 2건(−999), 단위 혼입 2건(폭 30.02cm, 오븐 356.4°F)입니다. v1은 이 중 상당수를 틀려 오류율 15~25%를 만듭니다.</p><p>이 페이지의 v1 판정은 교안이 설명한 “AI가 v1을 문자 그대로 읽었을 때”를 흉내 낸 것입니다. −999를 아주 작은 값으로, 30.02를 mm로, 356.4를 °C로 읽습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> v1과 v2가 다르게 판정한 건이 곧 기준서의 빈틈 목록입니다. 내 라인 기준서로 같은 표를 만들면 고칠 문장이 바로 보입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 빈틈을 찾았으면 어떻게 메울지 정해야 합니다. 다음 단계에서 부등호와 반올림부터 정확히 적습니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> v1과 v2가 다르게 판정한 건이 곧 기준서의 빈틈 목록입니다. 내 라인 기준서로 같은 표를 만들면 고칠 문장이 바로 보입니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 규격을 그대로 옮겨 적었는데도 판정이 틀립니다.</li><li><b>앞 방법의 한계</b> — “폭이 298~302 사이면 정상” 같은 문장은 경계를 포함하는지, 302.04를 어떻게 볼지 알려 주지 않습니다.</li><li><b>그래서 이렇게</b> — 교안의 다섯 빈틈을 점검합니다. ① 경계값 포함 여부(이하/미만) ② 반올림 규칙 ③ 여러 항목을 합치는 규칙 ④ 측정 실패(−999) 처리 ⑤ 단위 확인. v1은 3항에 “UT 30 이하”라고 규격(30 미만)과 다른 부등호까지 적었습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> “적당히 익히세요”라는 레시피로는 요리사마다 굽기가 다릅니다. “속 온도 72도 이상, 2분 유지”라고 써야 같은 결과가 나옵니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안의 판정 샘플 40건에는 애매한 건 10건이 섞여 있습니다. 경계값 3건(폭 302.00, 조도 5.00, UT 30.00), 반올림 1건(폭 302.04), 신호 충돌 2건, 측정 실패 2건(−999), 단위 혼입 2건(폭 30.02cm, 오븐 356.4°F)입니다. v1은 이 중 상당수를 틀려 오류율 15~25%를 만듭니다.</p><p>이 페이지의 v1 판정은 교안이 설명한 “AI가 v1을 문자 그대로 읽었을 때”를 흉내 낸 것입니다. −999를 아주 작은 값으로, 30.02를 mm로, 356.4를 °C로 읽습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 빈틈을 찾았으면 어떻게 메울지 정해야 합니다. 다음 단계에서 부등호와 반올림부터 정확히 적습니다.</p></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>경계값과 반올림 — 이상 · 이하 · 미만을 항목마다</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: 경계값 규칙</span><span class="tag a">규칙: 폭 298.0 이상 302.0 이하 · 조도 5.0 이하 · UT 30.0 미만 · 오븐 177.0 이상 183.0 이하 · 반올림 금지</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>UT 30.00dB인 샘플이 나왔습니다. 조도 5.00μm인 샘플도 있습니다. 둘 다 규격의 경계에 딱 걸렸습니다. 합격일까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 경계에 딱 걸린 값은 사람마다 다르게 읽습니다.</li><li><b>앞 방법의 한계</b> — 모든 항목에 같은 부등호를 쓰면 편하지만, 현장 규격은 항목마다 부등호가 다릅니다.</li><li><b>그래서 이렇게</b> — v2는 부등호를 항목마다 적고, 원본 값 그대로 비교하라고 못 박습니다. 폭은 양쪽 경계 포함(302.0 → OK), 조도는 경계 포함(5.00 → OK), UT는 경계 불포함(30.00 → NG), 오븐은 양쪽 경계 포함입니다. 302.04는 반올림하지 않으므로 NG입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> “만 19세 이상”과 “만 19세 미만”이 한 글자 차이로 완전히 다른 사람을 가리키는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“302.04를 반올림하면 왜 안 돼요?”</p></div><p><b>학교 수학으로 보면</b> — 부등호, 어림하기</p><div class="eqline">판정 = (하한 ≤ 원본 값 ≤ 상한) → OK</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>≤ (이하)</td><td>같아도 포함</td></tr><tr><td>< (미만)</td><td>같으면 포함하지 않음</td></tr><tr><td>원본 값</td><td>CSV에 기록된 값 그대로 — 반올림·절사 금지</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>폭 302.04: 302.04 ≤ 302.0 ? → 아니오 → <b>NG</b><br>반올림하면 302.0 ≤ 302.0 → OK (잘못된 판정)<br>UT 30.00: 30.00 &lt; 30.0 ? → 아니오 → <b>NG</b></div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>0.04mm 차이지만 반올림 한 번에 OK와 NG가 뒤바뀌네요. 그래서 “반올림 금지”를 기준서 맨 앞에 적는군요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>아래 값을 직접 넣어 보세요. 항목마다 부등호를 적용한 판정과, 반올림했을 때 판정이 함께 나옵니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>UT도 30이면 딱 맞으니까 합격 아냐? 30 이하잖아!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>규격서에 “30.0 미만”이라고 쓰여 있어. 30.00은 미만이 아니야. 교안도 그래서 UT만 부등호가 다르다고 강조해.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 경계값 판정기 (v2 2단계)</p><div class="w-row"><label class="sl">폭(mm) <input id="bw" value="302.04" style="width:80px"></label><label class="sl">조도(μm) <input id="bs" value="5.00" style="width:70px"></label><label class="sl">UT(dB) <input id="bu" value="30.00" style="width:70px"></label><label class="sl">오븐(°C) <input id="bt" value="180.2" style="width:70px"></label></div><div class="tbl"><table><thead><tr><th>항목</th><th>규칙</th><th>원본 값 판정</th><th>소수 1자리로 반올림하면</th></tr></thead><tbody id="bdt"></tbody></table></div><div class="w-out" id="bdout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안의 부등호 요약표는 네 줄입니다. 폭 298.0 이상 · 302.0 이하(302.0 → OK), 조도 5.0 이하(5.00 → OK), UT 30.0 미만(30.00 → NG), 오븐 177.0 이상 · 183.0 이하. UT만 부등호가 다른 이유를 물으면 교안의 답은 “규격서에 그렇게 쓰여 있으니까”입니다. 현장 규격은 항목마다 부등호가 다른 게 정상이고, 그래서 기준서에 하나하나 적어야 합니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 반올림 한 번에 판정이 바뀌는 샘플이 있다면, 그 샘플의 판정 근거는 반드시 원본 값이어야 합니다. 보고서에도 원본 값을 적습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 항목별 판정이 정해져도 네 항목의 결과를 어떻게 합칠지, 측정이 실패한 건은 어떻게 할지가 남습니다. 다음 단계의 3단계 순서가 답입니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 반올림 한 번에 판정이 바뀌는 샘플이 있다면, 그 샘플의 판정 근거는 반드시 원본 값이어야 합니다. 보고서에도 원본 값을 적습니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 경계에 딱 걸린 값은 사람마다 다르게 읽습니다.</li><li><b>앞 방법의 한계</b> — 모든 항목에 같은 부등호를 쓰면 편하지만, 현장 규격은 항목마다 부등호가 다릅니다.</li><li><b>그래서 이렇게</b> — v2는 부등호를 항목마다 적고, 원본 값 그대로 비교하라고 못 박습니다. 폭은 양쪽 경계 포함(302.0 → OK), 조도는 경계 포함(5.00 → OK), UT는 경계 불포함(30.00 → NG), 오븐은 양쪽 경계 포함입니다. 302.04는 반올림하지 않으므로 NG입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> “만 19세 이상”과 “만 19세 미만”이 한 글자 차이로 완전히 다른 사람을 가리키는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“302.04를 반올림하면 왜 안 돼요?”</p></div><p><b>학교 수학으로 보면</b> — 부등호, 어림하기</p><div class="eqline">판정 = (하한 ≤ 원본 값 ≤ 상한) → OK</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>≤ (이하)</td><td>같아도 포함</td></tr><tr><td>< (미만)</td><td>같으면 포함하지 않음</td></tr><tr><td>원본 값</td><td>CSV에 기록된 값 그대로 — 반올림·절사 금지</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>폭 302.04: 302.04 ≤ 302.0 ? → 아니오 → <b>NG</b><br>반올림하면 302.0 ≤ 302.0 → OK (잘못된 판정)<br>UT 30.00: 30.00 &lt; 30.0 ? → 아니오 → <b>NG</b></div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>0.04mm 차이지만 반올림 한 번에 OK와 NG가 뒤바뀌네요. 그래서 “반올림 금지”를 기준서 맨 앞에 적는군요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안의 부등호 요약표는 네 줄입니다. 폭 298.0 이상 · 302.0 이하(302.0 → OK), 조도 5.0 이하(5.00 → OK), UT 30.0 미만(30.00 → NG), 오븐 177.0 이상 · 183.0 이하. UT만 부등호가 다른 이유를 물으면 교안의 답은 “규격서에 그렇게 쓰여 있으니까”입니다. 현장 규격은 항목마다 부등호가 다른 게 정상이고, 그래서 기준서에 하나하나 적어야 합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 항목별 판정이 정해져도 네 항목의 결과를 어떻게 합칠지, 측정이 실패한 건은 어떻게 할지가 남습니다. 다음 단계의 3단계 순서가 답입니다.</p></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>유효성 → 항목 → 종합 — 40건 판정과 보류의 검수</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 3단계 판정과 보류</span><span class="tag a">순서: ① 유효성(−999 · cm · °F → 보류) ② 항목(반올림 금지) ③ 종합(하나라도 NG면 NG, 사유 기록)</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>v2 기준서로 40건을 한꺼번에 판정합니다. 측정 실패, 단위가 섞인 건, 한 항목만 벗어난 건까지 모두 들어 있습니다. 어떤 순서로 적용해야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 항목 판정부터 하면 −999나 30.02(cm)가 숫자로 계산되어 NG로 오판됩니다.</li><li><b>앞 방법의 한계</b> — 보류 없이 OK/NG 둘 중 하나만 고르게 하면 판정할 수 없는 건도 억지로 판정합니다.</li><li><b>그래서 이렇게</b> — v2의 세 단계를 반드시 이 순서로 적용합니다. ① 유효성 검사: 하나라도 −999면 보류, 폭 100 미만이면 보류(cm 의심), 오븐 250 초과면 보류(°F 의심), 보류면 2·3단계 생략 ② 항목 판정: 원본 값 그대로 ③ 종합: 모두 OK면 OK, 하나라도 NG면 NG, NG 사유 항목을 함께 기록.</li></ol><div class="easy"><b>쉽게 말하면</b> 건강검진에서 채혈이 잘못되면 수치를 해석하지 않고 재채혈부터 하는 것과 같습니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>“판정하기”를 눌러 40건을 판정해 보세요. 1단계를 끄면 어떻게 되는지도 보세요. 보류 건은 검수 대기열로 갑니다.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>보류는 귀찮으니까 그냥 NG로 하자! 안전하잖아?</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>단위만 잘못 적힌 양품 두 개를 폐기하게 돼. 보류는 재측정이면 끝나.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 40건 일괄 판정 (교안 결과 분포를 따른 예시 샘플)</p><div class="w-row"><label class="sl"><input type="checkbox" id="st1" checked> 1단계 유효성 검사</label><label class="sl"><input type="checkbox" id="st2" checked> 반올림 금지</label><button type="button" class="bt" id="jgo">판정하기</button></div><div class="tbl"><table><thead><tr><th>OK</th><th>NG</th><th>보류</th><th>정답과 다름</th></tr></thead><tbody id="jt"></tbody></table></div><div class="promptbox" id="jq"></div><div class="w-out" id="jout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안은 v2를 40건에 적용하면 정답 키와 40건 모두 일치한다고 밝힙니다. 결과는 OK 25 · NG 11 · 보류 4입니다. 그리고 이 기준서는 엑셀 IF 수식 한 줄로도 구현됩니다. 교안의 결론은 “우리가 어려워한 건 계산이 아니라 기준을 정하는 일이었다. 규칙이 명확하면 AI는 필요 없다”입니다. 생성 AI가 바꾼 것은 모델 성능이 아니라, 한국어 기준서를 붙여 넣기만 하면 비개발자도 자동화를 만들 수 있게 된 “만드는 사람의 범위”입니다.</p><p>검수 절차는 보류 대기열에서 시작합니다. 보류 사유(측정 실패 · cm 의심 · °F 의심)를 함께 넘겨 재측정 담당자가 바로 움직이게 합니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 40건 중 보류 4건(10%)은 사람이 볼 몫입니다. 나머지 36건은 기준서가 판정하고, 사람은 보류와 NG 사유만 확인합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 기준서가 아예 없는 품질 항목(외관의 미묘한 흠처럼)은 이 방법을 쓸 수 없습니다. 챕터 24에서 데이터로 기준을 만드는 학습 기반 판정과 정확도의 함정을 다룹니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 40건 중 보류 4건(10%)은 사람이 볼 몫입니다. 나머지 36건은 기준서가 판정하고, 사람은 보류와 NG 사유만 확인합니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 항목 판정부터 하면 −999나 30.02(cm)가 숫자로 계산되어 NG로 오판됩니다.</li><li><b>앞 방법의 한계</b> — 보류 없이 OK/NG 둘 중 하나만 고르게 하면 판정할 수 없는 건도 억지로 판정합니다.</li><li><b>그래서 이렇게</b> — v2의 세 단계를 반드시 이 순서로 적용합니다. ① 유효성 검사: 하나라도 −999면 보류, 폭 100 미만이면 보류(cm 의심), 오븐 250 초과면 보류(°F 의심), 보류면 2·3단계 생략 ② 항목 판정: 원본 값 그대로 ③ 종합: 모두 OK면 OK, 하나라도 NG면 NG, NG 사유 항목을 함께 기록.</li></ol><div class="easy"><b>쉽게 말하면</b> 건강검진에서 채혈이 잘못되면 수치를 해석하지 않고 재채혈부터 하는 것과 같습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안은 v2를 40건에 적용하면 정답 키와 40건 모두 일치한다고 밝힙니다. 결과는 OK 25 · NG 11 · 보류 4입니다. 그리고 이 기준서는 엑셀 IF 수식 한 줄로도 구현됩니다. 교안의 결론은 “우리가 어려워한 건 계산이 아니라 기준을 정하는 일이었다. 규칙이 명확하면 AI는 필요 없다”입니다. 생성 AI가 바꾼 것은 모델 성능이 아니라, 한국어 기준서를 붙여 넣기만 하면 비개발자도 자동화를 만들 수 있게 된 “만드는 사람의 범위”입니다.</p><p>검수 절차는 보류 대기열에서 시작합니다. 보류 사유(측정 실패 · cm 의심 · °F 의심)를 함께 넘겨 재측정 담당자가 바로 움직이게 합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 기준서가 아예 없는 품질 항목(외관의 미묘한 흠처럼)은 이 방법을 쓸 수 없습니다. 챕터 24에서 데이터로 기준을 만드는 학습 기반 판정과 정확도의 함정을 다룹니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>v1 기준서로 AI에게 판정을 시켰더니 이런 요약이 왔습니다. <b>“40건 중 OK 27건, NG 13건, 보류 0건. 판정 정확도는 높으며 애매한 경우는 없었습니다.”</b></p><ol><li>보류가 0건입니다. −999와 단위 혼입 4건을 숫자로 읽었다는 뜻입니다.</li><li>“애매한 경우는 없었다”는 AI의 자기 보고입니다. 교안 샘플에는 애매한 건이 10건 있습니다.</li><li>NG 사유 항목이 없습니다. 검수자가 무엇을 다시 볼지 알 수 없습니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>보류가 0건인 판정 결과는 먼저 의심하세요. 현장 데이터에 측정 실패가 한 건도 없는 날은 드뭅니다.</p></div></div></div></details>
 <details class="deep"><summary><span class="dt">교안의 엑셀 수식으로 보면</span><span class="ds">몰라도 됩니다</span></summary><div class="in"><div class="tbl"><table><thead><tr><th>원문 한 줄</th><th>뜻</th></tr></thead><tbody><tr><td>=IF(OR(D2=-999,E2=-999,F2=-999,G2=-999),&quot;보류&quot;,</td><td>1-1 측정 실패 → 보류</td></tr><tr><td> IF(OR(D2&lt;100,G2&gt;250),&quot;보류&quot;,</td><td>1-2 cm 의심 · 1-3 °F 의심 → 보류</td></tr><tr><td> IF(AND(D2&gt;=298,D2&lt;=302,E2&lt;=5,F2&lt;30,G2&gt;=177,G2&lt;=183),&quot;OK&quot;,&quot;NG&quot;)))</td><td>2·3단계 — 모두 OK면 OK, 아니면 NG (UT만 미만)</td></tr></tbody></table></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>내 라인 기준서에서 다섯 빈틈(경계값 · 반올림 · 종합 · 측정 실패 · 단위)을 점검했다</li><li>항목마다 이상 · 이하 · 미만을 규격서대로 적고 반올림 금지를 명시했다</li><li>유효성 → 항목 → 종합 순서로 판정하고, 보류 건을 사유와 함께 검수 대기열로 보냈다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>우리 품질 판정 기준서를 붙여 넣을게. 경계값 포함 여부 · 반올림 규칙 · 여러 항목 종합 규칙 · 측정 실패 처리 · 단위 확인의 다섯 가지 중 빠진 것을 표로 짚고, 유효성 검사 → 항목 판정 → 종합 판정의 3단계 v2로 다시 써 줘. 판정은 OK · NG · 보류 세 가지만 쓰고 NG 사유 항목을 남기게 해 줘.</q></p></div>
@@ -699,6 +775,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

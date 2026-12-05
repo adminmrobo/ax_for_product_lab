@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>[특별] 나만의 강의 슬라이드 만들기 — 분량 계산 → 마스터 브리프 → 업종 바꾸기 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 10 해설 — 강의 시간에서 슬라이드 수를 계산하고, 슬라이드마다 지켜야 할 규칙을 마스터 브리프로 묶고, 같은 틀로 다른 업종 강의까지 바꿔 만드는 과정을 실습합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="[특별] 나만의 강의 슬라이드 만들기 — 분량 계산 → 마스터 브리프 → 업종 바꾸기"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch10_my_slides.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_10.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="[특별] 나만의 강의 슬라이드 만들기 — 분량 계산 → 마스터 브리프 → 업종 바꾸기"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>[특별] 나만의 강의 슬라이드 만들기 — 분량 계산 → 마스터 브리프 → 업종 바꾸기 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 10 해설 — 강의 시간에서 슬라이드 수를 계산하고, 슬라이드마다 지켜야 할 규칙을 마스터 브리프로 묶고, 같은 틀로 다른 업종 강의까지 바꿔 만드는 과정을 실습합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="[특별] 나만의 강의 슬라이드 만들기 — 분량 계산 → 마스터 브리프 → 업종 바꾸기"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch10_my_slides.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_10.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="[특별] 나만의 강의 슬라이드 만들기 — 분량 계산 → 마스터 브리프 → 업종 바꾸기"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,26 +457,100 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">10</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 분량 계산</a><a href="#s2">2 마스터 브리프</a><a href="#s3">3 업종 바꾸기</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch10"><canvas aria-label="흰 작업대 위에 강의 원고 더미가 왼쪽에, 슬라이드 카드가 줄지어 오른쪽으로 나오는 3D 장면"></canvas><div class="hud"><b>나만의 슬라이드</b> · 분량 계산 → 마스터 브리프 → 업종 바꾸기</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 10 · 특화</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 10 · 특화 단계 · 프로젝트</div><h1>[특별] 나만의 강의 슬라이드 만들기<br><span style="font-size:.55em;color:#5b6874">분량 계산 → 마스터 브리프 → 업종 바꾸기</span></h1><p class="question">“내가 가진 강의 자료를, 하네스로 슬라이드 초안까지 한 번에 만들 수 있을까?”</p><p>챕터 6~9에서 만든 하네스는 뉴스 브리핑용이었습니다. 이번에는 같은 틀을 강사 본인의 일에 씁니다. 강의 원고나 교안을 넣으면 슬라이드 초안이 나오게 하고, 업종만 바꿔 다른 강의로 옮기는 데까지 해 봅니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>30장</b><span>90분 강의 ÷ 장당 3분 (예시)</span></div><div><b>6 × 6</b><span>한 장에 6줄 · 한 줄에 6단어 안팎 (권장 규칙)</span></div><div><b>3단</b><span>추출 → 브리프 → 초안</span></div><div><b>1곳</b><span>업종을 바꿀 때 고칠 곳</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>슬라이드는 많이 만드는 것보다, 정해진 시간에 맞는 장수와 장마다 같은 규칙이 먼저입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>원고를 통째로 넣고 “슬라이드 만들어 줘” 하면 끝 아냐? 100장 나오면 더 좋고!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>90분 강의에 100장이면 장당 54초야. 말할 시간이 없어.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_10.webp" width="1280" height="720" alt="[특별] 나만의 강의 슬라이드 만들기 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 10 · 특화 단계 · 프로젝트</div><h1>[특별] 나만의 강의 슬라이드 만들기<br><span style="font-size:.55em;color:#5b6874">분량 계산 → 마스터 브리프 → 업종 바꾸기</span></h1><p class="question">“내가 가진 강의 자료를, 하네스로 슬라이드 초안까지 한 번에 만들 수 있을까?”</p><p>챕터 6~9에서 만든 하네스는 뉴스 브리핑용이었습니다. 이번에는 같은 틀을 강사 본인의 일에 씁니다. 강의 원고나 교안을 넣으면 슬라이드 초안이 나오게 하고, 업종만 바꿔 다른 강의로 옮기는 데까지 해 봅니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>30장</b><span>90분 강의 ÷ 장당 3분 (예시)</span></div><div><b>6 × 6</b><span>한 장에 6줄 · 한 줄에 6단어 안팎 (권장 규칙)</span></div><div><b>3단</b><span>추출 → 브리프 → 초안</span></div><div><b>1곳</b><span>업종을 바꿀 때 고칠 곳</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>슬라이드는 많이 만드는 것보다, 정해진 시간에 맞는 장수와 장마다 같은 규칙이 먼저입니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>원고를 통째로 넣고 “슬라이드 만들어 줘” 하면 끝 아냐? 100장 나오면 더 좋고!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>90분 강의에 100장이면 장당 54초야. 말할 시간이 없어.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 강의 시간에서 슬라이드 수를 먼저 정하고, 장마다 지킬 규칙(마스터 브리프)을 적어 AI가 같은 품질로 초안을 쓰게 합니다.</li><li><b>왜 중요한가</b> 규칙 없이 만든 슬라이드는 장마다 글자 수와 구성이 달라 다시 고치는 시간이 더 걸립니다.</li><li><b>업무에서는</b> 사내 교육·고객사 출강 자료를 업종만 바꿔 빠르게 만들 때 씁니다. 검수는 강사가 합니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>브리프(brief)</b> — 작업을 맡기기 전에 목적·대상·규칙을 한 장에 정리한 지시서</li><li><b>6×6 규칙</b> — 한 장에 글머리 6줄, 한 줄에 단어 6개 안팎으로 줄이는 발표 자료 권장 규칙</li><li><b>초안</b> — 사람이 다듬기 전의 첫 버전</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 9에서 주제·나라를 변수로 빼서 재사용 하네스를 만들었습니다. 이번에는 그 변수 자리에 “내 강의 주제와 시간”을 넣습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 10 페이지</a><span>강좌 안내에서 챕터 10으로 이동 — 실습 프롬프트 원문</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 9에서 주제·나라를 변수로 빼서 재사용 하네스를 만들었습니다. 이번에는 그 변수 자리에 “내 강의 주제와 시간”을 넣습니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 10 페이지</a><span>강좌 안내에서 챕터 10으로 이동 — 실습 프롬프트 원문</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>강사의 시간은 자료 만들기에 가장 많이 든다</b>출강 한 번에 교안·슬라이드를 새로 쓰면 강의 시간보다 준비 시간이 깁니다.</div><div><span class="n">2</span><b>AI에게 통째로 맡기면 들쭉날쭉하다</b>장수, 글자 수, 구성이 매번 달라 손보는 일이 줄지 않습니다.</div><div><span class="n">3</span><b>틀을 만들면 업종만 바꿔 재사용한다</b>제조에서 만든 틀로 관광·물류 강의도 같은 품질로 만듭니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 6~9(하네스 만들기) → <b>챕터 10(내 강의에 쓰기)</b> → 챕터 11(하네스의 한계) → 챕터 33(7·14·21시간 출강 커리큘럼)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>노션 실습은 내 자료 넣기, 추출 프롬프트, 마스터 브리프, 초안 생성, 업종 바꾸기 순서예요. 이 페이지는 세 단계로 묶었어요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>강의 시간에서 슬라이드 수를 먼저 정하기</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 분량 설계</span><span class="tag a">방법: 슬라이드 수 = 강의 시간 ÷ 장당 시간</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>고객사에서 “90분짜리 생성형 AI 입문 강의”를 요청했습니다. 원고는 이미 있습니다. 슬라이드는 몇 장을 만들어야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 장수를 정하지 않고 만들면 AI는 원고 분량대로 장수를 늘립니다.</li><li><b>앞 방법의 한계</b> — 장수가 시간보다 많으면 강의가 넘치고, 적으면 화면 한 장에 글이 몰립니다.</li><li><b>그래서 이렇게</b> — 강의 시간 ÷ 장당 발표 시간으로 장수를 먼저 정하고, 실습·질문 시간을 빼서 추출 프롬프트에 숫자로 넣습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 생산 계획에서 가용 시간 ÷ 사이클 타임으로 하루 생산량을 먼저 정하는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“90분에 몇 장이 맞는지 어떻게 계산해요?”</p></div><p><b>학교 수학으로 보면</b> — 나눗셈 (비율)</p><div class="eqline">슬라이드 수 = (강의 시간 − 실습·질문 시간) ÷ 장당 발표 시간</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>강의 시간</td><td>전체 배정 시간(분)</td></tr><tr><td>실습·질문 시간</td><td>화면 없이 쓰는 시간</td></tr><tr><td>장당 발표 시간</td><td>한 장을 설명하는 평균 시간(보통 2~4분)</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>실습·질문 없이: 90 ÷ 3 = <b>30장</b><br>실습 30분을 빼면: (90 − 30) ÷ 3 = <b>20장</b><br>장당 2분으로 빠르게: (90 − 30) ÷ 2 = <b>30장</b></div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>원고 길이가 아니라 시간이 장수를 정하는군요. 숫자를 프롬프트에 직접 적으면 되겠어요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>아래 손잡이로 강의 시간, 실습 시간, 장당 시간을 바꿔 보세요. 추출 프롬프트의 숫자가 함께 바뀝니다.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>많이 만들어 두면 골라 쓰면 되잖아!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>남는 장도 누군가 검수해야 해. 처음부터 시간에 맞추는 게 덜 일해.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 강의 시간 → 슬라이드 수 → 추출 프롬프트</p><div class="w-row"><label class="sl">강의 시간 <input type="range" id="sT" min="30" max="240" step="30" value="90"> <b id="sTv"></b></label><label class="sl">실습·질문 <input type="range" id="sP" min="0" max="120" step="10" value="0"> <b id="sPv"></b></label><label class="sl">장당 <input type="range" id="sM" min="1" max="5" step="0.5" value="3"> <b id="sMv"></b></label></div><div class="w-out" id="sOut"></div><div class="promptbox" id="sPr"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>추출 프롬프트는 원고에서 슬라이드에 올릴 핵심만 뽑는 지시입니다. 여기에 ① 총 장수 ② 장마다 핵심 메시지 한 줄 ③ 실습 장 위치를 숫자로 적습니다. 숫자를 적지 않으면 AI는 원고의 문단 수만큼 장을 만듭니다.</p><p>실습이 있는 강의는 실습 시간을 먼저 빼야 합니다. 실습 30분이 있는 90분 강의는 발표 화면이 20장이면 충분합니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 계산한 장수는 강사가 몇 장을 검수해야 하는지와 같습니다. 20장과 60장은 검수 시간이 세 배 차이 납니다.</p><p class="limit"><b>이 단계의 한계 —</b> 장수만 정해도 장마다 글자 수와 구성은 여전히 들쭉날쭉합니다. 다음 단계의 마스터 브리프가 이 일을 맡습니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 계산한 장수는 강사가 몇 장을 검수해야 하는지와 같습니다. 20장과 60장은 검수 시간이 세 배 차이 납니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 장수를 정하지 않고 만들면 AI는 원고 분량대로 장수를 늘립니다.</li><li><b>앞 방법의 한계</b> — 장수가 시간보다 많으면 강의가 넘치고, 적으면 화면 한 장에 글이 몰립니다.</li><li><b>그래서 이렇게</b> — 강의 시간 ÷ 장당 발표 시간으로 장수를 먼저 정하고, 실습·질문 시간을 빼서 추출 프롬프트에 숫자로 넣습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 생산 계획에서 가용 시간 ÷ 사이클 타임으로 하루 생산량을 먼저 정하는 것과 같습니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“90분에 몇 장이 맞는지 어떻게 계산해요?”</p></div><p><b>학교 수학으로 보면</b> — 나눗셈 (비율)</p><div class="eqline">슬라이드 수 = (강의 시간 − 실습·질문 시간) ÷ 장당 발표 시간</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>강의 시간</td><td>전체 배정 시간(분)</td></tr><tr><td>실습·질문 시간</td><td>화면 없이 쓰는 시간</td></tr><tr><td>장당 발표 시간</td><td>한 장을 설명하는 평균 시간(보통 2~4분)</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>실습·질문 없이: 90 ÷ 3 = <b>30장</b><br>실습 30분을 빼면: (90 − 30) ÷ 3 = <b>20장</b><br>장당 2분으로 빠르게: (90 − 30) ÷ 2 = <b>30장</b></div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>원고 길이가 아니라 시간이 장수를 정하는군요. 숫자를 프롬프트에 직접 적으면 되겠어요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>추출 프롬프트는 원고에서 슬라이드에 올릴 핵심만 뽑는 지시입니다. 여기에 ① 총 장수 ② 장마다 핵심 메시지 한 줄 ③ 실습 장 위치를 숫자로 적습니다. 숫자를 적지 않으면 AI는 원고의 문단 수만큼 장을 만듭니다.</p><p>실습이 있는 강의는 실습 시간을 먼저 빼야 합니다. 실습 30분이 있는 90분 강의는 발표 화면이 20장이면 충분합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 장수만 정해도 장마다 글자 수와 구성은 여전히 들쭉날쭉합니다. 다음 단계의 마스터 브리프가 이 일을 맡습니다.</p></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>장마다 같은 규칙 — 마스터 브리프로 품질 맞추기</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: 마스터 브리프</span><span class="tag a">방법: 대상 · 목적 · 장 구성 · 글자 규칙 · 금지 사항을 한 장에</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>장수를 정했더니 AI가 30장을 만들었습니다. 그런데 어떤 장은 글머리 12줄, 어떤 장은 제목 한 줄뿐입니다. 장마다 같은 품질을 내려면 무엇을 더해야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 슬라이드 30장을 한 번에 만들면 뒤로 갈수록 규칙이 흐려집니다.</li><li><b>앞 방법의 한계</b> — 장마다 “짧게 써 줘”라고 고쳐 달라고 하면 시간이 장수만큼 듭니다.</li><li><b>그래서 이렇게</b> — 모든 장이 지킬 규칙을 마스터 브리프 한 장에 적고 매번 함께 넣습니다. 대상·목적·장 구성(제목·핵심 한 줄·글머리)·글자 규칙(6×6)·금지 사항(근거 없는 숫자 금지)입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 공정마다 작업 표준서를 붙여 두면 누가 하든 같은 품질이 나오는 것과 같습니다.</div></div></div>
+<div class="aidemo" data-cfg="{&quot;title&quot;: &quot;마스터 브리프로 만든 슬라이드&quot;, &quot;turns&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;text&quot;: &quot;[마스터 브리프] 한 장 = 제목 1줄 + 핵심 3줄, 6×6 규칙, 현장 예시 1개, 전문용어는 괄호 풀이.\n원고 1장(생성형 AI란?)을 슬라이드 4장으로.&quot;}, {&quot;role&quot;: &quot;ai&quot;, &quot;text&quot;: &quot;원고를 네 장으로 나눴습니다.&quot;, &quot;slides&quot;: [[&quot;생성형 AI란?&quot;, &quot;말·그림·코드를 새로 만들어 내는 AI. 검색이 아니라 생성.&quot;], [&quot;어떻게 말을 만드나&quot;, &quot;다음에 올 말의 확률을 계산해 하나씩 고른다.&quot;], [&quot;현장 예시&quot;, &quot;생산일보 초안 10분 → 2분. 숫자는 사람이 확인.&quot;], [&quot;조심할 점&quot;, &quot;그럴듯한 오답(환각). [확인필요] 표시로 걸러 낸다.&quot;]]}]}"></div><p class="fxcap">네 장 모두 제목 한 줄 + 짧은 핵심으로 같은 모양입니다. 마스터 브리프가 없으면 장마다 분량이 들쭉날쭉해집니다.</p>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>아래 상자에 슬라이드 한 장을 적어 보세요. 6×6 규칙을 넘는 줄은 빨간색으로 표시됩니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>글이 많으면 정보가 많은 거니까 좋은 슬라이드지!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>읽는 슬라이드가 되면 청중이 강사 말을 안 들어. 한 줄은 한 생각만.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 슬라이드 한 장 6×6 점검기</p><textarea id="bx" rows="7" style="width:100%;font:inherit;padding:10px;border:1px solid #cfd8e3;border-radius:8px">AI 품질 판정 자동화
 기준서가 없으면 AI도 판정이 흔들립니다
@@ -484,17 +558,20 @@ canvas.pchart{width:100%;height:260px;display:block}
 반올림하지 않고 규격과 비교한다
 전 항목이 통과해야 합격으로 본다
 애매하면 보류로 넘기고 사람이 최종 판정을 하며 그 이유를 기록하고 담당자에게 공유한다</textarea><div class="w-out" id="bxout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>마스터 브리프는 다섯 줄이면 충분합니다. ① 대상: 제조 현장 관리자 ② 목적: 90분 뒤 AI 판정 초안을 직접 써 보게 함 ③ 장 구성: 제목 · 핵심 한 줄 · 글머리 3~5줄 · 발표자 메모 ④ 글자 규칙: 한 장 6줄, 한 줄 6단어 안팎 ⑤ 금지: 근거 없는 통계, 출처 없는 인용.</p><p>6×6은 엄격한 법칙이 아니라 출발점입니다. 여기서는 단어를 띄어쓰기로 세는 단순한 방식으로 봤습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 넘치는 줄이 0인 장은 강사가 말로 채울 여지가 있는 장입니다. 넘치는 줄은 발표자 메모로 내리면 됩니다.</p><p class="limit"><b>이 단계의 한계 —</b> 브리프는 모양을 맞춰 주지만 내용이 맞는지는 보장하지 않습니다. 숫자와 사례는 강사가 원자료와 대조해야 합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 넘치는 줄이 0인 장은 강사가 말로 채울 여지가 있는 장입니다. 넘치는 줄은 발표자 메모로 내리면 됩니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 슬라이드 30장을 한 번에 만들면 뒤로 갈수록 규칙이 흐려집니다.</li><li><b>앞 방법의 한계</b> — 장마다 “짧게 써 줘”라고 고쳐 달라고 하면 시간이 장수만큼 듭니다.</li><li><b>그래서 이렇게</b> — 모든 장이 지킬 규칙을 마스터 브리프 한 장에 적고 매번 함께 넣습니다. 대상·목적·장 구성(제목·핵심 한 줄·글머리)·글자 규칙(6×6)·금지 사항(근거 없는 숫자 금지)입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 공정마다 작업 표준서를 붙여 두면 누가 하든 같은 품질이 나오는 것과 같습니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>마스터 브리프는 다섯 줄이면 충분합니다. ① 대상: 제조 현장 관리자 ② 목적: 90분 뒤 AI 판정 초안을 직접 써 보게 함 ③ 장 구성: 제목 · 핵심 한 줄 · 글머리 3~5줄 · 발표자 메모 ④ 글자 규칙: 한 장 6줄, 한 줄 6단어 안팎 ⑤ 금지: 근거 없는 통계, 출처 없는 인용.</p><p>6×6은 엄격한 법칙이 아니라 출발점입니다. 여기서는 단어를 띄어쓰기로 세는 단순한 방식으로 봤습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 브리프는 모양을 맞춰 주지만 내용이 맞는지는 보장하지 않습니다. 숫자와 사례는 강사가 원자료와 대조해야 합니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>AI가 만든 초안 7장째에 이런 글머리가 있습니다. <b>“국내 제조기업의 83%가 AI 품질검사를 도입했다”</b></p><ol><li>원고에 없는 숫자입니다. 출처가 적혀 있지 않으면 브리프의 금지 사항 위반입니다.</li><li>“83%” 같은 그럴듯한 숫자는 챕터 8에서 본 사실 창작의 전형입니다.</li><li>발표 전에 출처를 찾지 못하면 숫자를 지우고 “도입 사례가 늘고 있다” 수준으로 낮춥니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>청중 앞에서 출처를 질문받았을 때 답할 수 없는 숫자는 슬라이드에 올리지 않습니다.</p></div></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>같은 틀, 다른 업종 — 제조 강의를 관광·물류 강의로</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="tag m">개념: 업종 전환</span><span class="tag a">방법: 업종 변수 + 용어 대응표</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>제조 현장용 강의가 완성되었습니다. 다음 달에는 관광공사에서 같은 주제 강의를 요청했습니다. 처음부터 다시 만들어야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 업종이 바뀌면 사례·용어·지표가 모두 바뀝니다.</li><li><b>앞 방법의 한계</b> — “관광으로 바꿔 줘” 한 줄이면 AI는 제조 용어를 그대로 두거나 엉뚱한 사례를 지어냅니다.</li><li><b>그래서 이렇게</b> — 업종을 변수로 두고, 핵심 용어를 짝지은 대응표(불량률 ↔ 민원율 같은)를 함께 넣습니다. 그러면 구성과 규칙은 그대로, 사례만 바뀝니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 같은 금형에 다른 색 원료를 넣는 것과 같습니다. 모양은 그대로, 재료만 바뀝니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>업종을 고르면 용어 대응표와 바뀐 슬라이드 제목이 나옵니다. 대응표를 끄면 어떻게 되는지도 보세요.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>“관광 버전으로” 한마디면 AI가 알아서 다 바꿔 주겠지!</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>대응표 없이 돌리면 “관광 라인의 불량률” 같은 말이 남아. 청중이 바로 알아채.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 업종 변수와 용어 대응표</p><div class="w-row"><label class="sl">업종 <select id="ind"><option value="0">관광</option><option value="1">물류</option><option value="2">병원</option></select></label><label class="sl"><input type="checkbox" id="map" checked> 용어 대응표 넣기</label></div><div class="tbl"><table><thead><tr><th>제조 원본</th><th>바뀐 결과</th></tr></thead><tbody id="indt"></tbody></table></div><div class="w-out" id="indout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>용어 대응표는 다섯 줄 안팎이면 됩니다. 원본의 핵심 지표와 장면을 새 업종의 것으로 짝지어 줍니다. 예를 들어 관광이라면 불량률 → 민원율, 설비 가동률 → 객실 가동률, 작업지시서 → 응대 매뉴얼, 생산 라인 → 예약·체크인 흐름, 품질 검사 → 서비스 점검입니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 대응표를 넣은 결과는 원본 용어가 0개 남습니다. 넣지 않으면 원본 용어가 섞여 강사가 장마다 찾아 고쳐야 합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 대응표로 말은 바뀌어도 새 업종의 실제 사례와 숫자는 AI가 모릅니다. 그 업종 담당자에게 사례 2~3개를 받아 넣어야 강의가 살아납니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 대응표를 넣은 결과는 원본 용어가 0개 남습니다. 넣지 않으면 원본 용어가 섞여 강사가 장마다 찾아 고쳐야 합니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 업종이 바뀌면 사례·용어·지표가 모두 바뀝니다.</li><li><b>앞 방법의 한계</b> — “관광으로 바꿔 줘” 한 줄이면 AI는 제조 용어를 그대로 두거나 엉뚱한 사례를 지어냅니다.</li><li><b>그래서 이렇게</b> — 업종을 변수로 두고, 핵심 용어를 짝지은 대응표(불량률 ↔ 민원율 같은)를 함께 넣습니다. 그러면 구성과 규칙은 그대로, 사례만 바뀝니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 같은 금형에 다른 색 원료를 넣는 것과 같습니다. 모양은 그대로, 재료만 바뀝니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>용어 대응표는 다섯 줄 안팎이면 됩니다. 원본의 핵심 지표와 장면을 새 업종의 것으로 짝지어 줍니다. 예를 들어 관광이라면 불량률 → 민원율, 설비 가동률 → 객실 가동률, 작업지시서 → 응대 매뉴얼, 생산 라인 → 예약·체크인 흐름, 품질 검사 → 서비스 점검입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 대응표로 말은 바뀌어도 새 업종의 실제 사례와 숫자는 AI가 모릅니다. 그 업종 담당자에게 사례 2~3개를 받아 넣어야 강의가 살아납니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">교안의 업종 바꾸기 프롬프트로 보면</span><span class="ds">몰라도 됩니다</span></summary><div class="in"><div class="tbl"><table><thead><tr><th>원문 한 줄</th><th>뜻</th></tr></thead><tbody><tr><td>[업종] 관광</td><td>변수 — 여기만 바꾼다</td></tr><tr><td>[대응표] 불량률→민원율, 가동률→객실 가동률 …</td><td>원본 용어를 새 업종 용어로 짝짓기</td></tr><tr><td>[유지] 장 구성 · 6×6 · 금지 사항</td><td>마스터 브리프는 그대로</td></tr><tr><td>[새로 받을 것] 현장 사례 3개</td><td>AI가 지어내지 않게 사람이 채울 자리 표시</td></tr></tbody></table></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>강의 시간에서 실습 시간을 빼고 슬라이드 수를 계산했다</li><li>대상·목적·장 구성·글자 규칙·금지 사항을 적은 마스터 브리프를 만들었다</li><li>업종 변수와 용어 대응표로 다른 업종 버전을 만들어 원본 용어가 남지 않았는지 확인했다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>내 강의 원고를 붙여 넣을게. [강의 시간] 90분 [실습] 30분 [장당] 3분이니 발표 슬라이드 20장으로 추출해 줘. 장마다 제목 · 핵심 한 줄 · 글머리 3~5줄 · 발표자 메모로 쓰고, 한 장 6줄을 넘기지 말고, 원고에 없는 숫자는 쓰지 마.</q></p></div>
 <div class="quiz" data-quiz="s3"></div>
@@ -696,6 +773,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

@@ -8,7 +8,7 @@ import os, re, json, base64, html, glob, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 CSS = ''.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('lab.css', 'ml.css', 'ax.css'))
-JS = open(os.path.join(HERE, 'lab.js'), encoding='utf-8').read()
+JS = open(os.path.join(HERE, 'lab.js'), encoding='utf-8').read() + '\n' + open(os.path.join(HERE, 'fx.js'), encoding='utf-8').read()
 KGX = open(os.path.join(HERE, 'kgx.js'), encoding='utf-8').read()
 TODAY = '2026-12-04'
 SITE = 'https://adminmrobo.github.io/ax_for_product_lab/'
@@ -167,6 +167,23 @@ def whymath(s):
     h.append('</div>')
     return ''.join(h) if len(h) > 2 else ''
 
+def fold(title, sub, inner, open_=False):
+    if not inner.strip(): return ''
+    return '<details class="fold"%s><summary>%s<small>%s</small></summary><div class="in">%s</div></details>' % (' open' if open_ else '', title, sub, inner)
+
+def fx_html(items):
+    h = []
+    for it in items or []:
+        if 'linesim' in it: h.append('<div class="linesim" data-cfg="%s"></div>' % E(json.dumps(it['linesim'], ensure_ascii=False)))
+        if 'aidemo' in it: h.append('<div class="aidemo" data-cfg="%s"></div>' % E(json.dumps(it['aidemo'], ensure_ascii=False)))
+        if 'html' in it: h.append(it['html'])
+        if it.get('caption'): h.append('<p class="fxcap">%s</p>' % it['caption'])
+    return ''.join(h)
+
+def pxcover(key, alt, rel='../'):
+    if not os.path.exists(os.path.join(ROOT, 'assets', 'img', 'cover', key + '.webp')): return ''
+    return '<figure class="pxcover"><img src="%sassets/img/cover/%s.webp" width="1280" height="720" alt="%s" fetchpriority="high"></figure>' % (rel, key, E(alt))
+
 def deep(title, sub, inner, open_=False):
     if not inner.strip(): return ''
     return '<details class="deep"%s><summary><span class="dt">%s</span><span class="ds">%s</span></summary><div class="in">%s</div></details>' % (' open' if open_ else '', title, sub, inner)
@@ -177,14 +194,16 @@ def step_html(P, i, s):
         i + 1, s['title'], ''.join(scene_chip(sc) for sc in s.get('scenes', [])), s['concept'], s['tag']))
     if s.get('situation'): h.append('<p class="kicker" style="margin-top:4px">상황</p>' + say('doc', 'think', s['situation']))
     if s.get('bridge'): h.append('<p class="bridge-line"><b>지도에서 지금 위치 —</b> %s</p>' % s['bridge'])
-    h.append(whymath(s))
+    h.append(fx_html(s.get('fx')))
     if s.get('pair'):
         (lt, lb), (rt, rb) = s['pair']; h.append('<div class="pair"><div><h4>%s</h4><p>%s</p></div><div><h4>%s</h4><p>%s</p></div></div>' % (lt, lb, rt, rb))
     if s.get('body'): h.append(s['body'])
     if s.get('talk'): h.append('<div class="stalk">%s</div>' % ''.join(say(*t) for t in s['talk']))
     if s.get('panel'): h.append('<div class="panel"><p class="ptitle">%s</p>%s</div>' % (s.get('panel_title', '직접 해 보기'), s['panel']))
+    if s.get('interp'): h.append('<p class="interp-card"><b>이 숫자는 업무에서 —</b> %s</p>' % s['interp'])
+    h.append(fold('왜 이 방법을 쓰나 · 조수의 수식 질문', '원리와 숫자 계산을 펼쳐 보기', whymath(s)))
     if s.get('explain'):
-        h.append('<div class="explain"><b>풀어서 보면</b>%s%s%s</div>' % (s['explain'], ('<p class="interp"><b>이 숫자는 업무에서 —</b> %s</p>' % s['interp']) if s.get('interp') else '', ('<p class="limit"><b>이 단계의 한계 —</b> %s</p>' % s['limit']) if s.get('limit') else ''))
+        h.append(fold('풀어서 보면', '자세한 설명과 이 단계의 한계', '<div class="explain">%s%s</div>' % (s['explain'], ('<p class="limit"><b>이 단계의 한계 —</b> %s</p>' % s['limit']) if s.get('limit') else '')))
     if s.get('changed'): h.append('<p class="changed"><b>원자료와 다른 값 —</b> %s</p>' % s['changed'])
     if s.get('say'): h.append(say(*s['say']))
     if s.get('aicheck'): h.append(deep('AI 판단 코너', 'AI가 낸 답에서 이상한 점 찾기', s['aicheck']))
@@ -228,10 +247,10 @@ def collect_sprites(body, duel=False):
 def head(title, desc, og_title, url, extra='', og='cover_index'):
     return ('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
             '<title>%s</title><meta name="description" content="%s"><meta name="ahnboat:skill" content="%s"><meta property="og:title" content="%s"><meta property="og:type" content="article"><meta property="og:url" content="%s">'
-            '<meta property="og:image" content="%sassets/img/og/%s.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">%s'
+            '<meta property="og:image" content="%sassets/img/og/%s.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">%s'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>%s</style></head>') % (
-        E(title), E(desc), SKILL, E(og_title), url, SITE, og if os.path.exists(os.path.join(ROOT, 'assets', 'img', 'og', og + '.png')) else 'cover_index', extra, CSS)
+        E(title), E(desc), SKILL, E(og_title), url, SITE, og if os.path.exists(os.path.join(ROOT, 'assets', 'img', 'og', og + '.jpg')) else 'cover_index', extra, CSS)
 
 def footer(P, prev, nxt, rel='../'):
     src_rows = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (E(r['title']), E(r.get('by', '')), ('<a href="%s" target="_blank" rel="noopener">열기</a>' % E(r['URL'])) if r.get('URL') else '') for r in P.get('refs', []))
@@ -263,14 +282,14 @@ def page_html(P, prev, nxt, fname):
     B.append(topnav(P, navs))
     B.append(stage3d(P['scene'], P['cover_alt'], P['hud'], '%s · %s' % (SERIES, P['chip']), P.get('cover_cast', (('fly', 'point'), ('sia', 'smile'), ('doc', 'front'), ('moa', 'cheer'), ('robo', 'coin')))))
     kp = ''.join('<div><b>%s</b><span>%s</span></div>' % kv for kv in P['kpis'])
-    B.append('<main id="top"><header class="hero"><div class="wrap"><div class="kicker">%s</div><h1>%s<br><span style="font-size:.55em;color:#5b6874">%s</span></h1><p class="question">%s</p>%s<section class="kpis" aria-label="이 챕터의 숫자 요약">%s</section><p style="font-size:13px;color:#5b6874">%s</p><div class="talk">%s</div></div></header>' % (
+    B.append('<main id="top"><header class="hero"><div class="wrap">' + pxcover('cover_' + P['num'], P['title'] + ' 표지 그림. ' + P.get('px_alt', '흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트')) + '<div class="kicker">%s</div><h1>%s<br><span style="font-size:.55em;color:#5b6874">%s</span></h1><p class="question">%s</p>%s<section class="kpis" aria-label="이 챕터의 숫자 요약">%s</section><p style="font-size:13px;color:#5b6874">%s</p><div class="talk">%s</div></div></header>' % (
         P['kicker'], P['title'], P['subtitle'], P['question'], P['intro'], kp, P.get('kpi_note', ''), ''.join(say(*t) for t in P['hero_talk'])))
     f3 = P['first3']
     abbr = ''.join('<li><b>%s</b> — %s</li>' % a for a in P.get('abbr', []))
     B.append('<section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> %s</li><li><b>왜 중요한가</b> %s</li><li><b>업무에서는</b> %s</li></ol>'
              '<span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span>%s</div></div></section>' % (f3[0], f3[1], f3[2], ('<details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul>%s</ul></details>' % abbr) if abbr else ''))
     notion = ''.join('<div class="notion"><span class="nb">↗</span><a href="%s" target="_blank" rel="noopener">%s</a><span>%s</span></div>' % (E(u), t, d) for t, u, d in P.get('links', []))
-    B.append('<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2>%s<div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div>%s%s</div></section>' % (
+    B.append('<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in">%s<div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details>%s%s</div></section>' % (
         teams_html(), ('<div class="recap"><b>30초 복습 — </b>%s</div>' % P['recap']) if P.get('recap') else '', notion))
     why = ''.join('<div><span class="n">%d</span><b>%s</b>%s</div>' % (i + 1, a, b) for i, (a, b) in enumerate(P['why']))
     B.append('<section class="level" id="why"><div class="wrap"><h2>%s</h2><div class="steps">%s</div>%s%s</div></section>' % (P.get('why_title', '왜 이 챕터에 왔나'), why, P.get('bigpicture', ''), say(*P['why_say']) if P.get('why_say') else ''))
@@ -330,7 +349,7 @@ def index_html(chaps, IDX):
     body = IDX['body'].replace('{{CHAPTERS}}', grid).replace('{{TEAMS}}', teams_html())
     cov = stage3d('hub', IDX['cover_alt'], '<b>35챕터 공장 캠퍼스</b> · 도입 · 특화 · 실습 — 건물을 누르면 그 챕터로 갑니다', SERIES + ' · 연구실 지도',
                   (('fly', 'point'), ('sia', 'smile'), ('x1', 'smile'), ('doc', 'front'), ('x3', 'smile'), ('moa', 'cheer'), ('robo', 'coin')))
-    full = ('<nav class="top"><a class="brand" href="index.html"><span class="hex">AX</span>%s</a><div class="links"><a href="#course">강좌 안내</a><a href="#chapters">35챕터 지도</a><a href="#check">원자료 점검</a><a href="#teams">두 팀</a><a href="#how">공부하는 법</a><a href="practice/index.html">실전 연습장</a></div></nav>%s<main id="top">%s</main>') % (SERIES, cov, body)
+    full = ('<nav class="top"><a class="brand" href="index.html"><span class="hex">AX</span>%s</a><div class="links"><a href="#course">강좌 안내</a><a href="#chapters">35챕터 지도</a><a href="#check">원자료 점검</a><a href="#teams">두 팀</a><a href="#how">공부하는 법</a><a href="practice/index.html">실전 연습장</a></div></nav>%s<main id="top"><div class="wrap" style="padding-top:14px">%s</div>%s</main>') % (SERIES, cov, pxcover('cover_index', '연구실 지도 표지 그림. 흰 공장 캠퍼스에 세 줄의 작업대가 늘어서 있고 박사·하루·초파리 연구원·주판봇·시아·모아가 함께 서 있는 픽셀아트', ''), body)
     full += footer({'refs': IDX['refs'], 'models': IDX['models']}, None, None, '')
     sp, exmap = collect_sprites(full)
     return (head(SERIES + ' — ' + COURSE + ' 해설', IDX['desc'], SERIES, SITE) +
@@ -351,6 +370,10 @@ def main():
     for f in sorted(glob.glob(os.path.join(HERE, 'pages', 'ch*.py'))):
         g = {'say': say, 'face': face, 'E': E, 'json': json, '__file__': f}
         exec(open(f, encoding='utf-8').read(), g); P = g['PAGE']; built[P['num']] = P
+    FX = {}; exec(open(os.path.join(HERE, 'pages', 'fx_data.py'), encoding='utf-8').read(), {'FX': FX, 'json': json, '__file__': os.path.join(HERE, 'pages', 'fx_data.py')})
+    for num, d in FX.items():
+        for st in built[num]['steps']:
+            if st['id'] in d: st['fx'] = d[st['id']]
     chaps = []
     for row in PLAN:
         num, label, stage, title, content, kind, slug = row[:7]
@@ -391,7 +414,7 @@ def main():
     os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
     json.dump(reg, open(os.path.join(ROOT, 'data', 'KG_00_registry.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     g = {'say': say, 'face': face, 'E': E, 'head': head, 'footer': footer, 'collect_sprites': collect_sprites, 'esc_json': esc_json, 'JS': JS, 'SERIES': SERIES, 'SITE': SITE, 'check': check, 'ROOT': ROOT,
-         'stage3d': stage3d, 'stage_script': stage_script, 'chaps': chaps}
+         'stage3d': stage3d, 'stage_script': stage_script, 'chaps': chaps, 'pxcover': pxcover}
     exec(open(os.path.join(HERE, 'practice.py'), encoding='utf-8').read(), g); ok &= g.get('OK', True)
     print('\n'.join(rep))
     print('금지어 검사:', '통과' if ok else '실패')

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>이미지 기반 외관검사 ① — 사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 29 해설 — 사진 한 장이 224 × 224 × 3 = 150,528개의 숫자이고 /127.5 − 1로 −1~1에 맞춰 들어간다는 것을 직접 계산하고(줄이면 가는 균열이 사라지는 문제 포함), H빔 균열 다섯 클래스(모재 균열 · 열영향부 균열 · 용접부 균열 · 정상 · 판정 불가 흐림)를 설계하고, 가장 큰 확률과 보류 기준으로 격리 · 공정별 담당 · 재촬영을 연결합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="이미지 기반 외관검사 ① — 사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch29_vision1.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_29.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="이미지 기반 외관검사 ① — 사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>이미지 기반 외관검사 ① — 사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 29 해설 — 사진 한 장이 224 × 224 × 3 = 150,528개의 숫자이고 /127.5 − 1로 −1~1에 맞춰 들어간다는 것을 직접 계산하고(줄이면 가는 균열이 사라지는 문제 포함), H빔 균열 다섯 클래스(모재 균열 · 열영향부 균열 · 용접부 균열 · 정상 · 판정 불가 흐림)를 설계하고, 가장 큰 확률과 보류 기준으로 격리 · 공정별 담당 · 재촬영을 연결합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="이미지 기반 외관검사 ① — 사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch29_vision1.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_29.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="이미지 기반 외관검사 ① — 사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,39 +457,115 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">29</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 사진 = 숫자</a><a href="#s2">2 클래스 설계</a><a href="#s3">3 확률 · 연결</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch29"><canvas aria-label="흰 작업대 위에 H빔 용접부 사진 다섯 장이 놓이고, 사진 위로 작은 숫자 격자가 떠오르는 3D 장면"></canvas><div class="hud"><b>외관검사 ①</b> · 사진 = 숫자 150,528개 → 다섯 클래스 · 판정 불가 → 확률 · 보류 · 담당 연결</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 29 · 실습</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 29 · 실습 단계 · 실습</div><h1>이미지 기반 외관검사 ①<br><span style="font-size:.55em;color:#5b6874">사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결</span></h1><p class="question">“H빔 용접부 사진을 AI가 보고 균열을 가려내려면, 사진을 어떻게 넣고 클래스를 어떻게 나눠야 할까?”</p><p>챕터 24~28은 숫자 표로 판정했습니다. 외관검사는 사진으로 판정합니다. 강좌의 실습은 구글의 Teachable Machine으로 H빔 균열 사진을 다섯 클래스로 학습시키고, 내보낸 Keras 모델을 짧은 코드로 불러 판정합니다. 코드를 몰라도 됩니다. 사진이 어떤 숫자로 바뀌어 들어가는지, 클래스를 왜 다섯 개로 나눴는지, 결과 확률을 어떻게 읽는지가 오늘의 핵심입니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>150,528</b><span>224 × 224 × 3 — 사진 한 장의 숫자 개수</span></div><div><b>−1 ~ 1</b><span>/127.5 − 1로 맞춘 범위</span></div><div><b>5클래스</b><span>모재 · 열영향부 · 용접부 균열 · 정상 · 판정 불가</span></div><div><b>argmax</b><span>가장 큰 확률의 클래스 + 신뢰도</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>사진도 결국 숫자 표입니다. 다만 아주 큰 표입니다. 그 표를 어떤 크기로, 어떤 범위로 넣는지가 결과를 바꿉니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>정상 · 불량 두 클래스면 충분하지! 균열은 다 균열이야!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>용접부 균열이면 용접 공정을, 열영향부면 열처리 조건을 봐야 해. 위치가 다르면 고칠 곳이 달라.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_29.webp" width="1280" height="720" alt="이미지 기반 외관검사 ① 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 29 · 실습 단계 · 실습</div><h1>이미지 기반 외관검사 ①<br><span style="font-size:.55em;color:#5b6874">사진은 숫자 150,528개 → 다섯 클래스 설계(판정 불가 포함) → 가장 큰 확률과 보류 · 공정별 연결</span></h1><p class="question">“H빔 용접부 사진을 AI가 보고 균열을 가려내려면, 사진을 어떻게 넣고 클래스를 어떻게 나눠야 할까?”</p><p>챕터 24~28은 숫자 표로 판정했습니다. 외관검사는 사진으로 판정합니다. 강좌의 실습은 구글의 Teachable Machine으로 H빔 균열 사진을 다섯 클래스로 학습시키고, 내보낸 Keras 모델을 짧은 코드로 불러 판정합니다. 코드를 몰라도 됩니다. 사진이 어떤 숫자로 바뀌어 들어가는지, 클래스를 왜 다섯 개로 나눴는지, 결과 확률을 어떻게 읽는지가 오늘의 핵심입니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>150,528</b><span>224 × 224 × 3 — 사진 한 장의 숫자 개수</span></div><div><b>−1 ~ 1</b><span>/127.5 − 1로 맞춘 범위</span></div><div><b>5클래스</b><span>모재 · 열영향부 · 용접부 균열 · 정상 · 판정 불가</span></div><div><b>argmax</b><span>가장 큰 확률의 클래스 + 신뢰도</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>사진도 결국 숫자 표입니다. 다만 아주 큰 표입니다. 그 표를 어떤 크기로, 어떤 범위로 넣는지가 결과를 바꿉니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>정상 · 불량 두 클래스면 충분하지! 균열은 다 균열이야!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>용접부 균열이면 용접 공정을, 열영향부면 열처리 조건을 봐야 해. 위치가 다르면 고칠 곳이 달라.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 사진을 숫자로 바꾸는 방법, 클래스를 나누는 기준, AI가 낸 클래스별 확률을 읽고 행동으로 잇는 방법을 배웁니다.</li><li><b>왜 중요한가</b> 사진을 무작정 줄이면 가는 균열이 사라지고, “판정 불가” 클래스가 없으면 흐린 사진도 억지로 정상 · 불량 중 하나로 판정됩니다.</li><li><b>업무에서는</b> 검사대 카메라 사진을 넣으면 균열 위치별로 담당 공정에 알리고, 흐린 사진은 재촬영을 요청하는 판정기를 만듭니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>Teachable Machine</b> — 구글이 만든 웹 도구. 사진을 클래스별로 올리면 코드 없이 분류 모델을 학습시켜 준다</li><li><b>Keras</b> — 모델을 불러 쓰는 파이썬 도구. Teachable Machine이 이 형식으로 모델을 내보낸다</li><li><b>HAZ</b> — 열영향부(Heat-Affected Zone) — 용접 열로 성질이 바뀐 모재 부분</li><li><b>픽셀</b> — 사진을 이루는 가장 작은 점. 점마다 빨강 · 초록 · 파랑 세 숫자를 가진다</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 25에서 다섯 라벨에 확률(합 100)을 받고 보류 기준을 정했습니다. 사진도 같은 방식으로 판정합니다. 다른 것은 입력이 사진이라는 점입니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 29 페이지</a><span>강좌 안내에서 챕터 29로 이동 — 이미지 불량품 탐지 실습</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 25에서 다섯 라벨에 확률(합 100)을 받고 보류 기준을 정했습니다. 사진도 같은 방식으로 판정합니다. 다른 것은 입력이 사진이라는 점입니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 29 페이지</a><span>강좌 안내에서 챕터 29로 이동 — 이미지 불량품 탐지 실습</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>사진은 사람 눈과 다르게 들어간다</b>1,920px 사진이 224px로 줄면 가는 균열은 한 점도 안 남을 수 있습니다.</div><div><span class="n">2</span><b>클래스가 곧 행동이다</b>균열 위치마다 고칠 공정이 다르고, 흐린 사진은 재촬영이 답입니다.</div><div><span class="n">3</span><b>모델은 늘 무언가를 고른다</b>“모르겠다”를 고를 자리가 없으면 확신 없는 답도 정상 · 불량 중 하나가 됩니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 24(분류기 · 혼동행렬) → 챕터 25(다섯 라벨 · 확률 · 보류) → <b>챕터 29(사진 분류 — 입력 · 클래스 · 확률)</b> → 챕터 30(데이터 보강 · 현장 적용) → 챕터 32(배포)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>강좌 실습 자료는 hbeam_crack_224_5class 사진 묶음과 Teachable Machine이 내보낸 Keras 예제 코드예요. 이 페이지에는 사진 대신 계산과 판정 흐름을 옮겼어요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>사진은 숫자 150,528개 — 크기 맞추기와 −1~1 정규화</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 이미지 입력 전처리</span><span class="tag a">방법: 224 × 224로 맞춤 → 픽셀마다 R · G · B 세 숫자(0~255) → 값 ÷ 127.5 − 1</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>검사대 카메라가 1,920 × 1,080 사진을 찍습니다. 모델은 224 × 224 사진만 받습니다. 폭 3픽셀짜리 가는 균열은 줄인 사진에서 몇 픽셀이 될까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 모델은 정해진 크기의 숫자 묶음만 받습니다. 사진 크기가 제각각이면 넣을 수 없습니다.</li><li><b>앞 방법의 한계</b> — 사진 전체를 224로 줄이면, 원본에서 가는 균열은 1픽셀보다 작아져 사라집니다.</li><li><b>그래서 이렇게</b> — ① 크기를 224 × 224로 맞추되, 검사할 부위(용접부)를 먼저 잘라서 줄입니다 ② 픽셀마다 R · G · B 세 숫자(0~255)가 있으므로 224 × 224 × 3 = 150,528개 숫자가 됩니다 ③ 각 값을 ÷ 127.5 − 1로 바꿔 −1~1 범위로 맞춥니다. 학습 때와 같은 방식이어야 합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 돋보기 없이 멀리서 찍은 사진으로는 머리카락 같은 금이 안 보입니다. 금이 있을 만한 곳을 가까이 잘라 찍어야 합니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“÷ 127.5 − 1은 왜 해요? 그냥 0~255로 넣으면 안 돼요?”</p></div><p><b>학교 수학으로 보면</b> — 일차함수 y = ax + b로 범위 바꾸기</p><div class="eqline">정규화 값 = 픽셀 값 ÷ 127.5 − 1</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>0 (검정)</td><td>0 ÷ 127.5 − 1 = −1</td></tr><tr><td>127.5 (중간 회색)</td><td>1 − 1 = 0</td></tr><tr><td>255 (흰색)</td><td>2 − 1 = 1</td></tr><tr><td>224 × 224 × 3</td><td>150,528 — 사진 한 장의 숫자 개수</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>줄이는 비율: 224 ÷ 1,920 ≈ 0.117. 폭 3픽셀 균열은 3 × 0.117 ≈ 0.35픽셀로, 한 점도 안 됩니다. 용접부 480 × 480 부분을 먼저 잘라 줄이면 224 ÷ 480 ≈ 0.467, 균열은 3 × 0.467 ≈ 1.4픽셀로 남습니다.</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>학습 때 −1~1로 배웠으니 판정 때도 −1~1로 넣어야 하는 거군요. 단위를 맞추는 것처럼요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>원본 폭과 자르는 크기, 균열 폭을 바꿔 보세요. 224로 줄였을 때 균열이 몇 픽셀로 남는지 보세요.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>고해상도 카메라로 찍었으니까 그냥 통째로 넣으면 되지!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>모델 입력은 어차피 224야. 통째로 줄이면 3픽셀 균열은 0.35픽셀이 돼서 사라져.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 사진 크기 맞추기와 정규화 계산</p><label class="sl">원본 폭(px) <input type="number" id="vw" value="1920" min="224" step="10" style="width:90px"></label><label class="sl">먼저 자르는 폭(px, 0 = 자르지 않음) <input type="number" id="vc" value="0" min="0" step="10" style="width:90px"></label><label class="sl">균열 폭(px) <input type="range" id="vk" min="1" max="10" step="0.5" value="3"> <b id="vkv"></b></label><svg id="vsv" viewBox="0 0 600 120" role="img" aria-label="줄인 뒤 남는 균열 폭"></svg><div class="w-out" id="vout"></div><label class="sl">픽셀 값(0~255) <input type="range" id="vp" min="0" max="255" step="1" value="200"> <b id="vpv"></b></label><div class="w-out" id="vpout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>강좌의 Keras 예제 코드는 네 줄로 이 일을 합니다. ① 사진을 224 × 224로 맞추고 ② 숫자 묶음으로 바꾸고 ③ ÷ 127.5 − 1로 정규화하고 ④ 모델에 넣어 다섯 확률을 받습니다. Teachable Machine이 학습할 때 같은 방식을 썼기 때문에, 판정할 때도 반드시 같은 방식이어야 합니다.</p><p>현장에서 가장 자주 생기는 실수는 학습 사진과 판정 사진의 조건이 다른 것입니다. 학습은 잘라 낸 용접부 사진으로 했는데 판정은 전체 사진으로 하면, 숫자는 들어가지만 결과는 엉뚱해집니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 1,920px 사진을 통째로 줄이면 3픽셀 균열은 0.35픽셀로 사라지고, 용접부를 480px로 먼저 자르면 1.4픽셀로 남습니다. 무엇을 잘라 넣느냐가 검출을 좌우합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 숫자로 잘 넣어도 클래스를 잘못 나누면 결과를 쓸 수 없습니다. 다음 단계에서 클래스를 설계합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 1,920px 사진을 통째로 줄이면 3픽셀 균열은 0.35픽셀로 사라지고, 용접부를 480px로 먼저 자르면 1.4픽셀로 남습니다. 무엇을 잘라 넣느냐가 검출을 좌우합니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 모델은 정해진 크기의 숫자 묶음만 받습니다. 사진 크기가 제각각이면 넣을 수 없습니다.</li><li><b>앞 방법의 한계</b> — 사진 전체를 224로 줄이면, 원본에서 가는 균열은 1픽셀보다 작아져 사라집니다.</li><li><b>그래서 이렇게</b> — ① 크기를 224 × 224로 맞추되, 검사할 부위(용접부)를 먼저 잘라서 줄입니다 ② 픽셀마다 R · G · B 세 숫자(0~255)가 있으므로 224 × 224 × 3 = 150,528개 숫자가 됩니다 ③ 각 값을 ÷ 127.5 − 1로 바꿔 −1~1 범위로 맞춥니다. 학습 때와 같은 방식이어야 합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 돋보기 없이 멀리서 찍은 사진으로는 머리카락 같은 금이 안 보입니다. 금이 있을 만한 곳을 가까이 잘라 찍어야 합니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“÷ 127.5 − 1은 왜 해요? 그냥 0~255로 넣으면 안 돼요?”</p></div><p><b>학교 수학으로 보면</b> — 일차함수 y = ax + b로 범위 바꾸기</p><div class="eqline">정규화 값 = 픽셀 값 ÷ 127.5 − 1</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>0 (검정)</td><td>0 ÷ 127.5 − 1 = −1</td></tr><tr><td>127.5 (중간 회색)</td><td>1 − 1 = 0</td></tr><tr><td>255 (흰색)</td><td>2 − 1 = 1</td></tr><tr><td>224 × 224 × 3</td><td>150,528 — 사진 한 장의 숫자 개수</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>줄이는 비율: 224 ÷ 1,920 ≈ 0.117. 폭 3픽셀 균열은 3 × 0.117 ≈ 0.35픽셀로, 한 점도 안 됩니다. 용접부 480 × 480 부분을 먼저 잘라 줄이면 224 ÷ 480 ≈ 0.467, 균열은 3 × 0.467 ≈ 1.4픽셀로 남습니다.</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>학습 때 −1~1로 배웠으니 판정 때도 −1~1로 넣어야 하는 거군요. 단위를 맞추는 것처럼요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>강좌의 Keras 예제 코드는 네 줄로 이 일을 합니다. ① 사진을 224 × 224로 맞추고 ② 숫자 묶음으로 바꾸고 ③ ÷ 127.5 − 1로 정규화하고 ④ 모델에 넣어 다섯 확률을 받습니다. Teachable Machine이 학습할 때 같은 방식을 썼기 때문에, 판정할 때도 반드시 같은 방식이어야 합니다.</p><p>현장에서 가장 자주 생기는 실수는 학습 사진과 판정 사진의 조건이 다른 것입니다. 학습은 잘라 낸 용접부 사진으로 했는데 판정은 전체 사진으로 하면, 숫자는 들어가지만 결과는 엉뚱해집니다.</p><p class="limit"><b>이 단계의 한계 —</b> 숫자로 잘 넣어도 클래스를 잘못 나누면 결과를 쓸 수 없습니다. 다음 단계에서 클래스를 설계합니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">강좌의 Keras 예제 코드로 보면 (몰라도 됩니다)</span><span class="ds">몰라도 됩니다</span></summary><div class="in"><div class="tbl"><table><thead><tr><th>원문 한 줄</th><th>뜻</th></tr></thead><tbody><tr><td>image = ImageOps.fit(image, (224, 224))</td><td>사진을 224 × 224로 맞춘다</td></tr><tr><td>normalized = (image_array.astype(np.float32) / 127.5) - 1</td><td>0~255를 −1~1로 바꾼다</td></tr><tr><td>prediction = model.predict(data)</td><td>다섯 클래스의 확률을 받는다</td></tr><tr><td>index = np.argmax(prediction)</td><td>가장 큰 확률의 클래스를 고른다</td></tr></tbody></table></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>다섯 클래스 설계 — 위치별 균열 셋 · 정상 · 판정 불가</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: 클래스 설계</span><span class="tag a">실습 클래스: base_metal_crack · haz_crack · weld_crack · normal · unjudgeable_blur</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>H빔 용접부 사진을 분류할 클래스를 정해야 합니다. 정상 · 불량 두 개로 충분할까요? 실습 자료는 왜 다섯 클래스로 나눴을까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — “불량”이라는 한 클래스로는 어디를 고쳐야 할지 알 수 없습니다.</li><li><b>앞 방법의 한계</b> — 클래스를 너무 잘게 나누면 클래스마다 사진이 모자랍니다(챕터 25의 적은 라벨 문제).</li><li><b>그래서 이렇게</b> — 클래스는 “다음 행동이 달라지는 곳”에서 나눕니다. ① 모재 균열 → 원자재 입고검사 ② 열영향부(HAZ) 균열 → 용접 입열 · 예열 조건 ③ 용접부 균열 → 용접 공정 · 용접사 ④ 정상 → 통과 ⑤ 판정 불가(흐림) → 재촬영. ⑤는 모델이 “모르겠다”를 말할 수 있게 해 주는 자리입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 병원 접수에서 “아파요”만으로는 진료과를 못 정합니다. 어디가 아픈지에 따라 과가 나뉘고, 설명이 안 되면 다시 문진합니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>사진 설명마다 클래스를 골라 보세요. 다 고르면 클래스별로 어느 공정에 알리는지 나옵니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>흐린 사진도 그냥 정상이나 불량 중에 골라 버리면 되잖아!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>흐린데 정상이라고 하면 균열이 숨어도 통과야. 판정 불가 클래스가 그걸 막아.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 사진 설명 여덟 개에 클래스 붙이기 (설명은 실습 클래스를 바탕으로 한 예시)</p><div id="cl"></div><div class="w-out" id="clout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>Teachable Machine에서는 클래스마다 사진 묶음을 올리고 “학습” 단추를 누르면 됩니다. 클래스 이름이 곧 모델이 내놓을 답의 이름입니다. 그래서 클래스를 정하는 일이 이 실습의 절반입니다.</p><p>판정 불가 클래스에는 흐림 · 역광 · 이물로 가린 사진처럼 사람도 판정할 수 없는 사진을 모읍니다. 이 클래스가 늘어나면 모델이 아니라 촬영 환경(조명 · 초점 · 렌즈 청소)을 고칠 때라는 신호입니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 다섯 클래스는 다섯 가지 다음 행동과 짝을 이룹니다. 판정 결과가 나오면 바로 어느 공정에 알릴지, 다시 찍을지가 정해집니다.</p><p class="limit"><b>이 단계의 한계 —</b> 클래스를 잘 나눠도 모델은 늘 확률을 냅니다. 확률이 고르게 퍼져 있을 때 어떻게 할지 다음 단계에서 정합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 다섯 클래스는 다섯 가지 다음 행동과 짝을 이룹니다. 판정 결과가 나오면 바로 어느 공정에 알릴지, 다시 찍을지가 정해집니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — “불량”이라는 한 클래스로는 어디를 고쳐야 할지 알 수 없습니다.</li><li><b>앞 방법의 한계</b> — 클래스를 너무 잘게 나누면 클래스마다 사진이 모자랍니다(챕터 25의 적은 라벨 문제).</li><li><b>그래서 이렇게</b> — 클래스는 “다음 행동이 달라지는 곳”에서 나눕니다. ① 모재 균열 → 원자재 입고검사 ② 열영향부(HAZ) 균열 → 용접 입열 · 예열 조건 ③ 용접부 균열 → 용접 공정 · 용접사 ④ 정상 → 통과 ⑤ 판정 불가(흐림) → 재촬영. ⑤는 모델이 “모르겠다”를 말할 수 있게 해 주는 자리입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 병원 접수에서 “아파요”만으로는 진료과를 못 정합니다. 어디가 아픈지에 따라 과가 나뉘고, 설명이 안 되면 다시 문진합니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>Teachable Machine에서는 클래스마다 사진 묶음을 올리고 “학습” 단추를 누르면 됩니다. 클래스 이름이 곧 모델이 내놓을 답의 이름입니다. 그래서 클래스를 정하는 일이 이 실습의 절반입니다.</p><p>판정 불가 클래스에는 흐림 · 역광 · 이물로 가린 사진처럼 사람도 판정할 수 없는 사진을 모읍니다. 이 클래스가 늘어나면 모델이 아니라 촬영 환경(조명 · 초점 · 렌즈 청소)을 고칠 때라는 신호입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 클래스를 잘 나눠도 모델은 늘 확률을 냅니다. 확률이 고르게 퍼져 있을 때 어떻게 할지 다음 단계에서 정합니다.</p></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>가장 큰 확률과 보류 — 격리 · 공정별 알림 · 재촬영</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 이미지 판정과 행동 연결</span><span class="tag a">출력: 다섯 확률(합 1) → 가장 큰 클래스와 신뢰도 → 보류 기준 아래는 사람 확인</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>사진 여섯 장을 판정했습니다. 어떤 사진은 용접부 균열 0.91로 분명하고, 어떤 사진은 열영향부 0.44 · 용접부 0.41로 갈립니다. 가장 큰 값만 믿어도 될까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 가장 큰 확률이 0.44처럼 낮으면 모델이 두 클래스 사이에서 망설인 것입니다.</li><li><b>앞 방법의 한계</b> — 가장 큰 값만 쓰면 0.44와 0.91이 같은 무게로 공정에 알려집니다.</li><li><b>그래서 이렇게</b> — ① 가장 큰 확률의 클래스와 그 값(신뢰도)을 함께 받습니다(예제 코드의 argmax와 confidence_score) ② 신뢰도가 보류 기준보다 낮으면 사람 확인 ③ 균열 클래스는 신뢰도와 관계없이 일단 격리하고, 확인 뒤 담당 공정에 알립니다. 놓친 균열(FN)이 가장 비싸기 때문입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> CCTV가 “사람일 확률 44%”라고 하면 경비원이 화면을 직접 봅니다. 91%면 바로 출동합니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>보류 기준을 움직여 보세요. 사람 확인으로 가는 사진과 공정에 바로 알리는 사진이 바뀝니다.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>가장 큰 값이 정상이면 통과! 0.38이든 0.95든 정상은 정상이야!</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>정상 0.38인데 용접부 균열이 0.35야. 그걸 통과시키면 놓친 균열이 될 수 있어.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 사진 여섯 장의 다섯 확률과 보류 기준 (확률은 설명용 가상 값)</p><label class="sl">보류 기준(신뢰도) <input type="range" id="vt" min="0.3" max="0.9" step="0.05" value="0.6"> <b id="vtv"></b></label><div class="tbl"><table><thead><tr><th>사진</th><th>모재 · HAZ · 용접부 · 정상 · 흐림</th><th>판정</th><th>처리</th></tr></thead><tbody id="vtt"></tbody></table></div><div class="w-out" id="vtout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>강좌 예제 코드의 마지막은 클래스 이름과 신뢰도를 출력합니다. 여기에 두 줄만 더하면 현장 판정기가 됩니다. ① 신뢰도가 기준보다 낮으면 “사람 확인” ② 클래스별 다음 행동(격리 · 담당 공정 · 재촬영)을 붙입니다. 이 규칙은 챕터 25의 댓글 판정과 같은 모양입니다.</p><p>균열을 정상으로 놓치는 비용은 정상을 균열로 잘못 격리하는 비용보다 큽니다. 그래서 “정상”이 가장 크더라도 균열 세 클래스의 합이 크면 사람 확인으로 보내는 규칙을 더하기도 합니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 보류 기준 0.6에서 여섯 장 중 네 장은 바로 처리되고(흐린 한 장은 재촬영), 두 클래스 사이에서 갈린 두 장은 사람이 봅니다. 정상 0.38 사진은 균열 합이 0.57이라 통과시키지 않습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 사진이 적거나 한쪽으로 치우치면 확률 자체가 믿기 어렵습니다. 다음 챕터에서 데이터 보강과 클래스별 혼동행렬로 정확도를 올리고, 현장 적용 조건을 봅니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 보류 기준 0.6에서 여섯 장 중 네 장은 바로 처리되고(흐린 한 장은 재촬영), 두 클래스 사이에서 갈린 두 장은 사람이 봅니다. 정상 0.38 사진은 균열 합이 0.57이라 통과시키지 않습니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 가장 큰 확률이 0.44처럼 낮으면 모델이 두 클래스 사이에서 망설인 것입니다.</li><li><b>앞 방법의 한계</b> — 가장 큰 값만 쓰면 0.44와 0.91이 같은 무게로 공정에 알려집니다.</li><li><b>그래서 이렇게</b> — ① 가장 큰 확률의 클래스와 그 값(신뢰도)을 함께 받습니다(예제 코드의 argmax와 confidence_score) ② 신뢰도가 보류 기준보다 낮으면 사람 확인 ③ 균열 클래스는 신뢰도와 관계없이 일단 격리하고, 확인 뒤 담당 공정에 알립니다. 놓친 균열(FN)이 가장 비싸기 때문입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> CCTV가 “사람일 확률 44%”라고 하면 경비원이 화면을 직접 봅니다. 91%면 바로 출동합니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>강좌 예제 코드의 마지막은 클래스 이름과 신뢰도를 출력합니다. 여기에 두 줄만 더하면 현장 판정기가 됩니다. ① 신뢰도가 기준보다 낮으면 “사람 확인” ② 클래스별 다음 행동(격리 · 담당 공정 · 재촬영)을 붙입니다. 이 규칙은 챕터 25의 댓글 판정과 같은 모양입니다.</p><p>균열을 정상으로 놓치는 비용은 정상을 균열로 잘못 격리하는 비용보다 큽니다. 그래서 “정상”이 가장 크더라도 균열 세 클래스의 합이 크면 사람 확인으로 보내는 규칙을 더하기도 합니다.</p><p class="limit"><b>이 단계의 한계 —</b> 사진이 적거나 한쪽으로 치우치면 확률 자체가 믿기 어렵습니다. 다음 챕터에서 데이터 보강과 클래스별 혼동행렬로 정확도를 올리고, 현장 적용 조건을 봅니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>AI 판정기가 이렇게 출력했습니다. <b>“Class: normal · Confidence Score: 0.38 → 결과: 정상, 출하”</b></p><ol><li>신뢰도 0.38은 다섯 클래스 중 가장 크지만 절반도 안 됩니다. 보류 기준 아래입니다.</li><li>나머지 0.62 중 균열 세 클래스의 합이 얼마인지 확인해야 합니다. 합이 크면 놓친 균열 후보입니다.</li><li>“출하”는 사람 확인 없이 내리면 안 되는 결정입니다. 신뢰도가 낮은 정상은 재촬영 또는 사람 확인으로 보냅니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>가장 큰 값이 정상이라고 정상이 아닙니다. 그 값이 얼마나 큰지, 나머지가 어디에 몰려 있는지를 함께 봅니다.</p></div></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>검사 부위를 먼저 잘라 224 × 224로 맞추고, 학습 때와 같이 ÷ 127.5 − 1로 정규화했다</li><li>다음 행동이 달라지는 곳에서 클래스를 나누고 판정 불가 클래스를 두었다</li><li>가장 큰 확률과 신뢰도를 함께 받고, 보류 기준 · 격리 · 담당 공정 · 재촬영을 연결했다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>Teachable Machine으로 H빔 균열 사진 분류 모델을 만들려고 해. 클래스는 base_metal_crack · haz_crack · weld_crack · normal · unjudgeable_blur 다섯 개야. ① 클래스마다 사진 찍는 요령(거리 · 조명 · 각도)과 최소 사진 수 ② 판정 결과 클래스마다 다음 행동 · 담당 공정 ③ 신뢰도 0.6 미만일 때의 처리 규칙을 표로 정리해 줘. 확실하지 않은 숫자는 “현장 확인 필요”라고 적어 줘.</q></p></div>
 <div class="quiz" data-quiz="s3"></div>
@@ -699,6 +775,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══

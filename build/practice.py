@@ -144,7 +144,7 @@ bar = '<div class="tabbar ctrl" role="tablist">%s</div>' % ''.join('<button type
 cov = stage3d('practice', '흰 바닥 위에 파레토 불량 공장·하네스 점검실·문서 자동화 계산기 세 무대가 나란히 있고 앞에 박사·하루·초파리 연구원·주판봇이 서 있는 3D 장면',
               '<b>실전 연습장</b> · 무대를 누르면 그 장면으로', SERIES + ' · 마지막 장', (('doc', 'front'), ('asst', 'smile'), ('fly', 'point'), ('robo', 'coin')))
 body = ('<nav class="top"><a class="brand" href="../index.html"><span class="hex">★</span>%s</a><div class="links"><a href="#pareto">파레토 불량 공장</a><a href="#harness">하네스 점검실</a><a href="#docs">문서 자동화</a><a href="../index.html">연구실 지도</a></div></nav>%s'
-        '<main id="top"><header class="hero"><div class="wrap"><div class="kicker">마지막 장 · 실전 연습장</div><h1>실전 연습장<br><span style="font-size:.55em;color:#5b6874">세 개의 무대를 직접 운영해 보기</span></h1>'
+        '<main id="top"><header class="hero"><div class="wrap">' + pxcover('cover_practice', '실전 연습장 표지 그림. 생산 라인·검사 부스·관제실 세 무대의 조작판을 하루와 초파리 연구원이 돌리는 픽셀아트') + '<div class="kicker">마지막 장 · 실전 연습장</div><h1>실전 연습장<br><span style="font-size:.55em;color:#5b6874">세 개의 무대를 직접 운영해 보기</span></h1>'
         '<p>챕터 1~8의 핵심(파레토 · 하네스 · 문서 자동화)을 가상 현장에서 씁니다. 뒤 챕터의 분류 · 이상 탐지 · 대시보드도 같은 판단 습관 위에 있습니다. 장면마다 <b>초록</b>은 바꿀 수 없는 환경 조건, <b>파랑</b>은 여러분의 결정입니다. 버튼과 손잡이를 움직이면 성적표와 네 캐릭터의 말이 바뀌고, 미션은 조작한 뒤에만 판정합니다. 주소 끝에 <code>#harness</code>처럼 장면 이름을 붙이면 그 장면이 바로 열립니다.</p>'
         '<div class="talk">%s%s</div></div></header><div class="wrap">%s</div>%s'
         '<section class="level"><div class="wrap"><div class="slotbox"><h2>세 장면이 함께 묻는 질문</h2><p>파레토 공장의 수량·건수, 하네스 점검실의 조건 수, 문서 자동화의 횟수와 검토 시간 — 세 장면 모두 “숫자 하나가 좋아 보여도 <b>무엇을 기준으로 쟀는지</b> 밝히지 않으면 결론이 뒤집힌다”는 같은 질문을 던집니다. 여러분이 동료에게 이 결과를 가르친다면, 어떤 기준을 먼저 말하겠습니까?</p>'

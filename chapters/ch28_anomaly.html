@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>이상 탐지 · 예지보전 — 정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 28 해설 — AI4I 실습 100행으로 정상 기록의 평균 ± k 표준편차 밖을 이상으로 표시하고(기준 구간을 무엇으로 잡느냐에 따라 잡히는 고장이 2개에서 4개로), 마모 점수 추세로 위험(0.70)까지 남은 시간(약 177분)을 계산하고, 알림 기준 0.40 · 0.30과 정상 · 주의 · 위험 구간별 책임자 · 시한을 작업지시서로 연결합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="이상 탐지 · 예지보전 — 정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch28_anomaly.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_28.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="이상 탐지 · 예지보전 — 정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>이상 탐지 · 예지보전 — 정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한 · 제조 AX 연구실</title><meta name="description" content="AI 활용 제조현장 AX 실무 전문강사 양성과정 챕터 28 해설 — AI4I 실습 100행으로 정상 기록의 평균 ± k 표준편차 밖을 이상으로 표시하고(기준 구간을 무엇으로 잡느냐에 따라 잡히는 고장이 2개에서 4개로), 마모 점수 추세로 위험(0.70)까지 남은 시간(약 177분)을 계산하고, 알림 기준 0.40 · 0.30과 정상 · 주의 · 위험 구간별 책임자 · 시한을 작업지시서로 연결합니다."><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="이상 탐지 · 예지보전 — 정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한"><meta property="og:type" content="article"><meta property="og:url" content="https://adminmrobo.github.io/ax_for_product_lab/chapters/ch28_anomaly.html"><meta property="og:image" content="https://adminmrobo.github.io/ax_for_product_lab/assets/img/og/cover_28.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="이상 탐지 · 예지보전 — 정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한"><meta name="citation_author" content="안상선"><meta name="dc.language" content="ko"><meta name="dc.rights" content="CC BY-NC 4.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{
   --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2;
   --text:#16212b; --muted:#5b6874;
   --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
@@ -429,7 +429,7 @@ section.level{padding-top:88px}
 .chx.built .cm{color:#13733a;font-weight:700}
 .chx.slot{background:#fafbfc}.chx.slot .hx{opacity:.55}
 .chx.pracx{margin-top:12px;border:2px solid #9b3fb5}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .statgrid div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
 .statgrid b{display:block;font-size:26px;color:#0b7a86;font-variant-numeric:tabular-nums}.statgrid span{font-size:13px;color:var(--muted)}
 .checkbox{background:#fff8ec;border:1px solid #e9c98f;border-left:4px solid #a35c00;border-radius:10px;padding:12px 16px;margin:12px 0}
@@ -457,39 +457,115 @@ canvas.pchart{width:100%;height:260px;display:block}
 .tbl table th{white-space:nowrap}
 .sl select{max-width:min(320px,80vw)}
 .w-row .sl{max-width:100%}
+
+/* ══ 픽셀 표지 그림 ══ */
+.pxcover{margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9}
+.pxcover img{display:block;width:100%;height:100%;object-fit:cover}
+.pxcover figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:#fff;border-top:1px solid var(--rule)}
+
+/* ══ 공정 라인 시뮬레이터 ══ */
+.linesim{background:#fff;border:2px solid #16212b;border-radius:12px;padding:12px;margin:14px 0;box-shadow:4px 4px 0 #16212b}
+.ls-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ls-badge{font-weight:700;font-size:13px;background:#16212b;color:#fff;padding:3px 9px;border-radius:6px}
+.ls-clock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ls-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ls-spd{font-size:13px}.ls-spd select{font:inherit;font-size:13px;padding:4px;border-radius:6px;border:1px solid var(--rule)}
+.ls-line{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.ls-st{flex:1 0 128px;min-width:128px;border:2px solid #c9d3dc;border-radius:10px;padding:8px;background:#f7fafc;font-size:12px;transition:border-color .3s,background .3s}
+.ls-st.bn{border-color:#c0392b;background:#fff4f2}.ls-st.down .ls-mach{background:repeating-linear-gradient(45deg,#ffe9a8 0 6px,#fff 6px 12px)}
+.ls-name{font-weight:700;font-size:14px;margin-bottom:6px}.ls-st.bn .ls-name::after{content:" · 병목";color:#c0392b}
+.ls-mach{position:relative;height:30px;border-radius:6px;background:#e6edf3;margin-bottom:6px;overflow:hidden}
+.ls-item{position:absolute;left:8px;top:7px;width:16px;height:16px;background:#1e55c8;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);transition:opacity .2s}
+.ls-prog{position:absolute;left:32px;right:8px;top:12px;height:6px;background:#fff;border-radius:3px;overflow:hidden}.ls-prog s{display:block;height:100%;width:0;background:#0b7a86;text-decoration:none}
+.ls-st label{display:block;margin:4px 0}.ls-st label b{float:right;font-variant-numeric:tabular-nums}.ls-st input[type=range]{width:100%}
+.ls-util{display:grid;grid-template-columns:auto 1fr auto;gap:4px;align-items:center;margin-top:4px}.ls-util i{height:8px;background:#e6edf3;border-radius:4px;overflow:hidden}.ls-util s{display:block;height:100%;width:0;text-decoration:none;transition:width .3s}
+.ls-buf{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:11px;color:var(--muted);padding-bottom:6px}
+.ls-buf b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.ls-buf.hot b{color:#c0392b}
+.ls-stack{display:flex;flex-wrap:wrap-reverse;width:40px;gap:2px;justify-content:center;align-content:flex-start;min-height:20px}
+.ls-stack i{width:8px;height:8px;background:#a35c00;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}.ls-buf.hot .ls-stack i{background:#c0392b}.ls-stack em{font-size:10px;font-style:normal;width:100%;text-align:center}
+.ls-sink{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.ls-box{font-size:24px}.ls-sink b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.ls-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.ls-kpi div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;background:#f7fafc}
+.ls-kpi span{display:block;font-size:11px;color:var(--muted)}.ls-kpi b{font-size:18px;font-variant-numeric:tabular-nums}
+.ls-chart{border:1px solid var(--rule);border-radius:8px;padding:6px 8px}.ls-chart svg{width:100%;height:70px;display:block}.ls-chart span{font-size:11px;color:var(--muted)}
+.ls-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ls-say{margin:8px 0 0;font-size:14px;background:#f2f7ff;border-radius:8px;padding:8px 10px}
+@media(max-width:640px){.ls-kpi{grid-template-columns:repeat(2,1fr)}}
+
+/* ══ 생성형 AI 예시 출력 (픽셀 창) ══ */
+.aidemo{margin:14px 0}
+.ad-win{border:3px solid #16212b;border-radius:4px;background:#fff;box-shadow:6px 6px 0 #16212b;overflow:hidden}
+.ad-bar{display:flex;align-items:center;gap:6px;background:#1e55c8;color:#fff;padding:6px 10px;font-size:13px;font-weight:700;border-bottom:3px solid #16212b}
+.ad-bar i{width:10px;height:10px;background:#fff;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3)}.ad-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-tag{font-style:normal;background:#ffd23f;color:#16212b;padding:1px 7px;border:2px solid #16212b;font-size:12px;flex:none}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid #16212b;background:#eef3f6}
+.ad-tab{font:inherit;font-size:13px;padding:7px 12px;border:0;border-right:3px solid #16212b;background:transparent;cursor:pointer;min-height:36px}.ad-tab[aria-selected=true]{background:#fff;font-weight:700;box-shadow:inset 0 -4px 0 #0b7a86}
+.ad-body{padding:12px;min-height:120px;background-image:linear-gradient(#f3f6f9 1px,transparent 1px),linear-gradient(90deg,#f3f6f9 1px,transparent 1px);background-size:12px 12px}
+.ad-u,.ad-a{display:flex;gap:8px;margin:0 0 10px;align-items:flex-start}.ad-u{flex-direction:row-reverse}
+.ad-who{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #16212b;background:#ffd23f}.ad-a .ad-who{background:#0b7a86;color:#fff}
+.ad-b{max-width:min(620px,88%);border:2px solid #16212b;padding:8px 11px;font-size:14px;line-height:1.7;background:#fff;overflow-x:auto}.ad-u .ad-b{background:#fff8de}
+.ad-b p{margin:0 0 6px}.ad-b p:last-child{margin:0}.ad-b ul{margin:4px 0 6px;padding-left:20px}.ad-b .ad-h{font-weight:700;color:#1e55c8}
+.ad-b table{border-collapse:collapse;font-size:13px;margin:4px 0 8px}.ad-b td{border:1px solid #c9d3dc;padding:3px 7px}.ad-b tr:first-child td{background:#eef3f6;font-weight:700}
+.ad-b code{font-family:ui-monospace,monospace;font-size:12.5px;background:#eef3f6;padding:0 3px}
+.ad-dots{display:inline-flex;gap:4px}.ad-dots i{width:7px;height:7px;background:#0b7a86;animation:adb 1s infinite}.ad-dots i:nth-child(2){animation-delay:.15s}.ad-dots i:nth-child(3){animation-delay:.3s}
+@keyframes adb{0%,100%{opacity:.25}50%{opacity:1}}
+.ad-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:2px 0 8px}
+.ad-slide{border:2px solid #16212b;aspect-ratio:16/10;padding:8px;background:linear-gradient(180deg,#fff 70%,#e8f4f5);font-size:12px;overflow:hidden;position:relative}
+.ad-slide small{position:absolute;right:6px;bottom:4px;color:var(--muted)}.ad-slide b{display:block;font-size:13px;color:#0b7a86;margin-bottom:4px}.ad-slide p{margin:0;font-size:11.5px;line-height:1.5}
+.ad-img{margin:0 0 8px;border:2px solid #16212b}.ad-img img{display:block;width:100%}
+.ad-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-top:3px solid #16212b;background:#f7fafc;font-size:12px;color:var(--muted)}
+@media(max-width:640px){.ad-b{max-width:100%}.ad-u .ad-who,.ad-a .ad-who{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+/* ══ 글 줄이기: 접는 상자 ══ */
+.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::before{content:"＋";color:#0b7a86}.fold[open]>summary::before{content:"－"}
+.fold>summary small{font-weight:400;color:var(--muted);font-size:13px}.fold>.in{padding:0 14px 12px}
+.fold .whymath{margin-top:0}
+.interp-card{border-left:5px solid #0b7a86;background:#eef8f8;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+@media(max-width:640px){
+ .ls-line{flex-direction:column;overflow:visible;gap:2px}
+ .ls-st{flex:none;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:6px 8px}
+ .ls-st .ls-name{grid-column:1/-1;margin:0}.ls-st .ls-mach{grid-column:1/-1;height:22px;margin:0}.ls-st .ls-util{grid-column:1/-1}
+ .ls-item{top:3px}.ls-prog{top:8px}
+ .ls-buf{flex:none;flex-direction:row;justify-content:center;gap:6px;padding:2px 0;min-height:22px}
+ .ls-stack{width:auto;max-width:70%;flex-wrap:wrap;min-height:0}
+ .ls-sink{flex:none;flex-direction:row;gap:8px}
+}
 </style></head><body data-root="../"><div id="prog"></div><div id="tip" role="tooltip"></div>
 <nav class="top" aria-label="이 페이지 차례"><a class="brand" href="../index.html"><span class="hex">28</span>제조 AX 연구실</a><div class="links"><a href="#top">처음</a><a href="#first">3줄</a><a href="#crew">두 팀</a><a href="#why">왜</a><a href="#s1">1 k-시그마</a><a href="#s2">2 남은 시간</a><a href="#s3">3 알림 체계</a><a href="#duel">대항전</a><a href="#summary">정리</a><a href="#more">색인</a></div></nav>
 <!-- lab-cover --><header class="cover3d" id="cover"><div class="wrap"><div class="stage" id="stage" data-scene="ch28"><canvas aria-label="흰 작업대 위에 설비 모형과 신호등이 있고, 위로 마모 점수 선이 서서히 올라가 노란 선과 빨간 선을 지나는 3D 장면"></canvas><div class="hud"><b>이상 탐지 · 예지보전</b> · 정상 기준 구간 · k-시그마 → 남은 시간 → 알림 기준 · 책임자 · 시한</div><div class="hud2" id="hud2"></div></div><div class="stagebar"><span class="cover-chip">제조 AX 연구실 · 챕터 28 · 실습</span><span class="shelf"><img data-who="fly" data-mood="point" width="64" height="64" alt="" aria-hidden="true"><img data-who="sia" data-mood="smile" width="64" height="64" alt="" aria-hidden="true"><img data-who="doc" data-mood="front" width="64" height="64" alt="" aria-hidden="true"><img data-who="moa" data-mood="cheer" width="64" height="64" alt="" aria-hidden="true"><img data-who="robo" data-mood="coin" width="64" height="64" alt="" aria-hidden="true"></span><span class="hint3d">끌어서 돌리기 · 두 손가락이나 휠로 확대 · 물건에 손을 대면 설명</span></div></div></header><!-- /lab-cover -->
-<main id="top"><header class="hero"><div class="wrap"><div class="kicker">챕터 28 · 실습 단계 · 실습</div><h1>이상 탐지 · 예지보전<br><span style="font-size:.55em;color:#5b6874">정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한</span></h1><p class="question">“불량 라벨이 거의 없는 설비에서, 고장 나기 전에 알림을 보내려면 무엇을 기준으로 삼아야 할까?”</p><p>챕터 24 · 27은 불량 라벨이 붙은 기록으로 판정했습니다. 그런데 설비 고장은 드물어서 라벨이 거의 없습니다. 교안 「품질 판정 자동화 실습」은 이럴 때 정상의 “보통 모습”을 배우고 거기서 멀어지면 표시하는 이상 탐지를 쓰라고 합니다. 그리고 교안 「오류를 잡는 작업지시서」는 그 숫자를 정상 · 주의 · 위험 세 구간과 책임자 · 시한으로 바꿉니다. 오늘은 그 두 가지를 잇습니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>± 3σ</b><span>정상의 보통 모습에서 벗어난 범위</span></div><div><b>약 177분</b><span>공구 사용 0분에서 위험(0.70)까지</span></div><div><b>0.40 · 0.70</b><span>정상 · 주의 · 위험 경계</span></div><div><b>52 → 65</b><span>알림 기준 0.40 → 0.30일 때 알림 수</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>고장 사례가 몇 개 없어도, 정상은 많습니다. 정상의 보통 모습을 잘 알면, 거기서 벗어나는 것을 볼 수 있습니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>고장 날 때까지 돌리고, 고장 나면 고치면 되지! 그게 제일 싸!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>라인 서는 비용이 공구값보다 훨씬 비싸. 177분이면 바꿀 때라는 걸 미리 알 수 있어.</p></div></div></div></div></header>
+<main id="top"><header class="hero"><div class="wrap"><figure class="pxcover"><img src="../assets/img/cover/cover_28.webp" width="1280" height="720" alt="이상 탐지 · 예지보전 표지 그림. 흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트" fetchpriority="high"></figure><div class="kicker">챕터 28 · 실습 단계 · 실습</div><h1>이상 탐지 · 예지보전<br><span style="font-size:.55em;color:#5b6874">정상의 보통 모습과 k-시그마 → 마모 추세로 남은 시간 계산 → 알림 기준 · 책임자 · 시한</span></h1><p class="question">“불량 라벨이 거의 없는 설비에서, 고장 나기 전에 알림을 보내려면 무엇을 기준으로 삼아야 할까?”</p><p>챕터 24 · 27은 불량 라벨이 붙은 기록으로 판정했습니다. 그런데 설비 고장은 드물어서 라벨이 거의 없습니다. 교안 「품질 판정 자동화 실습」은 이럴 때 정상의 “보통 모습”을 배우고 거기서 멀어지면 표시하는 이상 탐지를 쓰라고 합니다. 그리고 교안 「오류를 잡는 작업지시서」는 그 숫자를 정상 · 주의 · 위험 세 구간과 책임자 · 시한으로 바꿉니다. 오늘은 그 두 가지를 잇습니다.</p><section class="kpis" aria-label="이 챕터의 숫자 요약"><div><b>± 3σ</b><span>정상의 보통 모습에서 벗어난 범위</span></div><div><b>약 177분</b><span>공구 사용 0분에서 위험(0.70)까지</span></div><div><b>0.40 · 0.70</b><span>정상 · 주의 · 위험 경계</span></div><div><b>52 → 65</b><span>알림 기준 0.40 → 0.30일 때 알림 수</span></div></section><p style="font-size:13px;color:#5b6874"></p><div class="talk"><div class="say"><img data-who="doc" data-mood="front" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>고장 사례가 몇 개 없어도, 정상은 많습니다. 정상의 보통 모습을 잘 알면, 거기서 벗어나는 것을 볼 수 있습니다.</p></div></div><div class="say"><img data-who="robo" data-mood="coin" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>고장 날 때까지 돌리고, 고장 나면 고치면 되지! 그게 제일 싸!</p></div></div><div class="say"><img data-who="fly" data-mood="clip" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>라인 서는 비용이 공구값보다 훨씬 비싸. 177분이면 바꿀 때라는 걸 미리 알 수 있어.</p></div></div></div></div></header>
 <section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> 정상 기록으로 “보통 범위”를 정해 벗어나는 설비를 표시하고, 마모 추세로 위험까지 남은 시간을 계산해 알림을 보냅니다.</li><li><b>왜 중요한가</b> 고장 라벨이 적어 분류기를 만들기 어렵고, 고장 난 뒤 고치면(사후 보전) 라인 정지 비용이 공구값보다 훨씬 큽니다.</li><li><b>업무에서는</b> 설비마다 “지금 점수 · 구간 · 남은 시간 · 책임자 · 시한”이 적힌 알림 카드를 자동으로 받습니다.</li></ol><span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span><details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul><li><b>σ</b> — 시그마 — 표준편차. 값들이 평균에서 보통 얼마나 떨어져 있는지</li><li><b>k-시그마</b> — 평균 ± k × σ 밖을 이상으로 보는 규칙(관리도와 같은 생각)</li><li><b>예지보전</b> — 고장 전에 상태를 보고 정비 시점을 미리 정하는 방식(PdM)</li></ul></details></div></div></section>
-<section class="level" id="crew"><div class="wrap"><h2>오늘의 두 팀과 심판</h2><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div><div class="recap"><b>30초 복습 — </b>챕터 26에서 토크 75Nm가 평균에서 σ 7개 떨어진 것을 봤고, 챕터 22에서 마모 점수 ≈ 공구 사용 시간 × 0.00396을 찾았습니다. 이번에는 그 둘을 알림으로 만듭니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 28 페이지</a><span>강좌 안내에서 챕터 28로 이동 — 작업지시서 교안과 실습 데이터</span></div></div></section>
+<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in"><div class="teams"><div class="team f"><h4>🔴 초파리팀 — “현장부터 의심하고 짚어 본다”</h4><div class="mem"><img data-who="fly" data-mood="clip" width="40" height="40" alt="" aria-hidden="true"><div><b>초파리 연구원</b> — 조장. 그럴듯한 AI 답을 일단 의심한다</div></div><div class="mem"><img data-who="sia" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 시아</b> — 인턴 1. 조용하고 꼼꼼한 정리 담당 (가끔 졸음)</div></div><div class="mem"><img data-who="x1" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X1</b> — 미공개 연구원. 질문이 짧고 날카롭다</div></div><div class="mem"><img data-who="x2" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X2</b> — 미공개 연구원. 숫자 확인 담당</div></div></div><div class="team r"><h4>🔵 주판봇팀 — “도구를 크게, 많이, 빨리 써 본다”</h4><div class="mem"><img data-who="robo" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>주판봇</b> — 조장. 최신 도구와 큰 숫자를 좋아한다</div></div><div class="mem"><img data-who="moa" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>인턴 모아</b> — 인턴 2. 기록을 모으고 응원이 제일 크다</div></div><div class="mem"><img data-who="asst" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>조수 하루</b> — 조수. 처음 배우는 사람의 눈높이로 묻고 숫자를 발표</div></div><div class="mem"><img data-who="x3" data-mood="smile" width="40" height="40" alt="" aria-hidden="true"><div><b>X3</b> — 미공개 연구원. 막내, 버튼을 먼저 눌러 본다</div></div></div></div><div class="judgebar"><img data-who="doc" data-mood="front" width="52" height="52" alt="" aria-hidden="true"><div><b>박사 — 심판</b> · 팀 발표가 끝나면 숫자로 판정하고, 처음 오신 분이 막힐 곳을 짚어 주는 선생님 역할도 함께 맡습니다.</div></div><div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details><div class="recap"><b>30초 복습 — </b>챕터 26에서 토크 75Nm가 평균에서 σ 7개 떨어진 것을 봤고, 챕터 22에서 마모 점수 ≈ 공구 사용 시간 × 0.00396을 찾았습니다. 이번에는 그 둘을 알림으로 만듭니다.</div><div class="notion"><span class="nb">↗</span><a href="https://app.notion.com/p/mrobo2016/AI-AX-3cd17a4520ed808b9db7c788d2d7c33c" target="_blank" rel="noopener">노션 챕터 28 페이지</a><span>강좌 안내에서 챕터 28로 이동 — 작업지시서 교안과 실습 데이터</span></div></div></section>
 <section class="level" id="why"><div class="wrap"><h2>왜 이 챕터에 왔나</h2><div class="steps"><div><span class="n">1</span><b>고장 라벨은 드물다</b>100대 중 6대뿐이라 분류기를 배우기 어렵습니다.</div><div><span class="n">2</span><b>고장 뒤에 알면 늦다</b>마모 점수 0.95는 교안 표현으로 “이미 늦음”입니다.</div><div><span class="n">3</span><b>알림은 사람을 움직여야 한다</b>숫자만 오면 아무도 움직이지 않습니다. 책임자와 시한이 함께 와야 합니다.</div></div><p class="bridge-line"><b>큰 그림 —</b> 챕터 22(마모 직선) → 챕터 26(분포 · σ) → 챕터 27(원인 후보) → <b>챕터 28(이상 탐지 · 예지보전 · 알림)</b> → 챕터 31(대시보드) → 챕터 32(배포)</p><div class="say"><img data-who="asst" data-mood="smile" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-asst">조수 하루 · 주판봇팀</span><p>이상 탐지와 남은 시간은 실습 100행으로 직접 계산해요. 정상 · 주의 · 위험 구간과 책임자 · 시한은 교안 「오류를 잡는 작업지시서」의 표를 따랐어요.</p></div></div></div></section>
 <section class="level" id="s1"><div class="wrap">
 <div class="lvhead"><span class="hex">1</span><div><h2>정상의 보통 모습 — 평균 ± k 표준편차 밖을 표시</h2><span class="scene judge">실습 · 전체</span><span class="tag m">개념: 통계적 이상 탐지</span><span class="tag a">방법: 기준 구간 정하기 → 평균 · σ → 평균 ± k × σ 밖이면 이상</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>설비 100대의 토크 기록이 있습니다. 고장 라벨은 쓰지 않고, “보통과 다른” 설비만 골라 점검하려 합니다. 보통의 범위를 어떻게 정할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 고장 라벨이 적어 “고장의 모습”을 배울 수 없습니다.</li><li><b>앞 방법의 한계</b> — 전체 기록으로 평균과 σ를 내면, 고장 설비의 극단값(75Nm)이 σ를 부풀려 보통 범위가 넓어집니다. 그 안에 다른 고장이 숨습니다.</li><li><b>그래서 이렇게</b> — 정상 운전 기간(기준 구간)의 기록으로 평균과 σ를 냅니다. 그리고 평균 ± k × σ 밖을 이상으로 표시합니다. k를 키우면 알림이 줄고, 줄이면 늘어납니다. 챕터 17의 오븐 관리 한계(±3σ)와 같은 생각입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 평소 체온 36.5℃를 알아야 37.8℃가 열이라는 걸 압니다. 감기 걸린 날까지 섞어 평균을 내면 “평소”가 흐려집니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“전체로 계산하면 왜 범위가 넓어져요?”</p></div><p><b>학교 수학으로 보면</b> — 평균과 표준편차, 부등식</p><div class="eqline">이상 = 값 < μ − k·σ 또는 값 > μ + k·σ</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>μ(뮤)</td><td>기준 구간의 평균</td></tr><tr><td>σ(시그마)</td><td>기준 구간의 표준편차</td></tr><tr><td>k</td><td>몇 σ 밖부터 이상으로 볼지 — 보통 3</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>전체 100행: μ = 40.05, σ = 4.77 → 3σ 범위 25.74~54.36Nm. 밖은 A0093(68.0) · A0095(75.0) 2대. 정상 94행만: μ = 39.23, σ = 0.97 → 3σ 범위 36.30~42.15Nm. 밖은 5대, 그중 고장 4대(A0092 · A0093 · A0095 · A0099).</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>고장 두 대의 큰 값이 σ를 4.77로 키웠던 거군요. 정상만으로 재니 0.97이네요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>기준 구간과 k를 바꿔 보세요. 점선 사이가 “보통 범위”입니다. 빨간 점이 범위 밖으로 나오는지 보세요.</p></div></div><div class="say"><img data-who="robo" data-mood="happy" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>데이터는 많을수록 좋잖아! 전체 100행으로 평균 내자!</p></div></div><div class="say"><img data-who="fly" data-mood="point" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>고장 난 75Nm까지 “보통”에 섞으면 보통이 넓어져. 기준은 정상 기간으로 잡아.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 토크의 보통 범위와 이상 표시 (AI4I 100행, 라벨은 채점에만 사용)</p><div class="chipset" id="kb"><button type="button" class="bt" data-b="0">기준: 전체 100행</button><button type="button" class="bt" data-b="1">기준: 정상 기록만</button></div><label class="sl">k <input type="range" id="kk" min="1.5" max="5" step="0.5" value="3"> <b id="kkv"></b></label><svg id="ksv" viewBox="0 0 600 220" role="img" aria-label="설비별 토크와 보통 범위"></svg><div class="w-out" id="kout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안 「품질 판정 자동화 실습」 PART 3은 라벨이 부족할 때 정상 900건의 “보통 모습”을 학습하고 거기서 멀어지면 표시하라고 합니다. k-시그마는 그 가장 단순한 형태입니다. 변수가 여러 개면 같은 생각을 여러 변수에 한꺼번에 적용하는 방법(거리 기반 · 숲 기반 이상 탐지)이 있습니다.</p><p>기준 구간을 고르는 일이 핵심입니다. 실제 현장에서는 라벨이 아니라 “정비 직후 안정 운전 기간”, “불량 클레임이 없던 달” 같은 기간으로 정합니다. 여기서는 그 대신 고장 라벨이 0인 행을 썼습니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 정상 기록만으로 잰 3σ 범위는 36.30~42.15Nm이고, 그 밖의 5대 중 4대가 실제 고장입니다. 전체로 잰 범위로는 2대만 잡힙니다.</p><p class="limit"><b>이 단계의 한계 —</b> 토크 하나로는 공구 마모처럼 서서히 쌓이는 고장(A0091 · A0094)을 미리 보지 못합니다. 다음 단계에서 추세로 남은 시간을 계산합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 정상 기록만으로 잰 3σ 범위는 36.30~42.15Nm이고, 그 밖의 5대 중 4대가 실제 고장입니다. 전체로 잰 범위로는 2대만 잡힙니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 고장 라벨이 적어 “고장의 모습”을 배울 수 없습니다.</li><li><b>앞 방법의 한계</b> — 전체 기록으로 평균과 σ를 내면, 고장 설비의 극단값(75Nm)이 σ를 부풀려 보통 범위가 넓어집니다. 그 안에 다른 고장이 숨습니다.</li><li><b>그래서 이렇게</b> — 정상 운전 기간(기준 구간)의 기록으로 평균과 σ를 냅니다. 그리고 평균 ± k × σ 밖을 이상으로 표시합니다. k를 키우면 알림이 줄고, 줄이면 늘어납니다. 챕터 17의 오븐 관리 한계(±3σ)와 같은 생각입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 평소 체온 36.5℃를 알아야 37.8℃가 열이라는 걸 압니다. 감기 걸린 날까지 섞어 평균을 내면 “평소”가 흐려집니다.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“전체로 계산하면 왜 범위가 넓어져요?”</p></div><p><b>학교 수학으로 보면</b> — 평균과 표준편차, 부등식</p><div class="eqline">이상 = 값 < μ − k·σ 또는 값 > μ + k·σ</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>μ(뮤)</td><td>기준 구간의 평균</td></tr><tr><td>σ(시그마)</td><td>기준 구간의 표준편차</td></tr><tr><td>k</td><td>몇 σ 밖부터 이상으로 볼지 — 보통 3</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>전체 100행: μ = 40.05, σ = 4.77 → 3σ 범위 25.74~54.36Nm. 밖은 A0093(68.0) · A0095(75.0) 2대. 정상 94행만: μ = 39.23, σ = 0.97 → 3σ 범위 36.30~42.15Nm. 밖은 5대, 그중 고장 4대(A0092 · A0093 · A0095 · A0099).</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>고장 두 대의 큰 값이 σ를 4.77로 키웠던 거군요. 정상만으로 재니 0.97이네요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안 「품질 판정 자동화 실습」 PART 3은 라벨이 부족할 때 정상 900건의 “보통 모습”을 학습하고 거기서 멀어지면 표시하라고 합니다. k-시그마는 그 가장 단순한 형태입니다. 변수가 여러 개면 같은 생각을 여러 변수에 한꺼번에 적용하는 방법(거리 기반 · 숲 기반 이상 탐지)이 있습니다.</p><p>기준 구간을 고르는 일이 핵심입니다. 실제 현장에서는 라벨이 아니라 “정비 직후 안정 운전 기간”, “불량 클레임이 없던 달” 같은 기간으로 정합니다. 여기서는 그 대신 고장 라벨이 0인 행을 썼습니다.</p><p class="limit"><b>이 단계의 한계 —</b> 토크 하나로는 공구 마모처럼 서서히 쌓이는 고장(A0091 · A0094)을 미리 보지 못합니다. 다음 단계에서 추세로 남은 시간을 계산합니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">교안의 파이썬 코드로 보면 (몰라도 됩니다)</span><span class="ds">몰라도 됩니다</span></summary><div class="in"><div class="tbl"><table><thead><tr><th>원문 한 줄</th><th>뜻</th></tr></thead><tbody><tr><td>base = df[df.machine_failure == 0]</td><td>기준 구간 — 여기서는 정상 기록만</td></tr><tr><td>mu, sd = base.torque_nm.mean(), base.torque_nm.std()</td><td>보통 모습의 평균과 표준편차</td></tr><tr><td>df[&quot;alert&quot;] = (df.torque_nm - mu).abs() &gt; 3 * sd</td><td>평균에서 3σ 넘게 벗어나면 이상</td></tr></tbody></table></div></div></details>
 <div class="quiz" data-quiz="s1"></div>
 </div></section>
 <section class="level" id="s2"><div class="wrap">
 <div class="lvhead"><span class="hex">2</span><div><h2>마모 추세로 남은 시간 — 위험까지 몇 분 남았나</h2><span class="scene team-f">실습 · 초파리팀 · 시아</span><span class="tag m">개념: 잔여 수명 추정</span><span class="tag a">식: 마모 점수 ≈ 0.00396 × 공구 사용(분) · 주의 0.40 · 위험 0.70</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>공구 하나가 지금 120분째 쓰이고 있습니다. 교안의 구간은 0.40 이상 주의, 0.70 이상 위험입니다. 위험까지 몇 분 남았고, 언제 교체를 준비해야 할까요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — k-시그마는 “지금 이상한가”만 답합니다. 서서히 닳는 공구는 위험해질 때까지 계속 “보통”으로 보입니다.</li><li><b>앞 방법의 한계</b> — 고장 난 뒤에 알면 늦습니다. 교안은 0.95를 “이미 늦음 — 다음 점검은 의미 없다”고 적습니다.</li><li><b>그래서 이렇게</b> — 시간에 따라 쌓이는 값은 추세로 미래를 계산합니다. 실습 데이터에서 마모 점수는 공구 사용 시간에 거의 비례합니다(챕터 22: 기울기 0.00396, 평균 오차 0.003). 그러면 위험까지 남은 시간 = (0.70 − 지금 점수) ÷ 0.00396분입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 자동차 주행거리로 엔진오일 교체 시점을 미리 압니다. “5,000km마다”가 아니라 “지금 4,200km, 800km 남음”으로요.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“남은 시간은 어떻게 계산해요?”</p></div><p><b>학교 수학으로 보면</b> — 일차함수 y = ax와 일차방정식</p><div class="eqline">남은 시간(분) = (기준 점수 − 지금 점수) ÷ 기울기</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>0.00396</td><td>공구 1분당 마모 점수 증가(기울기)</td></tr><tr><td>0.40 ÷ 0.00396 ≈ 101분</td><td>0분부터 주의 구간까지</td></tr><tr><td>0.70 ÷ 0.00396 ≈ 177분</td><td>0분부터 위험 구간까지</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>지금 120분이면 점수 = 0.00396 × 120 = 0.475(주의). 위험까지 (0.70 − 0.475) ÷ 0.00396 ≈ 57분 남았습니다. 교안대로 점검 주기를 절반으로 줄이고 교체 일정을 한 단계 앞당깁니다.</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>점수만 보면 0.475인데, 시간으로 바꾸니 “57분 남음”이네요. 이게 훨씬 와닿아요.</p></div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>공구 사용 시간 손잡이를 움직여 보세요. 지금 구간, 다음 구간까지 남은 시간, 해야 할 행동이 바뀝니다.</p></div></div><div class="say"><img data-who="robo" data-mood="wow" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>아직 120분밖에 안 썼어! 238분 쓴 것도 있었는데 뭘!</p></div></div><div class="say"><img data-who="fly" data-mood="magnify" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>238분 쓴 A0091은 점수 0.94로 고장 났어. 177분 넘기면 위험이야.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 공구 사용 시간으로 구간과 남은 시간 계산 (기울기는 실습 100행에서 구한 값)</p><label class="sl">지금 공구 사용 시간(분) <input type="range" id="tw" min="0" max="250" step="1" value="120"> <b id="twv"></b></label><svg id="tsv" viewBox="0 0 600 220" role="img" aria-label="마모 점수 직선과 구간"></svg><div class="w-out" id="tout"></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안 「오류를 잡는 작업지시서」의 네 기준점이 이 직선 위에 있습니다. 0.21 정상 부근(가동 유지), 0.52 주의 부근(점검 주기 절반), 0.78 위험 임계(즉시 교체 · 1시간 내 결정), 0.95 이미 늦음(라인 정지 · 보고 기록).</p><p>여기서는 단순하게 한 직선으로 봤습니다. 실제 공구는 처음에 빨리 닳고, 중간에 천천히, 끝에 다시 빨리 닳는 곡선을 그리기도 합니다. 그래서 예지보전은 추정한 남은 시간에 여유를 두고, 실제 측정으로 기울기를 계속 고칩니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 120분 쓴 공구는 주의 구간이고 위험까지 약 57분 남았습니다. “지금 교체”도 “고장까지 사용”도 아닌, 남은 시간에 맞춘 교체 준비가 예지보전입니다.</p><p class="limit"><b>이 단계의 한계 —</b> 남은 시간을 알아도 알림 기준을 어디에 두느냐에 따라 알림 수와 놓치는 고장이 달라집니다. 다음 단계에서 정합니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 120분 쓴 공구는 주의 구간이고 위험까지 약 57분 남았습니다. “지금 교체”도 “고장까지 사용”도 아닌, 남은 시간에 맞춘 교체 준비가 예지보전입니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — k-시그마는 “지금 이상한가”만 답합니다. 서서히 닳는 공구는 위험해질 때까지 계속 “보통”으로 보입니다.</li><li><b>앞 방법의 한계</b> — 고장 난 뒤에 알면 늦습니다. 교안은 0.95를 “이미 늦음 — 다음 점검은 의미 없다”고 적습니다.</li><li><b>그래서 이렇게</b> — 시간에 따라 쌓이는 값은 추세로 미래를 계산합니다. 실습 데이터에서 마모 점수는 공구 사용 시간에 거의 비례합니다(챕터 22: 기울기 0.00396, 평균 오차 0.003). 그러면 위험까지 남은 시간 = (0.70 − 지금 점수) ÷ 0.00396분입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 자동차 주행거리로 엔진오일 교체 시점을 미리 압니다. “5,000km마다”가 아니라 “지금 4,200km, 800km 남음”으로요.</div></div><div class="mathbox"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4><div class="q"><img data-who="asst" data-mood="shock" width="44" height="44" alt="" aria-hidden="true"><p>“남은 시간은 어떻게 계산해요?”</p></div><p><b>학교 수학으로 보면</b> — 일차함수 y = ax와 일차방정식</p><div class="eqline">남은 시간(분) = (기준 점수 − 지금 점수) ÷ 기울기</div><table><thead><tr><th>식 조각</th><th>읽는 법과 뜻</th></tr></thead><tbody><tr><td>0.00396</td><td>공구 1분당 마모 점수 증가(기울기)</td></tr><tr><td>0.40 ÷ 0.00396 ≈ 101분</td><td>0분부터 주의 구간까지</td></tr><tr><td>0.70 ÷ 0.00396 ≈ 177분</td><td>0분부터 위험 구간까지</td></tr></tbody></table><div class="calc"><b>숫자로 한 번 해 보기</b><br>지금 120분이면 점수 = 0.00396 × 120 = 0.475(주의). 위험까지 (0.70 − 0.475) ÷ 0.00396 ≈ 57분 남았습니다. 교안대로 점검 주기를 절반으로 줄이고 교체 일정을 한 단계 앞당깁니다.</div><div class="q"><img data-who="asst" data-mood="spark" width="44" height="44" alt="" aria-hidden="true"><p>점수만 보면 0.475인데, 시간으로 바꾸니 “57분 남음”이네요. 이게 훨씬 와닿아요.</p></div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안 「오류를 잡는 작업지시서」의 네 기준점이 이 직선 위에 있습니다. 0.21 정상 부근(가동 유지), 0.52 주의 부근(점검 주기 절반), 0.78 위험 임계(즉시 교체 · 1시간 내 결정), 0.95 이미 늦음(라인 정지 · 보고 기록).</p><p>여기서는 단순하게 한 직선으로 봤습니다. 실제 공구는 처음에 빨리 닳고, 중간에 천천히, 끝에 다시 빨리 닳는 곡선을 그리기도 합니다. 그래서 예지보전은 추정한 남은 시간에 여유를 두고, 실제 측정으로 기울기를 계속 고칩니다.</p><p class="limit"><b>이 단계의 한계 —</b> 남은 시간을 알아도 알림 기준을 어디에 두느냐에 따라 알림 수와 놓치는 고장이 달라집니다. 다음 단계에서 정합니다.</p></div></div></details>
 <div class="quiz" data-quiz="s2"></div>
 </div></section>
 <section class="level" id="s3"><div class="wrap">
 <div class="lvhead"><span class="hex">3</span><div><h2>알림 기준과 책임자 · 시한 — 숫자를 행동으로</h2><span class="scene team-r">실습 · 주판봇팀 · X3</span><span class="scene judge">심사 · 심판 · 박사</span><span class="tag m">개념: 알림 체계 설계</span><span class="tag a">교안 표: 정상 — 점검자 · 당일 17:00 · 주의 — 라인 책임자 · 4시간 내 · 위험 — 팀장 + 안전요원 · 1시간 내</span></div></div>
 <p class="kicker" style="margin-top:4px">상황</p><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>설비 100대의 마모 점수가 있습니다. 알림 기준을 0.40으로 두면 몇 대에 알림이 가고, 고장 6대 중 몇 대가 미리 잡힐까요? 0.30으로 낮추면요?</p></div></div>
-<div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 알림 기준이 높으면 고장을 놓치고, 낮으면 알림이 너무 많아 아무도 보지 않게 됩니다(알림 피로).</li><li><b>앞 방법의 한계</b> — 알림이 숫자만 담고 있으면 누가 언제까지 무엇을 할지 정해지지 않습니다.</li><li><b>그래서 이렇게</b> — ① 알림 기준을 놓친 고장과 알림 수로 함께 정합니다. 교안은 hdf(열 방출 고장)가 위험 부근에 함께 있으면 기준을 0.40에서 0.30으로 끌어내립니다. ② 구간마다 책임자 · 행동 · 시한을 붙여 작업지시서로 보냅니다. ③ 마모 점수가 못 보는 고장(과부하처럼 갑자기 오는 것)은 1단계의 k-시그마 알림으로 보완합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 화재경보기를 너무 예민하게 두면 요리할 때마다 울려 결국 꺼 버립니다. 너무 둔하면 불이 커진 뒤에 웁니다.</div></div></div>
 <div class="stalk"><div class="say"><img data-who="doc" data-mood="think" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>알림 기준 손잡이를 움직여 보세요. 알림 수, 미리 잡힌 고장, 구간별 담당자에게 가는 알림 수가 함께 바뀝니다.</p></div></div><div class="say"><img data-who="robo" data-mood="chart" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-robo">주판봇 · 조장</span><p>기준을 0.10으로 내리면 고장은 다 잡겠지! 알림 많으면 좋은 거 아냐?</p></div></div><div class="say"><img data-who="fly" data-mood="arms" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-fly">초파리 연구원 · 조장</span><p>100대 중 90대 넘게 울리면 아무도 안 봐. 그리고 A0095는 마모 0.30이라 토크 알림이 필요해.</p></div></div></div>
 <div class="panel"><p class="ptitle">직접 해 보기 — 알림 기준과 구간별 담당 (AI4I 100행, 구간 · 담당은 교안 표)</p><label class="sl">마모 알림 기준 <input type="range" id="at" min="0.1" max="0.9" step="0.05" value="0.40"> <b id="atv"></b></label><div class="chipset"><button type="button" class="bt" id="atk" aria-pressed="false">토크 3σ 알림 함께 쓰기</button></div><div class="w-out" id="aout"></div><div class="tbl"><table><thead><tr><th>구간</th><th>설비 수</th><th>책임자</th><th>행동</th><th>시한</th></tr></thead><tbody id="att"></tbody></table></div></div>
-<div class="explain"><b>풀어서 보면</b><p>교안의 기록 규칙도 함께 봅니다. 위험 카드에는 책임자 · 행동 · 시한이 모두 단단하게 적힙니다. “0.78 → 위험 — 즉시 교체 권고, 팀장 최씨 + 안전요원, 1시간 내”. 그리고 회의록에는 위험 기준 · 책임자 · 갱신 주기 세 가지를 결정의 출처로 남깁니다.</p><p>알림 기준을 0.40에서 0.30으로 내리면 알림은 52대에서 65대로 13대 늘고, 미리 잡히는 고장은 5대에서 6대로 1대 늡니다. 같은 1대를 토크 3σ 알림으로 잡으면 알림은 2대만 늘어납니다(A0095와 정상 설비 A0096). 서로 다른 고장에는 서로 다른 신호를 씁니다.</p><p class="interp"><b>이 숫자는 업무에서 —</b> 마모 0.40 알림과 토크 3σ 알림을 함께 쓰면 고장 6대를 모두 미리 잡고, 알림은 54대입니다. 그중 위험 구간 13대만 팀장 · 안전요원에게 1시간 시한으로 갑니다.</p><p class="limit"><b>이 단계의 한계 —</b> 알림 기준과 기울기는 지난 데이터로 정했습니다. 설비 · 공구가 바뀌면 다시 맞춰야 하고, 그 갱신 주기도 회의록에 적습니다.</p></div>
+<p class="interp-card"><b>이 숫자는 업무에서 —</b> 마모 0.40 알림과 토크 3σ 알림을 함께 쓰면 고장 6대를 모두 미리 잡고, 알림은 54대입니다. 그중 위험 구간 13대만 팀장 · 안전요원에게 1시간 시한으로 갑니다.</p>
+<details class="fold"><summary>왜 이 방법을 쓰나 · 조수의 수식 질문<small>원리와 숫자 계산을 펼쳐 보기</small></summary><div class="in"><div class="whymath"><div class="whybox"><h4>왜 이 방법을 쓰나</h4><ol><li><b>문제 상황</b> — 알림 기준이 높으면 고장을 놓치고, 낮으면 알림이 너무 많아 아무도 보지 않게 됩니다(알림 피로).</li><li><b>앞 방법의 한계</b> — 알림이 숫자만 담고 있으면 누가 언제까지 무엇을 할지 정해지지 않습니다.</li><li><b>그래서 이렇게</b> — ① 알림 기준을 놓친 고장과 알림 수로 함께 정합니다. 교안은 hdf(열 방출 고장)가 위험 부근에 함께 있으면 기준을 0.40에서 0.30으로 끌어내립니다. ② 구간마다 책임자 · 행동 · 시한을 붙여 작업지시서로 보냅니다. ③ 마모 점수가 못 보는 고장(과부하처럼 갑자기 오는 것)은 1단계의 k-시그마 알림으로 보완합니다.</li></ol><div class="easy"><b>쉽게 말하면</b> 화재경보기를 너무 예민하게 두면 요리할 때마다 울려 결국 꺼 버립니다. 너무 둔하면 불이 커진 뒤에 웁니다.</div></div></div></div></details>
+<details class="fold"><summary>풀어서 보면<small>자세한 설명과 이 단계의 한계</small></summary><div class="in"><div class="explain"><p>교안의 기록 규칙도 함께 봅니다. 위험 카드에는 책임자 · 행동 · 시한이 모두 단단하게 적힙니다. “0.78 → 위험 — 즉시 교체 권고, 팀장 최씨 + 안전요원, 1시간 내”. 그리고 회의록에는 위험 기준 · 책임자 · 갱신 주기 세 가지를 결정의 출처로 남깁니다.</p><p>알림 기준을 0.40에서 0.30으로 내리면 알림은 52대에서 65대로 13대 늘고, 미리 잡히는 고장은 5대에서 6대로 1대 늡니다. 같은 1대를 토크 3σ 알림으로 잡으면 알림은 2대만 늘어납니다(A0095와 정상 설비 A0096). 서로 다른 고장에는 서로 다른 신호를 씁니다.</p><p class="limit"><b>이 단계의 한계 —</b> 알림 기준과 기울기는 지난 데이터로 정했습니다. 설비 · 공구가 바뀌면 다시 맞춰야 하고, 그 갱신 주기도 회의록에 적습니다.</p></div></div></details>
 <details class="deep"><summary><span class="dt">AI 판단 코너</span><span class="ds">AI가 낸 답에서 이상한 점 찾기</span></summary><div class="in"><p>AI가 만든 알림 카드입니다. <b>“[알림] M-0457 마모 점수 0.82. 상태: 주의. 조치: 다음 정기 점검 때 확인 바랍니다.”</b></p><ol><li>0.82는 0.70 이상이라 교안 기준으로 위험 구간입니다. 상태가 틀렸습니다.</li><li>위험 구간의 행동은 즉시 교체 또는 가동 중단이고, 시한은 1시간 내입니다. “다음 정기 점검”은 맞지 않습니다.</li><li>책임자가 빠졌습니다. 팀장과 안전요원이 적혀야 합니다.</li></ol><div class="say"><img data-who="doc" data-mood="judge" width="56" height="56" alt="" aria-hidden="true"><div class="bub"><span class="who w-doc">박사 · 심판</span><p>알림 카드는 점수 · 구간 · 책임자 · 행동 · 시한 다섯 가지가 서로 맞는지 봅니다. 하나라도 어긋나면 그 카드는 사람을 엉뚱하게 움직입니다.</p></div></div></div></details>
 <div class="selfcheck"><p class="sct">✓ 여기까지 됐나요?</p><ol><li>정상 기간을 기준 구간으로 정해 평균 ± 3σ 밖을 이상으로 표시했다</li><li>마모 추세의 기울기로 주의 · 위험까지 남은 시간을 계산했다</li><li>알림 기준을 알림 수와 놓친 고장으로 정하고, 구간마다 책임자 · 행동 · 시한을 붙였다</li></ol><p class="ask"><b>막혔다면 이렇게 물어봐 —</b> <q>설비 데이터(AI4I 100행)로 알림 카드를 만들어 줘. [구간] 마모 점수 0~0.40 정상 · 0.40~0.70 주의 · 0.70 이상 위험. [담당] 정상 — 점검자, 당일 17:00 기록 · 주의 — 라인 책임자, 점검 주기 절반 단축, 4시간 내 · 위험 — 팀장 + 안전요원, 즉시 교체 또는 가동 중지, 1시간 내. [추가] 토크가 정상 기록 평균 ± 3σ 밖이면 구간과 관계없이 위험 카드. [남은 시간] (0.70 − 지금 점수) ÷ 0.00396분. [출력] UID · 점수 · 구간 · 남은 시간 · 책임자 · 행동 · 시한 표, 위험 카드만 먼저.</q></p></div>
 <div class="quiz" data-quiz="s3"></div>
@@ -706,6 +782,151 @@ document.addEventListener('toggle',function(e){if(e.target.open)setTimeout(funct
 function openTo(h){try{var el=h&&h.length>1&&document.getElementById(decodeURIComponent(h.slice(1)));var d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}}catch(_){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 addEventListener('hashchange',function(){openTo(location.hash)});if(location.hash)openTo(location.hash);
+
+/* ══ 움직이는 화면 모듈 ══
+   LineSim — 공정 라인 동적 대시보드(재공 쌓임 · 처리량 · 가동률 게이지)
+   AIDemo  — 생성형 AI 예시 출력 화면(픽셀 창 · 타자 애니메이션 · 비교 탭)
+   둘 다 data-cfg(JSON)로 설정하고, 화면에 보일 때만 움직인다. */
+(function(){'use strict';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function seen(el,cb){if(!('IntersectionObserver' in window)){cb(true);return;} new IntersectionObserver(function(es){es.forEach(function(e){cb(e.isIntersecting);});},{threshold:.15}).observe(el);}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ko-KR');}
+
+/* ── 공정 라인 시뮬레이션 ── */
+function LineSim(el){
+  var C=JSON.parse(el.dataset.cfg), N=C.st.length, base=C.st.map(function(s){return {ct:s.ct,up:s.up==null?100:s.up};});
+  var WARM=C.warm||900, S, simT, out, hist, running=false, vis=false, speed=C.speed||60, lastOut=[];
+  var h=['<div class="ls-top"><span class="ls-badge">공정 라인 시뮬레이터</span><span class="ls-clock" data-k="clock">0분</span>',
+    '<div class="ls-ctl"><button type="button" class="bt primary" data-k="play">▶ 돌리기</button><button type="button" class="bt" data-k="reset">처음으로</button>',
+    '<label class="ls-spd">빠르기 <select data-k="spd"><option value="30">×30</option><option value="60">×60</option><option value="180">×180</option></select></label></div></div>',
+    '<div class="ls-line">'];
+  C.st.forEach(function(s,i){
+    if(i>0)h.push('<div class="ls-buf" data-b="'+i+'"><div class="ls-stack"></div><b>0</b><small>재공</small></div>');
+    h.push('<div class="ls-st" data-s="'+i+'"><div class="ls-name">'+esc(s.name)+'</div><div class="ls-mach"><i class="ls-item"></i><div class="ls-prog"><s></s></div></div>',
+      '<label>사이클 타임 <b data-v="ct">'+s.ct+'초</b><input type="range" min="'+Math.max(5,Math.round(s.ct*.3))+'" max="'+Math.round(Math.max(s.ct*1.6,60))+'" value="'+s.ct+'" data-c="ct"></label>',
+      (C.uptime?'<label>가동률 <b data-v="up">'+base[i].up+'%</b><input type="range" min="50" max="100" value="'+base[i].up+'" data-c="up"></label>':''),
+      '<div class="ls-util"><span>바쁨</span><i><s></s></i><b>0%</b></div></div>');
+  });
+  h.push('<div class="ls-sink"><div class="ls-box">📦</div><b data-k="out">0</b><small>완성</small></div></div>');
+  h.push('<div class="ls-kpi"><div><span>시간당 생산(측정)</span><b data-k="tph">–</b></div><div><span>시간당 생산(계산 상한)</span><b data-k="cap">–</b></div><div><span>라인 안 재공 합계</span><b data-k="wip">0</b></div><div><span>지금 병목</span><b data-k="bn">–</b></div></div>');
+  h.push('<div class="ls-chart"><svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><polyline data-k="pl" fill="none" stroke="#1e55c8" stroke-width="2" points=""/><line data-k="capl" x1="0" x2="300" stroke="#c0392b" stroke-dasharray="4 3" stroke-width="1"/></svg><span>시간당 생산 추이 · 빨간 점선 = 계산 상한</span></div>');
+  if(C.presets)h.push('<div class="ls-pre">'+C.presets.map(function(p,i){return '<button type="button" class="bt" data-p="'+i+'">'+esc(p.label)+'</button>';}).join('')+'</div>');
+  h.push('<p class="ls-say" data-k="say" aria-live="polite"></p>');
+  el.innerHTML=h.join('');
+  var q=function(s){return el.querySelector(s);}, st=[].slice.call(el.querySelectorAll('.ls-st')), bf=[].slice.call(el.querySelectorAll('.ls-buf'));
+  function eff(i){return S[i].ct/(S[i].up/100);}
+  function reset(keep){
+    if(!keep)S=base.map(function(b){return {ct:b.ct,up:b.up};});
+    S.forEach(function(s,i){s.rem=0;s.busy=false;s.busyT=0;s.down=0;s.q=(i===0)?Infinity:(C.wip&&C.wip[i]||0);});
+    simT=0;out=0;hist=[];lastOut=[];
+    st.forEach(function(e,i){e.querySelector('[data-c=ct]').value=S[i].ct; e.querySelector('[data-v=ct]').textContent=S[i].ct+'초'; var u=e.querySelector('[data-c=up]'); if(u){u.value=S[i].up; e.querySelector('[data-v=up]').textContent=S[i].up+'%';}});
+    draw();
+  }
+  function step(dt){ // dt: 시뮬레이션 초
+    var k=0;
+    while(dt>0&&k<4000){k++; var d=Math.min(dt,1); dt-=d; simT+=d;
+      for(var i=N-1;i>=0;i--){var s=S[i];
+        if(s.down>0){s.down-=d; s.busyT+=d; continue;}
+        if(!s.busy&&s.q>0){s.busy=true; s.q-=1; s.rem=s.ct*(0.9+Math.random()*0.2);}
+        if(s.busy){s.busyT+=d; s.rem-=d;
+          if(s.rem<=0){s.busy=false; if(i<N-1)S[i+1].q+=1; else {out+=1; if(simT>WARM)lastOut.push(simT);}
+            if(s.up<100&&Math.random()<0.3)s.down=s.ct*(100/s.up-1)/0.3*(0.7+Math.random()*0.6);}}
+      }
+    }
+    while(lastOut.length&&lastOut[0]<simT-1800)lastOut.shift();
+  }
+  function tph(){var w=Math.min(simT-WARM,1800); return w<300?null:lastOut.length*3600/w;}
+  function draw(){
+    var bi=0; for(var i=1;i<N;i++)if(eff(i)>eff(bi))bi=i;
+    var cap=3600/eff(bi);
+    st.forEach(function(e,i){var s=S[i]; e.classList.toggle('bn',i===bi); e.classList.toggle('down',s.down>0);
+      e.querySelector('.ls-prog s').style.width=(s.busy?Math.max(0,Math.min(100,100*(1-s.rem/s.ct))):0)+'%';
+      e.querySelector('.ls-item').style.opacity=s.busy?1:.15;
+      var u=simT>0?s.busyT/simT:0; e.querySelector('.ls-util s').style.width=Math.round(u*100)+'%'; e.querySelector('.ls-util b').textContent=Math.round(u*100)+'%';
+      e.querySelector('.ls-util s').style.background=u>.9?'#c0392b':(u>.7?'#a35c00':'#0b7a86');});
+    var wip=0;
+    bf.forEach(function(b,j){var n=Math.round(S[j+1].q); wip+=n; b.querySelector('b').textContent=n; b.classList.toggle('hot',n>=8);
+      var m=Math.min(n,24),t=''; for(var x=0;x<m;x++)t+='<i></i>'; b.querySelector('.ls-stack').innerHTML=t+(n>24?'<em>+'+(n-24)+'</em>':'');});
+    var r=tph();
+    q('[data-k=clock]').textContent='공장 시간 '+fmt(simT/60)+'분';
+    q('[data-k=out]').textContent=out; q('[data-k=wip]').textContent=wip+'개';
+    q('[data-k=tph]').textContent=r==null?'라인 데우는 중…':fmt(r,1)+'개';
+    q('[data-k=cap]').textContent=fmt(cap,1)+'개'; q('[data-k=bn]').textContent=C.st[bi].name;
+    if(simT>0&&Math.floor(simT/60)!==(hist.length?hist[hist.length-1][0]:-1)&&r!=null)hist.push([Math.floor(simT/60),r]);
+    if(hist.length>120)hist.shift();
+    var mx=Math.max(cap*1.4,10), pts=hist.map(function(p,i){return (i/(Math.max(hist.length-1,1))*300).toFixed(1)+','+(70-p[1]/mx*66).toFixed(1);}).join(' ');
+    q('[data-k=pl]').setAttribute('points',pts); var cy=(70-cap/mx*66).toFixed(1); q('[data-k=capl]').setAttribute('y1',cy); q('[data-k=capl]').setAttribute('y2',cy);
+    var sayt=('지금 병목은 <b>'+esc(C.st[bi].name)+'</b>입니다. 그 앞에 재공이 쌓이고, 라인 전체는 시간당 약 '+fmt(cap,1)+'개를 넘지 못합니다.');
+    var big=0,bj=-1; bf.forEach(function(b,j){var n=S[j+1].q; if(n>big){big=n;bj=j;}});
+    if(big>=8)sayt+=' 재공이 가장 많이 쌓인 곳은 <b>'+esc(C.st[bj+1].name)+'</b> 앞('+Math.round(big)+'개)입니다.';
+    q('[data-k=say]').innerHTML=sayt;
+  }
+  var last=0;
+  function loop(t){ if(running&&vis){var dt=Math.min(.1,(t-(last||t))/1000); step(dt*speed); draw();} last=t; requestAnimationFrame(loop);}
+  function setRun(v){running=v; q('[data-k=play]').textContent=v?'❚❚ 멈추기':'▶ 돌리기';}
+  q('[data-k=play]').onclick=function(){setRun(!running);};
+  q('[data-k=reset]').onclick=function(){reset(); setRun(false);};
+  q('[data-k=spd]').value=String(speed); q('[data-k=spd]').onchange=function(){speed=+this.value;};
+  st.forEach(function(e,i){[].forEach.call(e.querySelectorAll('input'),function(inp){inp.oninput=function(){S[i][inp.dataset.c]=+inp.value; e.querySelector('[data-v='+inp.dataset.c+']').textContent=inp.value+(inp.dataset.c==='ct'?'초':'%'); hist=[]; lastOut=[]; draw();};});});
+  if(C.presets)[].forEach.call(el.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var p=C.presets[+b.dataset.p]; S=base.map(function(x,i){return {ct:Math.round(x.ct*(p.ct&&p.ct[i]!=null?p.ct[i]:1)),up:Math.min(100,Math.round(x.up+(p.up&&p.up[i]||0)))};}); reset(true); setRun(true);};});
+  S=base.map(function(b){return {ct:b.ct,up:b.up};}); reset(true);
+  if(RM){step(3600); draw();}
+  seen(el,function(v){vis=v; if(v&&!running&&!RM&&simT===0)setRun(true);});
+  requestAnimationFrame(loop);
+  el._sim={step:function(s){step(s);draw();},state:function(){return {S:S,out:out,simT:simT,tph:tph()};}};
+}
+
+/* ── 생성형 AI 예시 출력 ── */
+function md(t){ // 아주 작은 표기: **굵게**, - 목록, | 표 |, 빈 줄 = 문단
+  var L=String(t).split('\n'),o=[],ul=false,tb=false;
+  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');}
+  L.forEach(function(l){
+    if(/^\|/.test(l)){ if(/^\|[\s:|-]+$/.test(l))return;
+      if(!tb){o.push('<table>');tb=true;} var c=l.replace(/^\||\|$/g,'').split('|'); o.push('<tr>'+c.map(function(x){return '<td>'+inl(x.trim())+'</td>';}).join('')+'</tr>'); return;}
+    if(tb){o.push('</table>');tb=false;}
+    if(/^[-•] /.test(l)){if(!ul){o.push('<ul>');ul=true;} o.push('<li>'+inl(l.slice(2))+'</li>'); return;}
+    if(ul){o.push('</ul>');ul=false;}
+    if(/^#+ /.test(l)){o.push('<p class="ad-h">'+inl(l.replace(/^#+ /,''))+'</p>');return;}
+    if(l.trim())o.push('<p>'+inl(l)+'</p>');
+  });
+  if(ul)o.push('</ul>'); if(tb)o.push('</table>'); return o.join('');
+}
+function turnHTML(t){
+  if(t.role==='user')return '<div class="ad-u"><span class="ad-who">나</span><div class="ad-b">'+md(t.text)+'</div></div>';
+  var inner=t.text?md(t.text):'';
+  if(t.slides)inner+='<div class="ad-slides">'+t.slides.map(function(s,i){return '<div class="ad-slide"><small>'+(i+1)+'</small><b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p></div>';}).join('')+'</div>';
+  if(t.img)inner+='<figure class="ad-img"><img src="'+esc(t.img)+'" alt="'+esc(t.alt||'')+'" loading="lazy"></figure>';
+  return '<div class="ad-a"><span class="ad-who">AI</span><div class="ad-b">'+inner+'</div></div>';
+}
+function AIDemo(el){
+  var C=JSON.parse(el.dataset.cfg), runs=C.runs||[{label:'',turns:C.turns}], cur=0, played={}, vis=false, timer=null;
+  var tabs=runs.length>1?'<div class="ad-tabs" role="tablist">'+runs.map(function(r,i){return '<button type="button" role="tab" class="ad-tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'';
+  el.innerHTML='<div class="ad-win"><div class="ad-bar"><i></i><i></i><i></i><span>'+esc(C.title||'생성형 AI 대화')+'</span><em class="ad-tag">예시 출력</em></div>'+tabs+'<div class="ad-body" aria-live="polite"></div>'+
+    '<div class="ad-foot"><button type="button" class="bt" data-k="replay">↻ 다시 보기</button><span>'+esc(C.note||'예시 출력입니다. 같은 지시문이라도 도구와 실행마다 결과가 달라집니다.')+'</span></div></div>';
+  var body=el.querySelector('.ad-body');
+  function show(i,anim){
+    cur=i; clearTimeout(timer); [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.setAttribute('aria-selected',String(+b.dataset.i===i));});
+    var T=runs[i].turns; body.innerHTML='';
+    if(!anim||RM){body.innerHTML=T.map(turnHTML).join(''); played[i]=true; return;}
+    var k=0;
+    (function next(){ if(k>=T.length){played[i]=true;return;}
+      var t=T[k++], d=document.createElement('div'); d.innerHTML=turnHTML(t); var node=d.firstChild; body.appendChild(node);
+      if(t.role==='user'){node.classList.add('ad-in'); timer=setTimeout(next,700); return;}
+      var b=node.querySelector('.ad-b'), full=b.innerHTML; b.innerHTML='<span class="ad-dots"><i></i><i></i><i></i></span>';
+      timer=setTimeout(function(){ b.innerHTML=full; var kids=[].slice.call(b.children); kids.forEach(function(c){c.style.opacity=0;});
+        var j=0; (function rev(){ if(j>=kids.length){timer=setTimeout(next,500);return;} kids[j].style.transition='opacity .35s'; kids[j].style.opacity=1; j++; timer=setTimeout(rev,260);})();
+      },900);
+    })();
+  }
+  [].forEach.call(el.querySelectorAll('.ad-tab'),function(b){b.onclick=function(){show(+b.dataset.i,!played[+b.dataset.i]);};});
+  el.querySelector('[data-k=replay]').onclick=function(){show(cur,true);};
+  seen(el,function(v){ if(v&&!vis&&!played[0]){vis=true; show(0,true);} });
+  if(RM)show(0,false);
+}
+function boot(){[].forEach.call(document.querySelectorAll('.linesim[data-cfg]'),LineSim); [].forEach.call(document.querySelectorAll('.aidemo[data-cfg]'),AIDemo);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
 </script><script>
 /* ai-lab-retrofit 휴대판 · 낮의 연구실(흰 배경)용으로 색을 맞춤 */
 /* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
