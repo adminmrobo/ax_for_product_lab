@@ -24,7 +24,12 @@
     "axlab_ch05",
     "axlab_ch06",
     "axlab_ch07",
-    "axlab_ch08"
+    "axlab_ch08",
+    "axlab_ch09",
+    "axlab_ch10",
+    "axlab_ch11",
+    "axlab_ch12",
+    "axlab_ch13"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -483,7 +488,8 @@
    "en": "quality gate",
    "type": "Term",
    "pages": [
-    "axlab_ch05"
+    "axlab_ch05",
+    "axlab_ch11"
    ]
   },
   "lab:term/lel": {
@@ -812,6 +818,470 @@
    "type": "Method",
    "pages": [
     "axlab_ch08"
+   ]
+  },
+  "lab:topic/axlab-ch09": {
+   "ko": "하네스 엔지니어링 종합",
+   "en": "Harness engineering: putting it all together",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:concept/hallucination-type-diagnosis": {
+   "ko": "환각 유형 진단",
+   "en": "hallucination type diagnosis",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:concept/anti-hallucination-instructions": {
+   "ko": "환각 대응 지시",
+   "en": "anti-hallucination instructions",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:concept/prompt-parameterization": {
+   "ko": "프롬프트 변수화",
+   "en": "prompt parameterization",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:concept/reusable-harness": {
+   "ko": "재사용 하네스",
+   "en": "reusable harness",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:term/access-masquerade": {
+   "ko": "접근 위장",
+   "en": "access masquerade",
+   "type": "Term",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:term/one-shot": {
+   "ko": "원샷",
+   "en": "one shot",
+   "type": "Term",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:term/ceid": {
+   "ko": "ceid",
+   "en": "ceid",
+   "type": "Term",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:term/hardcoding": {
+   "ko": "하드코딩",
+   "en": "hardcoding",
+   "type": "Term",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:work/notion9": {
+   "ko": "09 챕터 : 하네스 엔지니어링 종합 (노션 실습)",
+   "en": "09 챕터 : 하네스 엔지니어링 종합 (노션 실습)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:work/hallu": {
+   "ko": "할루시네이션과 뉴스 그라운딩 — 지어낸 뉴스는 왜 나오는가 (교안 PDF)",
+   "en": "할루시네이션과 뉴스 그라운딩 — 지어낸 뉴스는 왜 나오는가 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:method/axlab_ch09-fly": {
+   "ko": "맨 위 변수만 바꾸는 _03 하네스",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:method/axlab_ch09-robo": {
+   "ko": "지난주 프롬프트에서 주제 줄만 바꾸기",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch09"
+   ]
+  },
+  "lab:topic/axlab-ch10": {
+   "ko": "[특별] 나만의 강의 슬라이드 만들기",
+   "en": "Building your own lecture slides with a harness",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:concept/slide-budget-planning": {
+   "ko": "분량 설계",
+   "en": "slide budget planning",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:concept/master-brief": {
+   "ko": "마스터 브리프",
+   "en": "master brief",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:concept/domain-transfer": {
+   "ko": "업종 전환",
+   "en": "domain transfer",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:term/master-brief": {
+   "ko": "마스터 브리프",
+   "en": "master brief",
+   "type": "Term",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:term/six-by-six": {
+   "ko": "6×6 규칙",
+   "en": "six by six",
+   "type": "Term",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:term/term-map": {
+   "ko": "용어 대응표",
+   "en": "term map",
+   "type": "Term",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:work/notion10": {
+   "ko": "10 챕터 : [특별] 나만의 강의 슬라이드 만들기 (노션 실습)",
+   "en": "10 챕터 : [특별] 나만의 강의 슬라이드 만들기 (노션 실습)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:method/axlab_ch10-fly": {
+   "ko": "분량 계산 + 마스터 브리프로 20장",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:method/axlab_ch10-robo": {
+   "ko": "원고 통째로 넣고 “만들어 줘”",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch10"
+   ]
+  },
+  "lab:topic/axlab-ch11": {
+   "ko": "하네스 프롬프트의 한계점",
+   "en": "Limits of harness prompts: more is not better",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:concept/instruction-overload": {
+   "ko": "규칙 과잉과 주의 분산",
+   "en": "instruction overload",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:concept/instruction-conflict": {
+   "ko": "지시 충돌",
+   "en": "instruction conflict",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:concept/where-control-lives": {
+   "ko": "하네스 4계층과 통제의 위치",
+   "en": "where control lives",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:term/overfitting": {
+   "ko": "과적합",
+   "en": "overfitting",
+   "type": "Term",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:term/promotion-signal": {
+   "ko": "승격 신호",
+   "en": "promotion signal",
+   "type": "Term",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:term/idempotency": {
+   "ko": "멱등성",
+   "en": "idempotency",
+   "type": "Term",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:work/overfit": {
+   "ko": "“하네스 프롬프트” 만능인가? — 과적합의 관점에서 다시 보기 (교안 PDF)",
+   "en": "“하네스 프롬프트” 만능인가? — 과적합의 관점에서 다시 보기 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:work/workbook": {
+   "ko": "하네스 프롬프트 과잉 실습 워크북 (교안 MD)",
+   "en": "하네스 프롬프트 과잉 실습 워크북 (교안 MD)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:work/layers": {
+   "ko": "제조 현장 하네스 프롬프트 — AI 4계층 엔지니어링 강좌 (교안 PDF)",
+   "en": "제조 현장 하네스 프롬프트 — AI 4계층 엔지니어링 강좌 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:method/axlab_ch11-fly": {
+   "ko": "핵심 규칙 6개 + 한도 검사 코드",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:method/axlab_ch11-robo": {
+   "ko": "R1~R12 전부 + “절대” 강조 5번",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch11"
+   ]
+  },
+  "lab:topic/axlab-ch12": {
+   "ko": "제조업 혁신 및 병목현상 찾기",
+   "en": "Finding the bottleneck: where AX pays off first",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:concept/bottleneck-and-throughput": {
+   "ko": "병목과 처리량",
+   "en": "bottleneck and throughput",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:concept/bottleneck-signals": {
+   "ko": "병목 신호",
+   "en": "bottleneck signals",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:concept/decision-relocation": {
+   "ko": "결정 이동",
+   "en": "decision relocation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:term/bottleneck": {
+   "ko": "병목",
+   "en": "bottleneck",
+   "type": "Term",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:term/effective-cycle-time": {
+   "ko": "실질 시간",
+   "en": "effective cycle time",
+   "type": "Term",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:term/wip": {
+   "ko": "재공재고",
+   "en": "wip",
+   "type": "Term",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:term/toc": {
+   "ko": "TOC",
+   "en": "toc",
+   "type": "Term",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:work/bneck": {
+   "ko": "제조 프로세스 병목 찾아내기 — 데이터로 보는 첫걸음 (교안 PDF, 6대 업종 가상 시뮬레이션)",
+   "en": "제조 프로세스 병목 찾아내기 — 데이터로 보는 첫걸음 (교안 PDF, 6대 업종 가상 시뮬레이션)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:work/decide": {
+   "ko": "AI는 결정을 이동시킨다 — INSIGHT BRIEFING (교안 PDF)",
+   "en": "AI는 결정을 이동시킨다 — INSIGHT BRIEFING (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:method/axlab_ch12-fly": {
+   "ko": "병목(도장+건조) 하나만 30% 단축",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:method/axlab_ch12-robo": {
+   "ko": "다섯 공정 모두 10%씩 단축",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch12"
+   ]
+  },
+  "lab:topic/axlab-ch13": {
+   "ko": "텔레그램 봇 만들기 ①",
+   "en": "Building a Telegram bot (1): structure and few-shot",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:concept/rule-bot-vs-rpa-vs-agent": {
+   "ko": "자동화의 세 종류",
+   "en": "rule bot vs RPA vs agent",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:concept/code-skeleton-and-swap-points": {
+   "ko": "코드 골격과 교체 지점",
+   "en": "code skeleton and swap points",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:concept/few-shot-prompting": {
+   "ko": "퓨샷 프롬프트",
+   "en": "few-shot prompting",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:term/few-shot": {
+   "ko": "퓨샷",
+   "en": "few shot",
+   "type": "Term",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:term/persona": {
+   "ko": "페르소나",
+   "en": "persona",
+   "type": "Term",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:term/rpa": {
+   "ko": "RPA",
+   "en": "rpa",
+   "type": "Term",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:term/botfather": {
+   "ko": "BotFather",
+   "en": "botfather",
+   "type": "Term",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:work/tgbot": {
+   "ko": "봇·RPA·에이전트 소개와 텔레그램 챗봇 만들기 0~7강 (교안 PDF)",
+   "en": "봇·RPA·에이전트 소개와 텔레그램 챗봇 만들기 0~7강 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:method/axlab_ch13-fly": {
+   "ko": "페르소나 + 퓨샷 3개(정상·거절·형식)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch13"
+   ]
+  },
+  "lab:method/axlab_ch13-robo": {
+   "ko": "페르소나 한 단락만, 길고 자세하게",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch13"
    ]
   }
  }
