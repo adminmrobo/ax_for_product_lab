@@ -203,3 +203,6 @@ canvas.pchart{width:100%;height:260px;display:block}
 .quickbt{border-radius:999px!important;font-weight:700;background:#16212b!important;color:#fff!important;border-color:#16212b!important}
 body.quick #crew,body.quick #why,body.quick .stalk,body.quick .bridge-line,body.quick .fold,body.quick .deep,body.quick .selfcheck,body.quick .changed,body.quick .hero .talk,body.quick .hero .question+.pxcover+p,body.quick #outro .talk,body.quick .lvhead+ .kicker{display:none!important}
 body.quick #guide .fold{display:block!important}
+/* 단계 일러스트 */
+.ill{margin:10px 0 16px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#eef3f6;aspect-ratio:16/9;max-width:760px}
+.ill img{display:block;width:100%;height:100%;object-fit:cover}

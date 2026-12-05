@@ -1,2 +1,5 @@
 gpt_jobs/out/
 gpt_jobs/log.csv
+gpt_jobs/__pycache__/
+gpt_jobs/ill/out/
+gpt_jobs/ill/log.csv

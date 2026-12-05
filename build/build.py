@@ -189,11 +189,19 @@ def deep(title, sub, inner, open_=False):
     if not inner.strip(): return ''
     return '<details class="deep"%s><summary><span class="dt">%s</span><span class="ds">%s</span></summary><div class="in">%s</div></details>' % (' open' if open_ else '', title, sub, inner)
 
+ILL_ALT = json.load(open(os.path.join(ROOT, 'gpt_jobs', 'ill', 'alts.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'gpt_jobs', 'ill', 'alts.json')) else {}
+
+def ill_html(P, s):
+    key = 'ill_%s_%s' % (P['num'], s['id'])
+    if not os.path.exists(os.path.join(ROOT, 'assets', 'img', 'ill', key + '.webp')): return ''
+    return '<figure class="ill"><img src="../assets/img/ill/%s.webp" width="1200" height="675" alt="%s" loading="lazy" decoding="async"></figure>' % (key, E(ILL_ALT.get(key, '')))
+
 def step_html(P, i, s):
     h = ['<section class="level" id="%s"><div class="wrap">' % s['id']]
     h.append('<div class="lvhead"><span class="hex">%d</span><div><h2>%s</h2>%s<span class="tag m">개념: %s</span><span class="tag a">%s</span></div></div>' % (
         i + 1, s['title'], ''.join(scene_chip(sc) for sc in s.get('scenes', [])), s['concept'], s['tag']))
     if s.get('situation'): h.append('<p class="kicker" style="margin-top:4px">상황</p>' + say('doc', 'think', s['situation']))
+    h.append(ill_html(P, s))
     if s.get('bridge'): h.append('<p class="bridge-line"><b>지도에서 지금 위치 —</b> %s</p>' % s['bridge'])
     h.append(fx_html(s.get('fx')))
     if s.get('pair'):
