@@ -41,7 +41,9 @@
     "axlab_ch22",
     "axlab_ch23",
     "axlab_ch24",
-    "axlab_ch25"
+    "axlab_ch25",
+    "axlab_ch26",
+    "axlab_ch27"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -597,7 +599,8 @@
    "en": "stratification",
    "type": "Term",
    "pages": [
-    "axlab_ch06"
+    "axlab_ch06",
+    "axlab_ch27"
    ]
   },
   "lab:term/trigger": {
@@ -2324,7 +2327,8 @@
    "en": "H빔 압연 실습 데이터 1,500행 (CSV)",
    "type": "Work",
    "pages": [
-    "axlab_ch24"
+    "axlab_ch24",
+    "axlab_ch27"
    ]
   },
   "lab:method/axlab_ch24-fly": {
@@ -2429,6 +2433,182 @@
    "type": "Method",
    "pages": [
     "axlab_ch25"
+   ]
+  },
+  "lab:topic/axlab-ch26": {
+   "ko": "제조 데이터 탐색",
+   "en": "Exploring manufacturing data: distributions, relationships and OEE",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:concept/descriptive-statistics-and-distribution": {
+   "ko": "기술통계와 분포",
+   "en": "descriptive statistics and distribution",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:concept/scatter-plot-and-correlation": {
+   "ko": "산점도와 상관계수",
+   "en": "scatter plot and correlation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:concept/overall-equipment-effectiveness": {
+   "ko": "설비종합효율",
+   "en": "overall equipment effectiveness",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:term/eda": {
+   "ko": "EDA",
+   "en": "eda",
+   "type": "Term",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:term/standard-deviation": {
+   "ko": "표준편차",
+   "en": "standard deviation",
+   "type": "Term",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:term/correlation": {
+   "ko": "상관계수",
+   "en": "correlation",
+   "type": "Term",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:term/oee": {
+   "ko": "OEE",
+   "en": "oee",
+   "type": "Term",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:work/ai": {
+   "ko": "AI4I 실습 데이터 100행 (교안 파일 이름 ai4i_2024_mini.csv · 공개 원본 AI4I 2020 Predictive Maintenance Dataset)",
+   "en": "AI4I 실습 데이터 100행 (교안 파일 이름 ai4i_2024_mini.csv · 공개 원본 AI4I 2020 Predictive Maintenance Dataset)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:work/oee": {
+   "ko": "설비종합효율(OEE) 기본식 — 가용률 · 성능률 · 양품률",
+   "en": "설비종합효율(OEE) 기본식 — 가용률 · 성능률 · 양품률",
+   "type": "Work",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:method/axlab_ch26-fly": {
+   "ko": "토크 · 회전수 분포에서 평균 ± 3σ 밖",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:method/axlab_ch26-robo": {
+   "ko": "평균 토크 40Nm만 보고 보고",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch26"
+   ]
+  },
+  "lab:topic/axlab-ch27": {
+   "ko": "불량 원인 분석",
+   "en": "Finding defect causes: stratification, effect size and combination rules",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:concept/stratified-comparison": {
+   "ko": "층별 비교",
+   "en": "stratified comparison",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:concept/effect-size-cohen-s-d": {
+   "ko": "효과 크기",
+   "en": "effect size (Cohen’s d)",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:concept/combination-rules-vs-learned-models": {
+   "ko": "조합 규칙과 학습 기반 판정",
+   "en": "combination rules vs learned models",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:term/effect-size": {
+   "ko": "효과 크기",
+   "en": "effect size",
+   "type": "Term",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:term/combination-rule": {
+   "ko": "조합 규칙",
+   "en": "combination rule",
+   "type": "Term",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:term/learned-model": {
+   "ko": "학습 기반 판정",
+   "en": "learned model",
+   "type": "Term",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:work/sc": {
+   "ko": "[실습 시나리오 개정판] 기준이 없으면 AI도 틀린다 — 규칙 기반 판정에서 학습 기반 판정까지 (교안 문서)",
+   "en": "[실습 시나리오 개정판] 기준이 없으면 AI도 틀린다 — 규칙 기반 판정에서 학습 기반 판정까지 (교안 문서)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:method/axlab_ch27-fly": {
+   "ko": "효과 크기 상위 두 변수: 초음파 ≥ 26 또는 휨 ≥ 5",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch27"
+   ]
+  },
+  "lab:method/axlab_ch27-robo": {
+   "ko": "평균 차이가 가장 큰 변수: 압연 온도 ≤ 1,150℃",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch27"
    ]
   }
  }
