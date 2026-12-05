@@ -175,7 +175,7 @@ def fx_html(items):
     h = []
     for it in items or []:
         if 'linesim' in it: h.append('<div class="linesim" data-cfg="%s"></div>' % E(json.dumps(it['linesim'], ensure_ascii=False)))
-        for w in ('aidemo', 'fxflow', 'fxtrend', 'fxoee', 'fxtrain', 'fxsort', 'fxpareto'):
+        for w in ('aidemo', 'fxbars', 'fxroi', 'fxflow', 'fxtrend', 'fxoee', 'fxtrain', 'fxsort', 'fxpareto'):
             if w in it: h.append('<div class="%s fxw" data-cfg="%s"></div>' % (w, E(json.dumps(it[w], ensure_ascii=False))))
         if 'html' in it: h.append(it['html'])
         if it.get('caption'): h.append('<p class="fxcap">%s</p>' % it['caption'])
@@ -266,6 +266,81 @@ def footer(P, prev, nxt, rel='../'):
 def topnav(P, navs, rel='../'):
     return '<nav class="top" aria-label="이 페이지 차례"><a class="brand" href="%sindex.html"><span class="hex">%s</span>%s</a><div class="links">%s</div></nav>' % (rel, P['badge'], SERIES, ''.join('<a href="#%s">%s</a>' % a for a in navs))
 
+# ── 수업 시간 추정 · 경영 메모 · 강사용 진행 가이드 ──
+STAGE_H = {'도입': (40, 4), '특화': (60, 17), '실습': (60, 14)}  # 챕터 1 「160시간 지도」: 단계 시간 ÷ 그 단계 수업 수
+
+def class_time(P):
+    h, n = STAGE_H[P['_stage']]; per = h / n * (2 if P['num'] == '34' else 1)
+    lec = 0.6 if P['_kind'] == '이론' else 0.3
+    return per, per * lec, per * (1 - lec)
+
+def read_min(html):
+    t = re.sub(r'<(script|style)[^>]*>.*?</\\1>', '', html, flags=re.S); t = re.sub(r'<details class="(fold|deep)[^"]*".*?</details>', '', t, flags=re.S)
+    t = re.sub(r'<[^>]+>', '', t); n = len(re.sub(r'\\s+', '', t))
+    return max(5, int(round(n / 450 / 5.0)) * 5)
+
+def fmt_h(x):
+    return ('%.1f' % x).rstrip('0').rstrip('.') + '시간'
+
+def time_badge(P, rmin):
+    per, lec, prac = class_time(P)
+    return ('<p class="timebar"><button type="button" class="bt quickbt" aria-pressed="false">⚡ 핵심만 보기</button><span>📖 읽기 약 %d분</span><span>🎓 수업 약 %s</span><span>강의 %s · 실습 %s</span>'
+            '<small>수업 시간은 추정값입니다 — 과정 단계 시간(도입 40 · 특화 60 · 실습 60시간)을 단계의 수업 수로 나누고, 이론 챕터는 강의 60%%, 실습 챕터는 실습 70%%로 나눴습니다.</small></p>') % (rmin, fmt_h(per), fmt_h(lec), fmt_h(prac))
+
+def ceo_box(P, rel='../'):
+    k = P['kpis'][:2]
+    return ('<div class="ceo"><p class="ceo-h">대표님께 — 투자 판단 메모</p><ul><li><b>효과를 재는 숫자</b> %s</li><li><b>현장에서 먼저 할 일</b> %s</li><li><b>망설여질 때</b> 파일럿 한 건으로 전후 숫자를 재고, <a href="%sindex.html#ceo">투자 회수 계산기</a>에 넣어 보세요.</li></ul></div>') % (
+        ' · '.join('%s(%s)' % (a, b) for a, b in k), P['first3'][2], rel)
+
+def guide_html(P):
+    per, lec, prac = class_time(P); tot = int(round(per * 60)); st = P['steps']; n = len(st)
+    intro, duel, wrap = round(tot * .1), round(tot * .1), round(tot * .1); body = tot - intro - duel - wrap; each = body // max(1, n)
+    rows = []
+    for i, s in enumerate(st):
+        fx = s.get('fx') or []
+        show = []
+        for it in fx:
+            for k in ('fxflow', 'fxtrend', 'fxoee', 'fxtrain', 'fxsort', 'fxpareto', 'fxbars', 'aidemo', 'linesim'):
+                if k in it: show.append((it[k].get('title') if isinstance(it[k], dict) and it[k].get('title') else '공정 라인 시뮬레이터'))
+        if s.get('panel'): show.append(re.sub(r'^직접 해 보기 — ', '', s.get('panel_title', '직접 해 보기')))
+        myth = next((t[2] for t in s.get('talk', []) if t[0] == 'robo'), '')
+        q = s.get('quiz', [{}])[0].get('q', '') if s.get('quiz') else ''
+        rows.append('<tr><td><b>%d. %s</b><br><small>%d분</small></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            i + 1, s['short'], each, re.sub(r'<[^>]+>', '', s.get('situation', ''))[:120], ' → '.join(E(x) for x in show) or '—', E(re.sub(r'<[^>]+>', '', myth)) or '—', E(q) or '—'))
+    links = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (E(u), t) for t, u, d in P.get('links', []))
+    return ('<div class="guide"><p>이 챕터 수업 약 <b>%s</b>(약 %d분, 추정)을 기준으로 나눈 진행안입니다. 강의 시간표가 다르면 비율만 따르세요.</p>'
+            '<div class="tbl"><table><thead><tr><th>순서</th><th>시간</th><th>하는 일</th></tr></thead><tbody>'
+            '<tr><td>도입</td><td>%d분</td><td>질문 “%s”를 던지고, 3줄 요약으로 오늘의 목표를 말합니다.</td></tr>'
+            '<tr><td>단계 %d개</td><td>%d분</td><td>아래 표 순서대로. 화면을 돌리기 <b>전에</b> 결과를 먼저 예측하게 하고, 돌린 뒤 예측과 비교합니다.</td></tr>'
+            '<tr><td>팀 대항전</td><td>%d분</td><td>두 팀의 선택을 읽고 손을 들어 승자를 예측한 뒤 결과를 엽니다.</td></tr>'
+            '<tr><td>정리</td><td>%d분</td><td>정리 표를 함께 읽고, 내 현장에 쓸 한 가지를 각자 적게 합니다.</td></tr></tbody></table></div>'
+            '<div class="tbl"><table><thead><tr><th>단계</th><th>처음 던질 상황</th><th>보여 줄 화면</th><th>나올 오해(주판봇 대사)</th><th>확인 질문</th></tr></thead><tbody>%s</tbody></table></div>'
+            '<p><b>진행 팁</b> ① 움직이는 화면은 ▶ 전에 멈춘 상태에서 예측부터 ② “예시 출력” 화면은 같은 지시문을 실제 도구에 넣어 결과가 달라지는 것을 함께 보여 주기 ③ 숫자는 모두 교안 예시값이라고 먼저 밝히기</p>%s</div>') % (
+        fmt_h(per), tot, intro, E(re.sub(r'<[^>]+>|[“”]', '', P['question'])), n, body, duel, wrap, ''.join(rows), ('<p><b>준비물</b></p><ul>%s</ul>' % links) if links else '')
+
+CEO_SEC = '''<section class="level" id="ceo"><div class="wrap"><h2>대표님용 3분 코스 — AX, 어디에 먼저 돈을 쓰나</h2>
+<p>이 과정의 챕터에서 <b>투자 판단에 바로 쓰는 숫자</b>만 모았습니다. 모두 교안 예시값이고, 우리 회사 숫자는 파일럿으로 직접 재야 합니다.</p>
+<div class="ceo-grid">
+<a href="chapters/ch12_bottleneck.html"><b>병목 한 곳에 먼저</b><span>병목만 30% 개선하면 시간당 33.5대, 전 공정 10% 개선은 26.1대 (12장)</span></a>
+<a href="chapters/ch01_orientation.html"><b>반복 문서부터 자동화</b><span>문서 4종 220분 → 63분, 약 71% 감소 (1장)</span></a>
+<a href="chapters/ch26_eda.html"><b>OEE로 손실을 셋으로 나눠 보기</b><span>시간 90% × 성능 95% × 양품 98% = 83.8% — 가장 낮은 것부터 (26장)</span></a>
+<a href="chapters/ch28_anomaly.html"><b>고장 전에 알기</b><span>마모 점수 직선으로 위험(0.70)까지 약 177분의 준비 시간 (28장)</span></a>
+<a href="chapters/ch24_classifier.html"><b>정확도 말고 놓친 불량</b><span>정확도 94.7%인데 불량 0개 검출 — 계약서에는 재현율을 적기 (24장)</span></a>
+<a href="chapters/ch05_why_ax_fails.html"><b>실패를 막는 네 가지</b><span>목표 숫자 · 결정 권한 · 작은 파일럿 · 기록 (5장)</span></a>
+</div>
+<div class="fxroi fxw" data-cfg="{{ROI}}"></div>
+<h3>밖에서 보고된 성과 — 참고용</h3>
+<div class="tbl"><table><thead><tr><th>조사</th><th>보고된 성과</th><th>읽을 때 주의</th></tr></thead><tbody>
+<tr><td>경상남도 · 경남테크노파크, 2022~2023년 스마트공장 도입 439개사 전후 비교 (<a href="https://www.hankyung.com/article/2026061600291" target="_blank" rel="noopener">한국경제 2026.6.16</a>)</td><td>품질 44.3%↑ · 생산성 22.8%↑ · 원가 32.5%↓ · 납기 17.0% 개선</td><td>지표 정의와 비교 집단이 기사에 없음</td></tr>
+<tr><td>중소벤처기업부 · 스마트공장추진단, 도입 기업 5,003개사 조사 (<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148858991" target="_blank" rel="noopener">정책브리핑 2019.3.8</a>)</td><td>생산성 30%↑ · 불량률 43.5%↓ · 원가 15.9%↓ · 납기 15.5% 단축</td><td>같은 글에 20개사 중 6개사만 효과를 봤다는 다른 조사도 소개됨</td></tr>
+<tr><td>McKinsey, 「Maintenance meets AI」 (<a href="https://www.mckinsey.com/capabilities/operations/our-insights/maintenance-meets-ai-a-proven-approach-for-asset-heavy-industries" target="_blank" rel="noopener">2026.9.23</a>)</td><td>한 포장재 제조사, AI 작업 배정으로 정비 기술자 생산성 85%↑</td><td>고객사 한 곳의 사례 · 측정 방법 미공개</td></tr>
+</tbody></table></div>
+<p class="interp-card"><b>이 숫자들을 읽는 법 —</b> 평균 성과는 “잘 된 회사”가 끌어올린 값일 수 있습니다. 우리 회사는 5장의 처방대로 목표 숫자 하나를 정하고, 12장처럼 병목 한 곳에서 4~8주 파일럿을 한 뒤 위 계산기에 실제 값을 넣어 판단하세요.</p>
+</div></section>'''
+ROI_CFG = {'title': '우리 회사 숫자로 바꿔 보기 (기본값은 예시)', 'inputs': [
+    ['hours', '대상 업무 시간(월)', 40, 5, 300, 5, '시간'], ['save', '줄어드는 비율', 71, 5, 90, 1, '%'], ['wage', '시간당 인건비', 30000, 15000, 80000, 1000, '원'],
+    ['run', '도구 · 운영비(월)', 100000, 0, 1000000, 10000, '원'], ['init', '초기 비용(교육 · 구축)', 3000000, 0, 30000000, 500000, '원']]}
+
 def page_html(P, prev, nxt, fname):
     kg = build_kg(P); url = SITE + 'chapters/' + fname
     meta = {'title': P['title'] + ' — ' + P['subtitle'], 'series': SERIES, 'number': P['num'], 'creator': [{'name': AUTHOR + ' (' + AFFIL + ')', 'role': 'author'}],
@@ -283,12 +358,13 @@ def page_html(P, prev, nxt, fname):
     B.append(topnav(P, navs))
     B.append(stage3d(P['scene'], P['cover_alt'], P['hud'], '%s · %s' % (SERIES, P['chip']), P.get('cover_cast', (('fly', 'point'), ('sia', 'smile'), ('doc', 'front'), ('moa', 'cheer'), ('robo', 'coin')))))
     kp = ''.join('<div><b>%s</b><span>%s</span></div>' % kv for kv in P['kpis'])
-    B.append('<main id="top"><header class="hero"><div class="wrap"><div class="kicker">%s</div><h1>%s<br><span style="font-size:.55em;color:#5b6874">%s</span></h1><p class="question">%s</p>%s%s<section class="kpis" aria-label="이 챕터의 숫자 요약">%s</section><p style="font-size:13px;color:#5b6874">%s</p><div class="talk">%s</div></div></header>' % (
+    B.append('<main id="top"><header class="hero"><div class="wrap"><div class="kicker">%s</div><h1>%s<br><span style="font-size:.55em;color:#5b6874">%s</span></h1><p class="question">%s</p>%s%s@@TIME@@<section class="kpis" aria-label="이 챕터의 숫자 요약">%s</section><p style="font-size:13px;color:#5b6874">%s</p>@@CEO@@<div class="talk">%s</div></div></header>' % (
         P['kicker'], P['title'], P['subtitle'], P['question'], pxcover('cover_' + P['num'], P['title'] + ' 표지 그림. ' + P.get('px_alt', '흰 공장 연구실에서 연구실 캐릭터들이 이 챕터의 장면을 보여 주는 픽셀아트')), P['intro'], kp, P.get('kpi_note', ''), ''.join(say(*t) for t in P['hero_talk'])))
     f3 = P['first3']
     abbr = ''.join('<li><b>%s</b> — %s</li>' % a for a in P.get('abbr', []))
     B.append('<section class="level" id="first" style="padding-top:20px"><div class="wrap"><div class="first3"><h3>처음 오신 분께 — 이 챕터를 3줄로</h3><ol><li><b>무엇을</b> %s</li><li><b>왜 중요한가</b> %s</li><li><b>업무에서는</b> %s</li></ol>'
              '<span class="nocode">코드·수식을 몰라도 됩니다. 버튼을 누르고 숫자가 어떻게 바뀌는지만 보세요.</span>%s</div></div></section>' % (f3[0], f3[1], f3[2], ('<details><summary>이 챕터에 나오는 영어 약어 풀이</summary><ul>%s</ul></details>' % abbr) if abbr else ''))
+    B.append('<section class="level" id="guide" style="padding-top:0"><div class="wrap">' + fold('강사용 진행 가이드', '수업 시간 배분 · 단계별 질문과 화면 · 준비물', guide_html(P)) + '</div></section>')
     notion = ''.join('<div class="notion"><span class="nb">↗</span><a href="%s" target="_blank" rel="noopener">%s</a><span>%s</span></div>' % (E(u), t, d) for t, u, d in P.get('links', []))
     B.append('<section class="level" id="crew"><div class="wrap"><details class="fold"><summary>오늘의 두 팀과 심판 · 이 페이지 쓰는 법<small>펼쳐 보기</small></summary><div class="in">%s<div class="steps"><div><b>밑줄 친 낱말</b>점선 밑줄을 누르거나 손가락으로 대면 뜻이 나옵니다.</div><div><b>직접 해 보기</b>버튼과 손잡이는 눌러도 아무것도 망가지지 않습니다.</div><div><b>진행 표시</b><span id="qprog">퀴즈 0/0</span> · 맨 위 초록 막대는 읽은 만큼 차오릅니다.</div></div></div></details>%s%s</div></section>' % (
         teams_html(), ('<div class="recap"><b>30초 복습 — </b>%s</div>' % P['recap']) if P.get('recap') else '', notion))
@@ -305,6 +381,7 @@ def page_html(P, prev, nxt, fname):
     B.append('<section class="kgx kgx-sec level" id="export"><div class="kgx-wrap"><h2>온톨로지·서지 꾸러미 — 이 챕터의 지식을 가져가기</h2><p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받습니다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 씁니다.</p><div id="export-mount"></div></div></section></div></details></div></section></main>')
     B.append(footer(P, prev, nxt))
     body = '\n'.join(B)
+    body = body.replace('@@CEO@@', ceo_box(P)).replace('@@TIME@@', time_badge(P, read_min(body)))
     sp, exmap = collect_sprites(body, True)
     quiz = {s['id']: s['quiz'] for s in P['steps'] if s.get('quiz')}
     data_js = 'var SPRITE=%s;\nvar EXMAP=%s;\nvar QUIZ=%s;\nvar GL=%s;\n' % (esc_json(sp), esc_json(exmap), esc_json(quiz), esc_json({k: v[:3] for k, v in P.get('gloss', {}).items()}))
@@ -348,9 +425,10 @@ def index_html(chaps, IDX):
     grid += '<a class="chx built pracx" href="practice/index.html"><span class="hx">★</span><span class="ct"><b>마지막 장 · 실전 연습장</b><span>파레토 불량 공장 · 하네스 점검실 · 문서 자동화 계산기를 직접 운영해 보기</span></span><span class="cm">연습 · 열림</span></a>'
     chaps_js = [{'num': c['label'], 'n': int(c['num']), 'title': c['title'], 'stage': c['stage'], 'built': c['built'], 'href': 'chapters/' + c['file'], 'kind': c['kind_ko']} for c in chaps]
     body = IDX['body'].replace('{{CHAPTERS}}', grid).replace('{{TEAMS}}', teams_html())
+    body = body.replace('<section class="level" id="chapters"', CEO_SEC.replace('{{ROI}}', E(json.dumps(ROI_CFG, ensure_ascii=False))) + '<section class="level" id="chapters"', 1)
     cov = stage3d('hub', IDX['cover_alt'], '<b>35챕터 공장 캠퍼스</b> · 도입 · 특화 · 실습 — 건물을 누르면 그 챕터로 갑니다', SERIES + ' · 연구실 지도',
                   (('fly', 'point'), ('sia', 'smile'), ('x1', 'smile'), ('doc', 'front'), ('x3', 'smile'), ('moa', 'cheer'), ('robo', 'coin')))
-    full = ('<nav class="top"><a class="brand" href="index.html"><span class="hex">AX</span>%s</a><div class="links"><a href="#course">강좌 안내</a><a href="#chapters">35챕터 지도</a><a href="#check">원자료 점검</a><a href="#teams">두 팀</a><a href="#how">공부하는 법</a><a href="practice/index.html">실전 연습장</a></div></nav>%s<main id="top"><div class="wrap" style="padding-top:14px">%s</div>%s</main>') % (SERIES, cov, pxcover('cover_index', '연구실 지도 표지 그림. 흰 공장 캠퍼스에 세 줄의 작업대가 늘어서 있고 박사·하루·초파리 연구원·주판봇·시아·모아가 함께 서 있는 픽셀아트', ''), body)
+    full = ('<nav class="top"><a class="brand" href="index.html"><span class="hex">AX</span>%s</a><div class="links"><a href="#course">강좌 안내</a><a href="#ceo">대표님용</a><a href="#chapters">35챕터 지도</a><a href="#check">원자료 점검</a><a href="#teams">두 팀</a><a href="#how">공부하는 법</a><a href="practice/index.html">실전 연습장</a></div></nav>%s<main id="top"><div class="wrap" style="padding-top:14px">%s</div>%s</main>') % (SERIES, cov, pxcover('cover_index', '연구실 지도 표지 그림. 흰 공장 캠퍼스에 세 줄의 작업대가 늘어서 있고 박사·하루·초파리 연구원·주판봇·시아·모아가 함께 서 있는 픽셀아트', ''), body)
     full += footer({'refs': IDX['refs'], 'models': IDX['models']}, None, None, '')
     sp, exmap = collect_sprites(full)
     return (head(SERIES + ' — ' + COURSE + ' 해설', IDX['desc'], SERIES, SITE) +
@@ -389,7 +467,7 @@ def main():
         prev = (chaps[i - 1]['file'], '챕터 %s %s' % (chaps[i - 1]['label'], chaps[i - 1]['title'])) if i else None
         nxt = (chaps[i + 1]['file'], '챕터 %s %s' % (chaps[i + 1]['label'], chaps[i + 1]['title'])) if i + 1 < len(chaps) else None
         if c['built']:
-            P = built[c['num']]; P.setdefault('id', 'axlab_ch' + P['num']); P.setdefault('chip', '챕터 %s · %s' % (c['label'], c['stage'])); P.setdefault('badge', c['label'])
+            P = built[c['num']]; P.setdefault('id', 'axlab_ch' + P['num']); P.setdefault('chip', '챕터 %s · %s' % (c['label'], c['stage'])); P.setdefault('badge', c['label']); P['_stage'] = c['stage']; P['_kind'] = c['kind_ko']
             doc, kg = page_html(P, prev, nxt, c['file'])
             for n in kg['nodes']:
                 if n['type'] in ('Concept', 'Term', 'Topic', 'Area', 'Method', 'Work'):

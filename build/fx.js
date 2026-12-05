@@ -295,7 +295,41 @@ function Pareto(el){
     var shown=Math.min(n,Math.floor(t)); say(el,shown<n?'큰 원인부터 차례로 세우는 중 — 파란 선은 앞에서부터 더한 누적 비율입니다.':'상위 <b>'+(cut+1)+'개</b>('+it.slice(0,cut+1).map(function(x){return esc(x[0]);}).join(' · ')+')가 전체의 <b>'+Math.round(cp[cut]*100)+'%</b>입니다. 여기부터 고치면 같은 힘으로 가장 많이 줄어듭니다.');}
   runner(el,function(dt){t+=dt*1.6; draw(); return t>=n+.5;}, reset, {finish:function(){t=n+1;draw();}});
 }
+/* ── 막대 비교: 탭마다 막대가 자라고 가장 큰 값이 표시된다 ── */
+function Bars(el){
+  var C=JSON.parse(el.dataset.cfg), B=shell(el,C.badge||'막대 비교',C.title), runs=C.runs, ri=0, t=0;
+  B.innerHTML=(runs.length>1?'<div class="ad-tabs sr-tabs">'+runs.map(function(r,i){return '<button type="button" class="ad-tab" data-r="'+i+'" aria-selected="'+(i===0)+'">'+esc(r.label)+'</button>';}).join('')+'</div>':'')+'<div class="bx-list"></div><div class="fl-legend bx-lg"></div>';
+  var L=B.querySelector('.bx-list');
+  function reset(){t=0; var R=runs[ri]; B.querySelector('.bx-lg').innerHTML=R.series.map(function(s){return '<span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span>';}).join(''); draw();}
+  function draw(){var R=runs[ri], mx=R.max||Math.max.apply(null,R.series.reduce(function(a,s){return a.concat(s.v);},[])), h='';
+    R.groups.forEach(function(g,i){var gr=Math.max(0,Math.min(1,t-i*.35)); h+='<div class="bx-row"><span class="bx-g">'+esc(g)+'</span><div class="bx-bars">'+R.series.map(function(s){var v=s.v[i]; return '<div class="bx-b"><i style="width:'+(v/mx*100*gr).toFixed(1)+'%;background:'+s.c+'"></i><b>'+(gr>.95?fmt(v,R.dec||0)+(R.unit||''):'')+'</b></div>';}).join('')+'</div></div>';});
+    L.innerHTML=h; say(el,t>=R.groups.length*.35+1?(R.end||''):(R.note||''));}
+  [].forEach.call(B.querySelectorAll('[data-r]'),function(b){b.onclick=function(){ri=+b.dataset.r; [].forEach.call(B.querySelectorAll('[data-r]'),function(x){x.setAttribute('aria-selected',String(x===b));}); ctl.set(false); reset(); ctl.set(true);};});
+  var ctl=runner(el,function(dt){t+=dt*1.2; draw(); return t>=runs[ri].groups.length*.35+1;}, reset, {finish:function(){t=99;draw();}});
+}
 
-function boot(){var M={linesim:LineSim,aidemo:AIDemo,fxflow:Flow,fxtrend:Trend,fxoee:OEE,fxtrain:Train,fxsort:Sorter,fxpareto:Pareto}; Object.keys(M).forEach(function(c){[].forEach.call(document.querySelectorAll('.'+c+'[data-cfg]'),function(e){try{M[c](e);}catch(err){console.warn(c,err);}});});}
+/* ── 투자 회수 계산기 ── */
+function ROI(el){
+  var C=JSON.parse(el.dataset.cfg), B=shell(el,'투자 회수 계산기',C.title);
+  el.querySelector('.fx-ctl').style.display='none';
+  B.innerHTML='<div class="roi-in">'+C.inputs.map(function(x){return '<label>'+esc(x[1])+' <b data-v="'+x[0]+'"></b><input type="range" data-c="'+x[0]+'" min="'+x[3]+'" max="'+x[4]+'" step="'+x[5]+'" value="'+x[2]+'"></label>';}).join('')+'</div>'+
+   '<div class="ls-kpi"><div><span>한 달에 줄어드는 시간</span><b data-k="h">–</b></div><div><span>한 달 절감액</span><b data-k="won">–</b></div><div><span>한 달 순효과(운영비 뺀 값)</span><b data-k="net">–</b></div><div><span>초기 비용 회수</span><b data-k="pb">–</b></div></div>'+
+   '<svg class="roi-svg" viewBox="0 0 300 90" preserveAspectRatio="none"><line x1="0" x2="300" y1="45" y2="45" stroke="#9aa7b4"/><polyline data-k="cum" fill="none" stroke="#1f8a4c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><small class="roi-cap">초록 선: 누적 순효과(12개월). 가운데 회색 선 위로 올라가는 달이 회수 시점입니다.</small>';
+  var P={}; C.inputs.forEach(function(x){P[x[0]]=x[2];});
+  function draw(){ C.inputs.forEach(function(x){B.querySelector('[data-v='+x[0]+']').textContent=fmt(P[x[0]])+x[6];});
+    var h=P.hours*P.save/100, won=h*P.wage, net=won-P.run, pb=net>0?P.init/net:Infinity;
+    B.querySelector('[data-k=h]').textContent=fmt(h,1)+'시간'; B.querySelector('[data-k=won]').textContent=fmt(won/10000,1)+'만 원';
+    B.querySelector('[data-k=net]').textContent=fmt(net/10000,1)+'만 원'; B.querySelector('[data-k=pb]').textContent=isFinite(pb)?fmt(pb,1)+'개월':'회수 안 됨';
+    var pts=[],mn=-P.init,mxv=Math.max(net*12-P.init,1); for(var m=0;m<=12;m++){var v=net*m-P.init; pts.push((m/12*300).toFixed(1)+','+(45-v/Math.max(Math.abs(mn),Math.abs(mxv))*40).toFixed(1));}
+    B.querySelector('[data-k=cum]').setAttribute('points',pts.join(' '));
+    say(el,isFinite(pb)?'이 조건이면 <b>'+fmt(pb,1)+'개월</b>에 초기 비용을 회수합니다. 절감률은 파일럿에서 잰 값으로 바꿔 넣으세요.':'운영비가 절감액보다 커서 회수되지 않습니다. 대상 업무를 더 반복적인 일로 바꾸거나 운영비를 줄여야 합니다.');}
+  [].forEach.call(B.querySelectorAll('[data-c]'),function(i){i.oninput=function(){P[i.dataset.c]=+i.value; draw();};});
+  draw();
+}
+
+function quick(){var b=document.querySelectorAll('.quickbt'); if(!b.length)return; var on=false; try{on=localStorage.getItem('axq')==='1';}catch(e){}
+  function set(v){on=v; document.body.classList.toggle('quick',v); [].forEach.call(b,function(x){x.setAttribute('aria-pressed',String(v)); x.textContent=v?'📖 전체 보기':'⚡ 핵심만 보기';}); try{localStorage.setItem('axq',v?'1':'0');}catch(e){}}
+  [].forEach.call(b,function(x){x.onclick=function(){set(!on);};}); set(on);}
+function boot(){quick();var M={fxbars:Bars,fxroi:ROI,linesim:LineSim,aidemo:AIDemo,fxflow:Flow,fxtrend:Trend,fxoee:OEE,fxtrain:Train,fxsort:Sorter,fxpareto:Pareto}; Object.keys(M).forEach(function(c){[].forEach.call(document.querySelectorAll('.'+c+'[data-cfg]'),function(e){try{M[c](e);}catch(err){console.warn(c,err);}});});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
