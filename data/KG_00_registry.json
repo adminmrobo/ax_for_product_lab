@@ -35,7 +35,9 @@
     "axlab_ch16",
     "axlab_ch17",
     "axlab_ch18",
-    "axlab_ch19"
+    "axlab_ch19",
+    "axlab_ch20",
+    "axlab_ch21"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -911,7 +913,8 @@
    "en": "할루시네이션과 뉴스 그라운딩 — 지어낸 뉴스는 왜 나오는가 (교안 PDF)",
    "type": "Work",
    "pages": [
-    "axlab_ch09"
+    "axlab_ch09",
+    "axlab_ch21"
    ]
   },
   "lab:method/axlab_ch09-fly": {
@@ -1841,7 +1844,8 @@
    "en": "AI4I 2020 예지 보전 데이터 실습 파일 100행 (노션 첨부 ai4i_2024_mini.csv)",
    "type": "Work",
    "pages": [
-    "axlab_ch19"
+    "axlab_ch19",
+    "axlab_ch20"
    ]
   },
   "lab:method/axlab_ch19-fly": {
@@ -1858,6 +1862,198 @@
    "type": "Method",
    "pages": [
     "axlab_ch19"
+   ]
+  },
+  "lab:topic/axlab-ch20": {
+   "ko": "데이터 분석 프로젝트 설계",
+   "en": "Designing a data analysis project",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:concept/classification-vs-regression-routing": {
+   "ko": "분류와 회귀 라우팅",
+   "en": "classification vs regression routing",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:concept/feature-and-target-roles": {
+   "ko": "변수 역할 정의",
+   "en": "feature and target roles",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:concept/output-contract-and-metrics": {
+   "ko": "출력 형식과 평가 지표",
+   "en": "output contract and metrics",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:term/classification": {
+   "ko": "분류",
+   "en": "classification",
+   "type": "Term",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:term/regression": {
+   "ko": "회귀",
+   "en": "regression",
+   "type": "Term",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:term/mae": {
+   "ko": "MAE",
+   "en": "mae",
+   "type": "Term",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:term/rmse": {
+   "ko": "RMSE",
+   "en": "rmse",
+   "type": "Term",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:term/target-leakage": {
+   "ko": "정답 누수",
+   "en": "target leakage",
+   "type": "Term",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:work/m2": {
+   "ko": "데이터 셋에 어떤 말을 걸까 — 분류와 회귀의 프롬프트를 실제로 써 본다 (교안 PDF, 2회차)",
+   "en": "데이터 셋에 어떤 말을 걸까 — 분류와 회귀의 프롬프트를 실제로 써 본다 (교안 PDF, 2회차)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:work/m1c": {
+   "ko": "코딩 없는 제조업의 AI 데이터 분석 — 비유와 개념 (교안 PDF, 1회차)",
+   "en": "코딩 없는 제조업의 AI 데이터 분석 — 비유와 개념 (교안 PDF, 1회차)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:method/axlab_ch20-fly": {
+   "ko": "분석 계획서 한 장(질문 · 열 · JSON · 채점)부터",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:method/axlab_ch20-robo": {
+   "ko": "파일 통째로 넣고 “분석해 줘”",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch20"
+   ]
+  },
+  "lab:topic/axlab-ch21": {
+   "ko": "중간점검 · 할루시네이션 방지 및 특화 프로젝트 발표",
+   "en": "Checkpoint 2: preventing hallucination and presenting a project",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:concept/why-hallucination-is-designed-in": {
+   "ko": "창작 유인 구조",
+   "en": "why hallucination is designed in",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:concept/grounding-pipeline-with-fail-fast": {
+   "ko": "그라운딩 파이프라인과 Fail-Fast",
+   "en": "grounding pipeline with fail-fast",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:concept/demo-and-peer-review": {
+   "ko": "산출물 시연과 동료 평가",
+   "en": "demo and peer review",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:term/grounding": {
+   "ko": "그라운딩",
+   "en": "grounding",
+   "type": "Term",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:term/fail-fast": {
+   "ko": "Fail-Fast",
+   "en": "fail fast",
+   "type": "Term",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:term/completion-pressure": {
+   "ko": "완성 압력",
+   "en": "completion pressure",
+   "type": "Term",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:term/fallback": {
+   "ko": "폴백",
+   "en": "fallback",
+   "type": "Term",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:work/notion21": {
+   "ko": "21 챕터 : 중간점검 · 주의사항 및 특화 프로젝트 발표 (노션 안내)",
+   "en": "21 챕터 : 중간점검 · 주의사항 및 특화 프로젝트 발표 (노션 안내)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:method/axlab_ch21-fly": {
+   "ko": "RSS · API 정문 + Fail-Fast 3요소 + 3중 폴백",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch21"
+   ]
+  },
+  "lab:method/axlab_ch21-robo": {
+   "ko": "URL 직접 지정 + “지어내지 마” + 재작성 루프",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch21"
    ]
   }
  }
