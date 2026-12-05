@@ -43,7 +43,8 @@
     "axlab_ch24",
     "axlab_ch25",
     "axlab_ch26",
-    "axlab_ch27"
+    "axlab_ch27",
+    "axlab_ch28"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -1843,7 +1844,8 @@
    "en": "오류를 잡는 작업지시서 — 분류 숫자 한 줄을 행동 카드 한 장으로 (교안 PDF, 3·4회차)",
    "type": "Work",
    "pages": [
-    "axlab_ch19"
+    "axlab_ch19",
+    "axlab_ch28"
    ]
   },
   "lab:work/ai4i": {
@@ -2311,7 +2313,8 @@
    "en": "생성AI를 통한 품질 판정 자동화 실습 — 기준이 있을 때와 없을 때 (교안 PDF)",
    "type": "Work",
    "pages": [
-    "axlab_ch24"
+    "axlab_ch24",
+    "axlab_ch28"
    ]
   },
   "lab:work/dl": {
@@ -2504,7 +2507,8 @@
    "en": "AI4I 실습 데이터 100행 (교안 파일 이름 ai4i_2024_mini.csv · 공개 원본 AI4I 2020 Predictive Maintenance Dataset)",
    "type": "Work",
    "pages": [
-    "axlab_ch26"
+    "axlab_ch26",
+    "axlab_ch28"
    ]
   },
   "lab:work/oee": {
@@ -2609,6 +2613,86 @@
    "type": "Method",
    "pages": [
     "axlab_ch27"
+   ]
+  },
+  "lab:topic/axlab-ch28": {
+   "ko": "이상 탐지 · 예지보전",
+   "en": "Anomaly detection and predictive maintenance",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:concept/k-sigma-anomaly-detection": {
+   "ko": "통계적 이상 탐지",
+   "en": "k-sigma anomaly detection",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:concept/remaining-useful-life": {
+   "ko": "잔여 수명 추정",
+   "en": "remaining useful life",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:concept/alerting-and-escalation": {
+   "ko": "알림 체계 설계",
+   "en": "alerting and escalation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:term/anomaly-detection": {
+   "ko": "이상 탐지",
+   "en": "anomaly detection",
+   "type": "Term",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:term/baseline-period": {
+   "ko": "기준 구간",
+   "en": "baseline period",
+   "type": "Term",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:term/predictive-maintenance": {
+   "ko": "예지보전",
+   "en": "predictive maintenance",
+   "type": "Term",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:term/alert-fatigue": {
+   "ko": "알림 피로",
+   "en": "alert fatigue",
+   "type": "Term",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:method/axlab_ch28-fly": {
+   "ko": "마모 0.40 또는 토크 3σ(정상 기준) 밖",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch28"
+   ]
+  },
+  "lab:method/axlab_ch28-robo": {
+   "ko": "마모 점수 0.40 하나",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch28"
    ]
   }
  }
