@@ -44,7 +44,9 @@
     "axlab_ch25",
     "axlab_ch26",
     "axlab_ch27",
-    "axlab_ch28"
+    "axlab_ch28",
+    "axlab_ch29",
+    "axlab_ch30"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -1636,7 +1638,8 @@
    "en": "drift",
    "type": "Term",
    "pages": [
-    "axlab_ch17"
+    "axlab_ch17",
+    "axlab_ch30"
    ]
   },
   "lab:term/causal-chain": {
@@ -2193,7 +2196,8 @@
    "en": "confidence",
    "type": "Term",
    "pages": [
-    "axlab_ch23"
+    "axlab_ch23",
+    "axlab_ch29"
    ]
   },
   "lab:term/rationale": {
@@ -2410,6 +2414,14 @@
    "ko": "보류 기준",
    "en": "abstain threshold",
    "type": "Term",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:work/kk": {
+   "ko": "댓글 분류 상담봇 — 꿀잠 사례, v1 · v2 프롬프트 (강좌 노션 실습 페이지)",
+   "en": "댓글 분류 상담봇 — 꿀잠 사례, v1 · v2 프롬프트 (강좌 노션 실습 페이지)",
+   "type": "Work",
    "pages": [
     "axlab_ch25"
    ]
@@ -2693,6 +2705,159 @@
    "type": "Method",
    "pages": [
     "axlab_ch28"
+   ]
+  },
+  "lab:topic/axlab-ch29": {
+   "ko": "이미지 기반 외관검사 ①",
+   "en": "Image-based visual inspection 1: photos as numbers, classes and confidence",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:concept/image-preprocessing": {
+   "ko": "이미지 입력 전처리",
+   "en": "image preprocessing",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:concept/class-design": {
+   "ko": "클래스 설계",
+   "en": "class design",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:concept/prediction-to-action": {
+   "ko": "이미지 판정과 행동 연결",
+   "en": "prediction to action",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:term/normalization": {
+   "ko": "정규화",
+   "en": "normalization",
+   "type": "Term",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:term/teachable-machine": {
+   "ko": "Teachable Machine",
+   "en": "teachable machine",
+   "type": "Term",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:term/unjudgeable-class": {
+   "ko": "판정 불가 클래스",
+   "en": "unjudgeable class",
+   "type": "Term",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:work/vi": {
+   "ko": "이미지 불량품 탐지 — Teachable Machine 실습, hbeam_crack_224_5class 사진 묶음, Keras 예제 코드 (강좌 노션 실습 페이지)",
+   "en": "이미지 불량품 탐지 — Teachable Machine 실습, hbeam_crack_224_5class 사진 묶음, Keras 예제 코드 (강좌 노션 실습 페이지)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch29",
+    "axlab_ch30"
+   ]
+  },
+  "lab:method/axlab_ch29-fly": {
+   "ko": "다섯 클래스(판정 불가 포함)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:method/axlab_ch29-robo": {
+   "ko": "네 클래스(판정 불가 없음)",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch29"
+   ]
+  },
+  "lab:topic/axlab-ch30": {
+   "ko": "이미지 기반 외관검사 ②",
+   "en": "Image-based visual inspection 2: augmentation, 5-class confusion matrix and deployment",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:concept/data-augmentation": {
+   "ko": "데이터 보강",
+   "en": "data augmentation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:concept/multi-class-confusion-matrix": {
+   "ko": "다중 클래스 혼동행렬",
+   "en": "multi-class confusion matrix",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:concept/deployment-and-monitoring": {
+   "ko": "현장 배치와 감시",
+   "en": "deployment and monitoring",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:term/augmentation": {
+   "ko": "데이터 보강",
+   "en": "augmentation",
+   "type": "Term",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:term/multiclass-confusion": {
+   "ko": "다중 클래스 혼동행렬",
+   "en": "multiclass confusion",
+   "type": "Term",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:term/retraining": {
+   "ko": "재학습",
+   "en": "retraining",
+   "type": "Term",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:method/axlab_ch30-fly": {
+   "ko": "적은 클래스를 보강해 다시 학습한 모델",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch30"
+   ]
+  },
+  "lab:method/axlab_ch30-robo": {
+   "ko": "보강 없이 바로 올린 모델",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch30"
    ]
   }
  }
