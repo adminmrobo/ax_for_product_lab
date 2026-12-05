@@ -32,7 +32,10 @@
     "axlab_ch13",
     "axlab_ch14",
     "axlab_ch15",
-    "axlab_ch16"
+    "axlab_ch16",
+    "axlab_ch17",
+    "axlab_ch18",
+    "axlab_ch19"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -1559,6 +1562,302 @@
    "type": "Method",
    "pages": [
     "axlab_ch16"
+   ]
+  },
+  "lab:topic/axlab-ch17": {
+   "ko": "AI 현장 보고서 자동화 ①",
+   "en": "Automating shop-floor reports (1): data shapes and baselines",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:concept/observed-vs-generated-data": {
+   "ko": "관찰 데이터와 생성 데이터",
+   "en": "observed vs generated data",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:concept/normal-baseline": {
+   "ko": "정상 기준선",
+   "en": "normal baseline",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:concept/three-anomaly-types-and-causal-chain": {
+   "ko": "비정상 3유형과 인과 사슬",
+   "en": "three anomaly types and causal chain",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:term/observed-data": {
+   "ko": "관찰 데이터",
+   "en": "observed data",
+   "type": "Term",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:term/generated-data": {
+   "ko": "생성 데이터",
+   "en": "generated data",
+   "type": "Term",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:term/normal-baseline": {
+   "ko": "정상 기준선",
+   "en": "normal baseline",
+   "type": "Term",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:term/drift": {
+   "ko": "드리프트",
+   "en": "drift",
+   "type": "Term",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:term/causal-chain": {
+   "ko": "인과 사슬",
+   "en": "causal chain",
+   "type": "Term",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:work/m1": {
+   "ko": "M1 개관 · 울산 제조 데이터 이야기 — 제조 데이터 리터러시 개관 (교안 PDF)",
+   "en": "M1 개관 · 울산 제조 데이터 이야기 — 제조 데이터 리터러시 개관 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:method/axlab_ch17-fly": {
+   "ko": "데이터 + 기준선 + 3유형 + 시간 순서",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:method/axlab_ch17-robo": {
+   "ko": "데이터만 통째로 넣고 “써 줘”",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch17"
+   ]
+  },
+  "lab:topic/axlab-ch18": {
+   "ko": "AI 현장 보고서 자동화 ②",
+   "en": "Automating shop-floor reports (2): judgment rules and review",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:concept/gaps-in-a-judgment-spec": {
+   "ko": "판정 기준서의 빈틈",
+   "en": "gaps in a judgment spec",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:concept/boundary-and-rounding-rules": {
+   "ko": "경계값 규칙",
+   "en": "boundary and rounding rules",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:concept/three-stage-judgment-with-hold": {
+   "ko": "3단계 판정과 보류",
+   "en": "three-stage judgment with hold",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:term/judgment-spec": {
+   "ko": "판정 기준서",
+   "en": "judgment spec",
+   "type": "Term",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:term/hold": {
+   "ko": "보류",
+   "en": "hold",
+   "type": "Term",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:term/boundary-value": {
+   "ko": "경계값",
+   "en": "boundary value",
+   "type": "Term",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:term/ultrasonic-testing": {
+   "ko": "UT",
+   "en": "ultrasonic testing",
+   "type": "Term",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:work/qa": {
+   "ko": "생성AI를 통한 품질 판정 자동화 실습 — 기준이 있을 때와 없을 때 (교안 PDF)",
+   "en": "생성AI를 통한 품질 판정 자동화 실습 — 기준이 있을 때와 없을 때 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:work/spec": {
+   "ko": "[M1 판정 기준서] 제품 OK / NG / 보류 판정 규칙 v1 · v2 (교안 MD)",
+   "en": "[M1 판정 기준서] 제품 OK / NG / 보류 판정 규칙 v1 · v2 (교안 MD)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:method/axlab_ch18-fly": {
+   "ko": "기준서를 v2(3단계 · 보류)로 고쳐 쓰기",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:method/axlab_ch18-robo": {
+   "ko": "v1 기준서 그대로, 더 비싼 AI 모델로",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch18"
+   ]
+  },
+  "lab:topic/axlab-ch19": {
+   "ko": "작업지시서·SOP 자동 생성",
+   "en": "Generating work orders and SOPs: from a score to an action card",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:concept/score-based-branching": {
+   "ko": "점수 분기",
+   "en": "score-based branching",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:concept/type-mixed-and-conservative-branching": {
+   "ko": "유형 · 혼합 · 보수 분기",
+   "en": "type, mixed and conservative branching",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:concept/one-page-work-order-app": {
+   "ko": "한 페이지 작업지시서 앱",
+   "en": "one-page work order app",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:term/score-branch": {
+   "ko": "점수 분기",
+   "en": "score branch",
+   "type": "Term",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:term/type-branch": {
+   "ko": "유형 분기",
+   "en": "type branch",
+   "type": "Term",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:term/conservative-branch": {
+   "ko": "보수형 분기",
+   "en": "conservative branch",
+   "type": "Term",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:term/work-order-card": {
+   "ko": "작업지시서 카드",
+   "en": "work order card",
+   "type": "Term",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:term/ai4i-2020": {
+   "ko": "AI4I 2020",
+   "en": "ai4i 2020",
+   "type": "Term",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:work/wo": {
+   "ko": "오류를 잡는 작업지시서 — 분류 숫자 한 줄을 행동 카드 한 장으로 (교안 PDF, 3·4회차)",
+   "en": "오류를 잡는 작업지시서 — 분류 숫자 한 줄을 행동 카드 한 장으로 (교안 PDF, 3·4회차)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:work/ai4i": {
+   "ko": "AI4I 2020 예지 보전 데이터 실습 파일 100행 (노션 첨부 ai4i_2024_mini.csv)",
+   "en": "AI4I 2020 예지 보전 데이터 실습 파일 100행 (노션 첨부 ai4i_2024_mini.csv)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:method/axlab_ch19-fly": {
+   "ko": "다섯 항목 행동 카드",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch19"
+   ]
+  },
+  "lab:method/axlab_ch19-robo": {
+   "ko": "점수 숫자만 메시지로",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch19"
    ]
   }
  }
