@@ -175,7 +175,8 @@ def fx_html(items):
     h = []
     for it in items or []:
         if 'linesim' in it: h.append('<div class="linesim" data-cfg="%s"></div>' % E(json.dumps(it['linesim'], ensure_ascii=False)))
-        if 'aidemo' in it: h.append('<div class="aidemo" data-cfg="%s"></div>' % E(json.dumps(it['aidemo'], ensure_ascii=False)))
+        for w in ('aidemo', 'fxflow', 'fxtrend', 'fxoee', 'fxtrain', 'fxsort', 'fxpareto'):
+            if w in it: h.append('<div class="%s fxw" data-cfg="%s"></div>' % (w, E(json.dumps(it[w], ensure_ascii=False))))
         if 'html' in it: h.append(it['html'])
         if it.get('caption'): h.append('<p class="fxcap">%s</p>' % it['caption'])
     return ''.join(h)
