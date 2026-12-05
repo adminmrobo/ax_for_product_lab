@@ -47,7 +47,8 @@
     "axlab_ch28",
     "axlab_ch29",
     "axlab_ch30",
-    "axlab_ch31"
+    "axlab_ch31",
+    "axlab_ch32"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -2949,6 +2950,102 @@
    "type": "Method",
    "pages": [
     "axlab_ch31"
+   ]
+  },
+  "lab:topic/axlab-ch32": {
+   "ko": "종합 프로젝트",
+   "en": "Capstone: from a bottleneck task to a deployed shop-floor tool",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:concept/project-selection": {
+   "ko": "과제 선정",
+   "en": "project selection",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:concept/deployment-options": {
+   "ko": "모델 배포 방식",
+   "en": "deployment options",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:concept/surrogate-tree-and-fidelity": {
+   "ko": "대리 모델과 충실도",
+   "en": "surrogate tree and fidelity",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:term/deployment": {
+   "ko": "배포 방식",
+   "en": "deployment",
+   "type": "Term",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:term/api": {
+   "ko": "API",
+   "en": "api",
+   "type": "Term",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:term/surrogate-model": {
+   "ko": "대리 모델",
+   "en": "surrogate model",
+   "type": "Term",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:term/fidelity": {
+   "ko": "충실도",
+   "en": "fidelity",
+   "type": "Term",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:work/dp": {
+   "ko": "AI 모델을 현장에서 쓰는 법 — 배포 방식 4가지 · 대리모델 · 충실도 (교안 PDF, 60분)",
+   "en": "AI 모델을 현장에서 쓰는 법 — 배포 방식 4가지 · 대리모델 · 충실도 (교안 PDF, 60분)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:work/fp": {
+   "ko": "종합 프로젝트 — 하위 과제 4개 · 판정기 앱 유의사항 (강좌 노션 실습 페이지)",
+   "en": "종합 프로젝트 — 하위 과제 4개 · 판정기 앱 유의사항 (강좌 노션 실습 페이지)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:method/axlab_ch32-fly": {
+   "ko": "A안 — 충실도 0.96 규칙을 앱에 심기",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch32"
+   ]
+  },
+  "lab:method/axlab_ch32-robo": {
+   "ko": "B안 — SVM을 서버에 두고 API로",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch32"
    ]
   }
  }
