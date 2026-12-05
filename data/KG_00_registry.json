@@ -39,7 +39,9 @@
     "axlab_ch20",
     "axlab_ch21",
     "axlab_ch22",
-    "axlab_ch23"
+    "axlab_ch23",
+    "axlab_ch24",
+    "axlab_ch25"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -2219,6 +2221,214 @@
    "type": "Method",
    "pages": [
     "axlab_ch23"
+   ]
+  },
+  "lab:topic/axlab-ch24": {
+   "ko": "분류기 만들기",
+   "en": "Building a classifier: split, train, evaluate and the accuracy trap",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:concept/train-test-split-and-stratification": {
+   "ko": "데이터 분할과 층화",
+   "en": "train/test split and stratification",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:concept/confusion-matrix-and-metrics": {
+   "ko": "혼동행렬과 평가 지표",
+   "en": "confusion matrix and metrics",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:concept/recall-precision-trade-off": {
+   "ko": "임계값과 비용",
+   "en": "recall-precision trade-off",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:term/confusion-matrix": {
+   "ko": "혼동행렬",
+   "en": "confusion matrix",
+   "type": "Term",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:term/recall": {
+   "ko": "재현율",
+   "en": "recall",
+   "type": "Term",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:term/precision": {
+   "ko": "정밀도",
+   "en": "precision",
+   "type": "Term",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:term/stratified-split": {
+   "ko": "층화 분할",
+   "en": "stratified split",
+   "type": "Term",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:term/cross-validation": {
+   "ko": "교차검증",
+   "en": "cross validation",
+   "type": "Term",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:term/hybrid": {
+   "ko": "하이브리드",
+   "en": "hybrid",
+   "type": "Term",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:work/q8": {
+   "ko": "생성AI를 통한 품질 판정 자동화 실습 — 기준이 있을 때와 없을 때 (교안 PDF)",
+   "en": "생성AI를 통한 품질 판정 자동화 실습 — 기준이 있을 때와 없을 때 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:work/dl": {
+   "ko": "정확도 94.7%인데 불량은 한 개도 못 잡았다 — 숫자에 속지 않는 법 (데이터 리터러시 자료 PDF)",
+   "en": "정확도 94.7%인데 불량은 한 개도 못 잡았다 — 숫자에 속지 않는 법 (데이터 리터러시 자료 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:work/hb": {
+   "ko": "H빔 압연 실습 데이터 1,500행 (CSV)",
+   "en": "H빔 압연 실습 데이터 1,500행 (CSV)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:method/axlab_ch24-fly": {
+   "ko": "규칙: 초음파 ≥ 26dB 또는 휨 ≥ 5mm",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:method/axlab_ch24-robo": {
+   "ko": "“전부 정상” 모델 (정확도 95%)",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch24"
+   ]
+  },
+  "lab:topic/axlab-ch25": {
+   "ko": "분류 모델 응용 (댓글 분석)",
+   "en": "Applying classification to customer comments",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:concept/labeling-guideline": {
+   "ko": "텍스트 라벨링 기준",
+   "en": "labeling guideline",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:concept/class-imbalance": {
+   "ko": "라벨 불균형과 층화",
+   "en": "class imbalance",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:concept/multi-class-probabilities-and-routing": {
+   "ko": "다중 분류 확률과 업무 연결",
+   "en": "multi-class probabilities and routing",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:term/labeling-guide": {
+   "ko": "라벨 기준서",
+   "en": "labeling guide",
+   "type": "Term",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:term/voc": {
+   "ko": "VOC",
+   "en": "voc",
+   "type": "Term",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:term/class-imbalance": {
+   "ko": "라벨 불균형",
+   "en": "class imbalance",
+   "type": "Term",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:term/abstain-threshold": {
+   "ko": "보류 기준",
+   "en": "abstain threshold",
+   "type": "Term",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:work/cm": {
+   "ko": "게스트하우스 댓글 400건 · 라벨 A~E (실습 CSV — 연번 · 작성자 · 기록시간 · 코멘트 내용 · 라벨링)",
+   "en": "게스트하우스 댓글 400건 · 라벨 A~E (실습 CSV — 연번 · 작성자 · 기록시간 · 코멘트 내용 · 라벨링)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:method/axlab_ch25-fly": {
+   "ko": "가장 큰 값 + 보류 기준 60",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch25"
+   ]
+  },
+  "lab:method/axlab_ch25-robo": {
+   "ko": "가장 큰 값만 보고 전부 자동 처리",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch25"
    ]
   }
  }
