@@ -48,7 +48,9 @@
     "axlab_ch29",
     "axlab_ch30",
     "axlab_ch31",
-    "axlab_ch32"
+    "axlab_ch32",
+    "axlab_ch33",
+    "axlab_ch34"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -2321,7 +2323,9 @@
    "type": "Work",
    "pages": [
     "axlab_ch24",
-    "axlab_ch28"
+    "axlab_ch28",
+    "axlab_ch33",
+    "axlab_ch34"
    ]
   },
   "lab:work/dl": {
@@ -2612,7 +2616,8 @@
    "en": "[실습 시나리오 개정판] 기준이 없으면 AI도 틀린다 — 규칙 기반 판정에서 학습 기반 판정까지 (교안 문서)",
    "type": "Work",
    "pages": [
-    "axlab_ch27"
+    "axlab_ch27",
+    "axlab_ch33"
    ]
   },
   "lab:method/axlab_ch27-fly": {
@@ -3046,6 +3051,182 @@
    "type": "Method",
    "pages": [
     "axlab_ch32"
+   ]
+  },
+  "lab:topic/axlab-ch33": {
+   "ko": "교안 · 출강 커리큘럼 제작",
+   "en": "Designing your own 7/14/21-hour curriculum and teaching kit",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:concept/curriculum-design": {
+   "ko": "커리큘럼 설계",
+   "en": "curriculum design",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:concept/outline-generation-and-persona-evaluation": {
+   "ko": "개요안 비교 평가",
+   "en": "outline generation and persona evaluation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:concept/teaching-kit-packaging": {
+   "ko": "교육 자료 꾸러미",
+   "en": "teaching kit packaging",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:term/curriculum": {
+   "ko": "커리큘럼",
+   "en": "curriculum",
+   "type": "Term",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:term/evaluator-persona": {
+   "ko": "평가자 페르소나",
+   "en": "evaluator persona",
+   "type": "Term",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:term/harness-brief": {
+   "ko": "하네스 브리프",
+   "en": "harness brief",
+   "type": "Term",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:term/teaching-kit": {
+   "ko": "실습 꾸러미",
+   "en": "teaching kit",
+   "type": "Term",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:work/ml": {
+   "ko": "나만의 강의(안) — 제로샷 개요안 · 평가자 페르소나 · 하네스 브리프 (강좌 노션 실습 페이지)",
+   "en": "나만의 강의(안) — 제로샷 개요안 · 평가자 페르소나 · 하네스 브리프 (강좌 노션 실습 페이지)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:method/axlab_ch33-fly": {
+   "ko": "개요안 4개 → 평가자 셋이 기준표로 채점 → 최선안",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:method/axlab_ch33-robo": {
+   "ko": "AI의 첫 개요안 그대로",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch33"
+   ]
+  },
+  "lab:topic/axlab-ch34": {
+   "ko": "Demo Day 시연 · 수료",
+   "en": "Demo Day: a 10-minute mock lecture, peer feedback and your teaching portfolio",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:concept/mock-lecture-timeline": {
+   "ko": "모의강의 구성",
+   "en": "mock lecture timeline",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:concept/structured-peer-feedback": {
+   "ko": "구조화된 피드백",
+   "en": "structured peer feedback",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:concept/teaching-portfolio": {
+   "ko": "강의 포트폴리오",
+   "en": "teaching portfolio",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:term/demo-day": {
+   "ko": "Demo Day",
+   "en": "demo day",
+   "type": "Term",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:term/structured-feedback": {
+   "ko": "구조화된 피드백",
+   "en": "structured feedback",
+   "type": "Term",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:term/teaching-portfolio": {
+   "ko": "강의 포트폴리오",
+   "en": "teaching portfolio",
+   "type": "Term",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:term/action-plan": {
+   "ko": "Action Plan",
+   "en": "action plan",
+   "type": "Term",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:work/dd": {
+   "ko": "Demo Day 시연 · 수료 — 모의강의 시연, 피드백, 강의 포트폴리오 마무리 (강좌 노션 안내)",
+   "en": "Demo Day 시연 · 수료 — 모의강의 시연, 피드백, 강의 포트폴리오 마무리 (강좌 노션 안내)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:method/axlab_ch34-fly": {
+   "ko": "도입 1분 · 시연 4분 · 실습 지시 1.5분",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch34"
+   ]
+  },
+  "lab:method/axlab_ch34-robo": {
+   "ko": "슬라이드 40장 설명",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch34"
    ]
   }
  }
