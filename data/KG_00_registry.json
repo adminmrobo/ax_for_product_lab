@@ -37,7 +37,9 @@
     "axlab_ch18",
     "axlab_ch19",
     "axlab_ch20",
-    "axlab_ch21"
+    "axlab_ch21",
+    "axlab_ch22",
+    "axlab_ch23"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -1845,7 +1847,8 @@
    "type": "Work",
    "pages": [
     "axlab_ch19",
-    "axlab_ch20"
+    "axlab_ch20",
+    "axlab_ch22"
    ]
   },
   "lab:method/axlab_ch19-fly": {
@@ -1941,7 +1944,8 @@
    "en": "데이터 셋에 어떤 말을 걸까 — 분류와 회귀의 프롬프트를 실제로 써 본다 (교안 PDF, 2회차)",
    "type": "Work",
    "pages": [
-    "axlab_ch20"
+    "axlab_ch20",
+    "axlab_ch23"
    ]
   },
   "lab:work/m1c": {
@@ -1949,7 +1953,8 @@
    "en": "코딩 없는 제조업의 AI 데이터 분석 — 비유와 개념 (교안 PDF, 1회차)",
    "type": "Work",
    "pages": [
-    "axlab_ch20"
+    "axlab_ch20",
+    "axlab_ch22"
    ]
   },
   "lab:method/axlab_ch20-fly": {
@@ -2054,6 +2059,166 @@
    "type": "Method",
    "pages": [
     "axlab_ch21"
+   ]
+  },
+  "lab:topic/axlab-ch22": {
+   "ko": "데이터 분석 M1 : 리뷰",
+   "en": "Data analysis M1 review: decision boundaries and residuals",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:concept/decision-boundary": {
+   "ko": "결정 경계",
+   "en": "decision boundary",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:concept/two-feature-boundary-and-error-costs": {
+   "ko": "다변수 결정 경계와 오류 비용",
+   "en": "two-feature boundary and error costs",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:concept/linear-regression-and-residuals": {
+   "ko": "선형 회귀와 잔차",
+   "en": "linear regression and residuals",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:term/decision-boundary": {
+   "ko": "결정 경계",
+   "en": "decision boundary",
+   "type": "Term",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:term/false-positive": {
+   "ko": "거짓 양성",
+   "en": "false positive",
+   "type": "Term",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:term/false-negative": {
+   "ko": "거짓 음성",
+   "en": "false negative",
+   "type": "Term",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:term/residual": {
+   "ko": "잔차",
+   "en": "residual",
+   "type": "Term",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:method/axlab_ch22-fly": {
+   "ko": "토크 45Nm 또는 공구 220분 (두 변수)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:method/axlab_ch22-robo": {
+   "ko": "토크 45Nm 하나만",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch22"
+   ]
+  },
+  "lab:topic/axlab-ch23": {
+   "ko": "데이터 분석 M1 · M2",
+   "en": "Data analysis M1 and M2: prompting an AI to classify and estimate",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:concept/classification-prompt-card": {
+   "ko": "분류 프롬프트 카드",
+   "en": "classification prompt card",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:concept/reading-prediction-with-confidence": {
+   "ko": "신뢰도 기반 해석",
+   "en": "reading prediction with confidence",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:concept/regression-prompt-and-self-check": {
+   "ko": "회귀 프롬프트와 점검",
+   "en": "regression prompt and self-check",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:term/prompt-card": {
+   "ko": "프롬프트 카드",
+   "en": "prompt card",
+   "type": "Term",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:term/confidence": {
+   "ko": "confidence",
+   "en": "confidence",
+   "type": "Term",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:term/rationale": {
+   "ko": "rationale",
+   "en": "rationale",
+   "type": "Term",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:term/json": {
+   "ko": "JSON",
+   "en": "json",
+   "type": "Term",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:method/axlab_ch23-fly": {
+   "ko": "카드 세 장(역할 · JSON · 예시 2개)",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch23"
+   ]
+  },
+  "lab:method/axlab_ch23-robo": {
+   "ko": "“이 설비 고장 날 것 같아?” 자유 질문",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch23"
    ]
   }
  }
