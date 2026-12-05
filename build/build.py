@@ -288,13 +288,14 @@ def time_badge(P, rmin):
             '<small>수업 시간은 추정값입니다 — 과정 단계 시간(도입 40 · 특화 60 · 실습 60시간)을 단계의 수업 수로 나누고, 이론 챕터는 강의 60%%, 실습 챕터는 실습 70%%로 나눴습니다.</small></p>') % (rmin, fmt_h(per), fmt_h(lec), fmt_h(prac))
 
 def ceo_box(P, rel='../'):
-    k = P['kpis'][:2]
+    ks = P['kpis']; pref = [x for x in ks if re.search(r'→|vs|%|×', x[0])]
+    k = (pref + [x for x in ks if x not in pref])[:2]
     return ('<div class="ceo"><p class="ceo-h">대표님께 — 투자 판단 메모</p><ul><li><b>효과를 재는 숫자</b> %s</li><li><b>현장에서 먼저 할 일</b> %s</li><li><b>망설여질 때</b> 파일럿 한 건으로 전후 숫자를 재고, <a href="%sindex.html#ceo">투자 회수 계산기</a>에 넣어 보세요.</li></ul></div>') % (
         ' · '.join('%s(%s)' % (a, b) for a, b in k), P['first3'][2], rel)
 
 def guide_html(P):
     per, lec, prac = class_time(P); tot = int(round(per * 60)); st = P['steps']; n = len(st)
-    intro, duel, wrap = round(tot * .1), round(tot * .1), round(tot * .1); body = tot - intro - duel - wrap; each = body // max(1, n)
+    duel, wrap = round(tot * .1), round(tot * .1); each = (tot - duel - wrap - round(tot * .1)) // max(1, n); body = each * n; intro = tot - duel - wrap - body
     rows = []
     for i, s in enumerate(st):
         fx = s.get('fx') or []
@@ -333,6 +334,7 @@ CEO_SEC = '''<section class="level" id="ceo"><div class="wrap"><h2>대표님용 
 <div class="tbl"><table><thead><tr><th>조사</th><th>보고된 성과</th><th>읽을 때 주의</th></tr></thead><tbody>
 <tr><td>경상남도 · 경남테크노파크, 2022~2023년 스마트공장 도입 439개사 전후 비교 (<a href="https://www.hankyung.com/article/2026061600291" target="_blank" rel="noopener">한국경제 2026.6.16</a>)</td><td>품질 44.3%↑ · 생산성 22.8%↑ · 원가 32.5%↓ · 납기 17.0% 개선</td><td>지표 정의와 비교 집단이 기사에 없음</td></tr>
 <tr><td>중소벤처기업부 · 스마트공장추진단, 도입 기업 5,003개사 조사 (<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148858991" target="_blank" rel="noopener">정책브리핑 2019.3.8</a>)</td><td>생산성 30%↑ · 불량률 43.5%↓ · 원가 15.9%↓ · 납기 15.5% 단축</td><td>같은 글에 20개사 중 6개사만 효과를 봤다는 다른 조사도 소개됨</td></tr>
+<tr><td>같은 기사의 개별 기업 사례 — 대성종합열처리 (<a href="https://www.hankyung.com/article/2026061600291" target="_blank" rel="noopener">한국경제 2026.6.16</a>)</td><td>생산량 75%↑ · 불량률 50%↓ · 납기 대응력 27% 개선</td><td>한 회사의 발표 수치 · 기준 기간 미공개</td></tr>
 <tr><td>McKinsey, 「Maintenance meets AI」 (<a href="https://www.mckinsey.com/capabilities/operations/our-insights/maintenance-meets-ai-a-proven-approach-for-asset-heavy-industries" target="_blank" rel="noopener">2026.9.23</a>)</td><td>한 포장재 제조사, AI 작업 배정으로 정비 기술자 생산성 85%↑</td><td>고객사 한 곳의 사례 · 측정 방법 미공개</td></tr>
 </tbody></table></div>
 <p class="interp-card"><b>이 숫자들을 읽는 법 —</b> 평균 성과는 “잘 된 회사”가 끌어올린 값일 수 있습니다. 우리 회사는 5장의 처방대로 목표 숫자 하나를 정하고, 12장처럼 병목 한 곳에서 4~8주 파일럿을 한 뒤 위 계산기에 실제 값을 넣어 판단하세요.</p>
