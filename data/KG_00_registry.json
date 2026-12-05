@@ -29,7 +29,10 @@
     "axlab_ch10",
     "axlab_ch11",
     "axlab_ch12",
-    "axlab_ch13"
+    "axlab_ch13",
+    "axlab_ch14",
+    "axlab_ch15",
+    "axlab_ch16"
    ]
   },
   "lab:concept/course-structure-160-hours": {
@@ -1265,7 +1268,8 @@
    "en": "봇·RPA·에이전트 소개와 텔레그램 챗봇 만들기 0~7강 (교안 PDF)",
    "type": "Work",
    "pages": [
-    "axlab_ch13"
+    "axlab_ch13",
+    "axlab_ch14"
    ]
   },
   "lab:method/axlab_ch13-fly": {
@@ -1282,6 +1286,279 @@
    "type": "Method",
    "pages": [
     "axlab_ch13"
+   ]
+  },
+  "lab:topic/axlab-ch14": {
+   "ko": "텔레그램 봇 만들기 ②",
+   "en": "Building a Telegram bot (2): sensitivity, safety and alerts",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:concept/sampling-temperature": {
+   "ko": "샘플링 온도",
+   "en": "sampling temperature",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:concept/risk-keyword-classifier": {
+   "ko": "위험 신호 분류기",
+   "en": "risk keyword classifier",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:concept/parameterized-persona": {
+   "ko": "변수화된 페르소나",
+   "en": "parameterized persona",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:term/temperature": {
+   "ko": "온도",
+   "en": "temperature",
+   "type": "Term",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:term/softmax": {
+   "ko": "소프트맥스",
+   "en": "softmax",
+   "type": "Term",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:term/risk-classifier": {
+   "ko": "위험 신호 분류기",
+   "en": "risk classifier",
+   "type": "Term",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:term/bot-sensitivity": {
+   "ko": "민감도",
+   "en": "bot sensitivity",
+   "type": "Term",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:method/axlab_ch14-fly": {
+   "ko": "키워드 분류기를 모델 앞에 + 정해진 안내",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:method/axlab_ch14-robo": {
+   "ko": "프롬프트에 “위험하면 119 안내” 강조",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch14"
+   ]
+  },
+  "lab:topic/axlab-ch15": {
+   "ko": "n8n 업무 자동화 ①",
+   "en": "No-code automation with n8n (1): from prompt to workflow",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:concept/automation-vocabulary": {
+   "ko": "AI 자동화 용어 지도",
+   "en": "automation vocabulary",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:concept/news-rss-query": {
+   "ko": "RSS 검색 주소",
+   "en": "news RSS query",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:concept/n8n-workflow": {
+   "ko": "워크플로",
+   "en": "n8n workflow",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:concept/retrieval-augmented-generation": {
+   "ko": "검색 증강 생성",
+   "en": "retrieval-augmented generation",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:term/n8n": {
+   "ko": "n8n",
+   "en": "n8n",
+   "type": "Term",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:term/rag": {
+   "ko": "RAG",
+   "en": "rag",
+   "type": "Term",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:term/rss": {
+   "ko": "RSS",
+   "en": "rss",
+   "type": "Term",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:term/five-elements": {
+   "ko": "역맥작형제",
+   "en": "five elements",
+   "type": "Term",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:term/mcp": {
+   "ko": "MCP",
+   "en": "mcp",
+   "type": "Term",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:work/nocode": {
+   "ko": "코딩 없이 AI 자동화 실전 강좌 — 프롬프트에서 하네스까지 (교안 PDF)",
+   "en": "코딩 없이 AI 자동화 실전 강좌 — 프롬프트에서 하네스까지 (교안 PDF)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch15",
+    "axlab_ch16"
+   ]
+  },
+  "lab:method/axlab_ch15-fly": {
+   "ko": "n8n 블록 6개 + 결과만 읽기",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:method/axlab_ch15-robo": {
+   "ko": "매일 직접 검색하고 AI 채팅에 붙여 요약",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch15"
+   ]
+  },
+  "lab:topic/axlab-ch16": {
+   "ko": "n8n 업무 자동화 ②",
+   "en": "No-code automation with n8n (2): agents, guards and operations",
+   "type": "Topic",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:concept/harness-guides-and-sensors": {
+   "ko": "하네스 2×2",
+   "en": "harness guides and sensors",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:concept/loop-stop-conditions": {
+   "ko": "루프 안전장치",
+   "en": "loop stop conditions",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:concept/approval-flow-and-operations": {
+   "ko": "승인 흐름과 운영",
+   "en": "approval flow and operations",
+   "type": "Concept",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:term/harness-2x2": {
+   "ko": "하네스 2×2",
+   "en": "harness 2x2",
+   "type": "Term",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:term/agent-loop": {
+   "ko": "루프",
+   "en": "agent loop",
+   "type": "Term",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:term/self-critique": {
+   "ko": "셀프 크리티크",
+   "en": "self critique",
+   "type": "Term",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:term/self-host": {
+   "ko": "셀프 호스트",
+   "en": "self host",
+   "type": "Term",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:work/notion16": {
+   "ko": "16 챕터 : n8n 업무 자동화 ② (노션 운영 자료)",
+   "en": "16 챕터 : n8n 업무 자동화 ② (노션 운영 자료)",
+   "type": "Work",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:method/axlab_ch16-fly": {
+   "ko": "5회 · $0.30 한도 + 점수 안 오르면 멈춤",
+   "en": "option A (team fruit fly)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch16"
+   ]
+  },
+  "lab:method/axlab_ch16-robo": {
+   "ko": "“만족할 때까지” 멈춤 조건 없음",
+   "en": "option B (team abacus bot)",
+   "type": "Method",
+   "pages": [
+    "axlab_ch16"
    ]
   }
  }
