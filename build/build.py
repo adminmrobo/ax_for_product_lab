@@ -194,7 +194,7 @@ ILL_ALT = json.load(open(os.path.join(ROOT, 'gpt_jobs', 'ill', 'alts.json'), enc
 def ill_html(P, s):
     key = 'ill_%s_%s' % (P['num'], s['id'])
     if not os.path.exists(os.path.join(ROOT, 'assets', 'img', 'ill', key + '.webp')): return ''
-    return '<figure class="ill"><img src="../assets/img/ill/%s.webp" width="1200" height="675" alt="%s" loading="lazy" decoding="async"></figure>' % (key, E(ILL_ALT.get(key, '')))
+    return '<figure class="stepill"><img src="../assets/img/ill/%s.webp" width="1200" height="800" alt="%s" loading="lazy" decoding="async"></figure>' % (key, E(ILL_ALT.get(key, '')))
 
 def step_html(P, i, s):
     h = ['<section class="level" id="%s"><div class="wrap">' % s['id']]

@@ -88,7 +88,7 @@ def job(ch, sid, scene, cast):
     prompt = '\n'.join([
         'Funny, warm story illustration for a lecture page, wide landscape.',
         STYLE + ' Use the first reference image only for the art style and palette.',
-        'Layout: keep all characters and key props inside the central 16:9 band (the top and bottom edges may be cropped). Characters are large and expressive, about half of the image height, with clear comic body language.',
+        'Layout: keep all characters and key props well inside the frame with a small margin on every edge. Characters are large and expressive, about half of the image height, with clear comic body language.',
         'Characters (draw exactly these %d, nobody else): %s' % (len(cast), who),
         'Scene: ' + scene,
         'Background: simple bright white factory-lab, light grey floor grid, uncluttered.',

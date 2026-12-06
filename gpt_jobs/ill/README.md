@@ -15,6 +15,6 @@
 - `make_ill_jobs.py` → `jobs.jsonl`(그림 하나 = 한 줄)과 `alts.json`(그림 설명). 장면을 고치려면 이 파일을 고친 뒤 다시 실행합니다.
 - `refs/` 목차 표지(그림체 참고) + 캐릭터 기준 그림 6장.
 
-## 사이트 반영
-- `python3 gpt_jobs/import_images.py <out 폴더> assets/img/ill` → 1200×675 WebP
+## 사이트 반영 (2026-12-06 68장 반영 완료)
+- 받은 PNG(1536×1024)는 자르지 않고 1200×800 WebP(장당 180 KB 이하)로 줄여 `assets/img/ill/`에 넣습니다. 16:9로 자르면 머리 위가 잘리는 그림이 있어 3:2 그대로 씁니다.
 - `python3 build/build.py` → `assets/img/ill/ill_<챕터>_<단계>.webp`가 있는 단계에만 '상황' 아래에 그림이 들어갑니다. 없는 그림은 자리도 생기지 않습니다.
