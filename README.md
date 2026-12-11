@@ -15,6 +15,7 @@
 | `index.html` | 연구실 지도 — 3D 35챕터 캠퍼스, 강좌 안내, 챕터 지도, 원자료 점검 |
 | `chapters/ch01~ch34_*.html` | 챕터 1~34 해설 페이지 — 모두 강의 자료 기반 (34·35는 한 페이지) |
 | `practice/index.html` | 마지막 장 · 실전 연습장 — 파레토 불량 공장, 하네스 점검실, 문서 자동화 계산기 |
+| `slides/doc_automation.html` | 문서 자동화 실습 슬라이드 48매 (챕터 12 생산일보·점검일지 · 13 품질보고서·시정조치 · 14 작업지시서·SOP, 학생용) — `#ch12` `#ch13` `#ch14`로 바로 가기 |
 | `assets/sf3d.js`, `assets/scenes.js` | three.js 3D 무대와 챕터별 장면 |
 | `assets/vendor/three/` | three.js 0.170 (MIT) 로컬 사본 |
 | `data/KG_00_registry.json` | 지식 색인 등록부 |
@@ -24,6 +25,8 @@
 ```bash
 python3 build/build.py
 ```
+
+실습 슬라이드는 `python3 build/slides_doc.py`(원고: `build/slides_doc_content.py`, `build/slides_doc_ch.py`)로 다시 만듭니다.
 
 `build/pages/plan.py`(35챕터 계획)와 `build/pages/chNN.py`(챕터 원고)를 읽어 모든 페이지를 단일 HTML로 만들고, 금지어 검사를 합니다. 새 챕터를 열려면 `build/pages/chNN.py`를 추가하면 됩니다.
 

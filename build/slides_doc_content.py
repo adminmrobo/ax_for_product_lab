@@ -73,6 +73,8 @@ def slides(h):
         '<div><b style="color:%s">챕터 14</b> 내일 생산계획 · 숙련자 구술 녹취</div></div>') % (TC['12'], TC['13'], TC['14']),
         id='factory', dash='line')
 
+    import slides_doc_ch as CH
+    CH.ch12(S, add, h, TC); CH.ch13(S, add, h, TC); CH.ch14(S, add, h, TC); CH.closing(S, add, h, TC)
     return S
 
 
@@ -112,3 +114,6 @@ DASH.line=function(s){
 };
 })();
 '''
+
+from slides_doc_ch import DASH_JS as _DJ
+DASH_JS += _DJ

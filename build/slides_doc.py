@@ -107,7 +107,7 @@ ul.chk li::before{content:"✓";position:absolute;left:4px;top:4px;width:22px;he
 .chcov .cn{font-size:120px;font-weight:800;line-height:1;opacity:.95;letter-spacing:-4px}
 .chcov h1{font-size:48px;margin:6px 0 16px;letter-spacing:-1px}
 .chcov .goal{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 20px;font-size:20px;line-height:1.6;max-width:780px}
-.chcov .tag,.chcov .foot{color:#fff}.chcov .tag::before{background:#fff}
+.chcov .tag,.chcov .foot{color:#fff}.chcov .bub p{color:var(--text)}.chcov .tag::before{background:#fff}
 /* 대시보드 */
 .dash{background:#0f1b26;border-radius:16px;padding:16px;color:#dfe8f1}
 .dash svg{display:block;width:100%}
