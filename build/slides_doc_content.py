@@ -3,7 +3,16 @@
 # 모든 숫자는 실습용 가상 공장 「한빛금속」 H빔 라인의 예시값이다.
 TITLE = '문서 자동화 실습 — 생산일보에서 SOP까지 생성형 AI로 만들기'
 DESC = '스마트 제조 · 문서 자동화 실습 슬라이드(챕터 12~14). 생산일보·점검일지, 품질보고서·시정조치, 작업지시서·SOP를 생성형 AI로 직접 만들어 보는 학생용 강의 슬라이드.'
-TC = {'all': '#1e55c8', '12': '#0b7a86', '13': '#9b3fb5', '14': '#a35c00'}
+ART = '''<svg class="cv-art" viewBox="0 0 470 390" aria-hidden="true">
+<circle cx="250" cy="200" r="190" fill="#e7f2f2"/>
+<circle cx="250" cy="200" r="130" fill="none" stroke="#d9822b" stroke-width="2.5" stroke-dasharray="7 7"/>
+<g><animateTransform attributeName="transform" type="rotate" from="0 250 200" to="360 250 200" dur="14s" repeatCount="indefinite"/><circle cx="250" cy="70" r="8" fill="#d9822b"/></g>
+<g transform="translate(205,150)"><rect x="0" y="20" width="90" height="62" rx="4" fill="#fff" stroke="#1f7a80" stroke-width="3"/><path d="M0 20 L22 2 L22 20 L44 2 L44 20 L66 2 L66 20" fill="#fff" stroke="#1f7a80" stroke-width="3" stroke-linejoin="round"/><rect x="72" y="-8" width="12" height="28" fill="#1f7a80"/><rect x="14" y="44" width="18" height="38" fill="#1f7a80"/><rect x="44" y="38" width="30" height="16" rx="2" fill="#f6c27a"/></g>
+<g transform="translate(215,30)"><rect width="70" height="80" rx="5" fill="#fff" stroke="#1f7a80" stroke-width="2.5"/><rect x="12" y="16" width="46" height="5" rx="2" fill="#1f7a80"/><rect x="12" y="30" width="38" height="4" fill="#9cc7c7"/><rect x="12" y="40" width="42" height="4" fill="#9cc7c7"/><rect x="12" y="50" width="30" height="4" fill="#9cc7c7"/><text x="35" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#1f7a80">생산일보</text></g>
+<g transform="translate(345,220)"><rect width="70" height="80" rx="5" fill="#fff" stroke="#1f7a80" stroke-width="2.5"/><rect x="12" y="16" width="46" height="5" rx="2" fill="#1f7a80"/><rect x="12" y="30" width="20" height="26" fill="#9cc7c7"/><rect x="36" y="40" width="20" height="16" fill="#d9822b"/><text x="35" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#1f7a80">품질보고</text></g>
+<g transform="translate(85,220)"><rect width="70" height="80" rx="5" fill="#fff" stroke="#d9822b" stroke-width="2.5"/><rect x="12" y="16" width="46" height="5" rx="2" fill="#d9822b"/><rect x="12" y="30" width="42" height="4" fill="#f0c99c"/><rect x="12" y="40" width="42" height="4" fill="#f0c99c"/><rect x="12" y="50" width="42" height="4" fill="#f0c99c"/><text x="35" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#b8651a">SOP</text></g>
+</svg>'''
+TC = {'all': '#1f7a80', '12': '#1f7a80', '13': '#1f7a80', '14': '#1f7a80'}
 TAG = {'all': '문서 자동화 실습', '12': '챕터 12 · 생산일보·점검일지', '13': '챕터 13 · 품질보고서·시정조치', '14': '챕터 14 · 작업지시서·SOP'}
 
 
@@ -15,13 +24,16 @@ def slides(h):
         d = dict(tag=TAG[ch], tc=TC[ch], title=title, body=body); d.update(kw); S.append(d)
 
     # ── 1 표지 ───────────────────────────────
-    S.append(dict(id='cover', bare=True, cls='cover', dash='line', jump='표지', title='', body=(
-        '<div class="ttl"><div class="kick">SECTION 4 · 자동화 · 챕터 12 · 13 · 14</div>'
-        '<h1>생성형 AI를 활용한<br>제조 현장 문서 자동화 실습</h1>'
+    S.append(dict(id='cover', bare=True, cls='cover', jump='표지', title='', body=(
+        ART +
+        '<div class="ttl"><div class="kick">스마트 제조 · 문서 자동화 실습 (챕터 12 · 13 · 14)</div>'
+        '<h1>생성형 AI로 쓰는<br><em>현장 문서</em>, 사람이 <em class="a">검수</em>한다</h1>'
         '<div class="ov">생산일보 · 점검일지, 품질보고서 · 시정조치, 작업지시서 · SOP를 생성형 AI로 작성하고, '
-        '기준 대조와 사람 검수로 현장에서 쓸 수 있는 문서로 완성하는 방법을 실습합니다.</div>'
+        '기준 대조와 사람 검수로 현장에서 쓸 수 있는 문서로 완성합니다.</div>'
         '<div class="subj">과목명 : 스마트 제조</div></div>'
-        '<svg class="line" id="cvline" viewBox="0 0 1280 210" preserveAspectRatio="none" aria-hidden="true"></svg>')))
+        '<div class="cv-cards"><div><b>12 · 생산일보 · 점검일지</b>교대 메모와 실적을 기준선과 비교해 일일 보고로</div>'
+        '<div><b>13 · 품질보고서 · 시정조치</b>검사 기록과 클레임을 파레토와 8D로</div>'
+        '<div class="hl"><b>14 · 작업지시서 · SOP</b>생산계획과 숙련자 구술을 표준 문서로</div></div>')))
 
     # ── 2 개요 ─────────────────────────────────
     def chcard(n, col, ttl, rows):
@@ -54,7 +66,7 @@ def slides(h):
     # ── 4 실습 공통 흐름 ───────────────────────
     def st(n, t, d, red=False):
         return '<div class="st"%s><span class="num" style="background:%s;margin:0 auto">%d</span><b>%s</b><span>%s</span></div>' % (' style="border-color:#c9302c"' if red else '', '#c9302c' if red else '#1e55c8', n, t, d)
-    add('all', '실습 공통 절차 — 5단계', (
+    add('all', '실습 공통 절차 — 다섯 단계로 문서를 완성한다', (
         '<div class="flow">%s%s%s%s%s</div>'
         '<div class="cols grow" style="margin-top:18px"><div class="card fill"><h3>단계별 책임</h3><table class="kv">'
         '<tr><th>1 · 2</th><td>사람 — 원자료를 가공하지 않고 제공, 기준은 숫자로</td></tr>'

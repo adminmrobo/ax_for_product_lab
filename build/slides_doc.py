@@ -3,7 +3,7 @@
 """문서 자동화 실습 슬라이드(챕터 12~14) — 학생용 배포판
    build/slides_doc_content.py(슬라이드 원고) → slides/doc_automation.html (한 파일, 캐릭터 그림 내장)
    사용: python3 build/slides_doc.py"""
-import os, sys, html, json
+import os, sys, html, json, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from build import sprite_b64, NAMES, BANNED  # noqa: E402
@@ -39,22 +39,54 @@ def dlg(lines):
     return '<div class="dlg"><div class="pth">개념 이해 · 연구실 대화</div>%s</div>' % ''.join(out)
 
 def copybox(title, text, kind='prompt'):
-    return ('<div class="cbox %s"><div class="cbh"><b>%s</b><button type="button" class="cp">복사</button></div><pre>%s</pre></div>'
-            % (kind, E(title), E(text.strip('\n'))))
+    text = text.strip('\n'); rows = []
+    for ln in text.split('\n'):
+        if not ln.strip(): rows.append('<div class="gap"></div>')
+        elif ln.startswith('[') and ln.rstrip().endswith(']') or ln.startswith('['): rows.append('<div class="sec">%s</div>' % E(ln))
+        else: rows.append('<div>%s</div>' % E(ln))
+    return ('<div class="cbox %s"><div class="cbh"><b>%s</b><button type="button" class="cp">복사</button></div><pre hidden>%s</pre><div class="ptxt">%s</div></div>'
+            % (kind, E(title), E(text), ''.join(rows)))
 
 def outbox(title, body):
     return '<div class="obox"><div class="cbh"><b>%s</b><span class="badge">예시 출력</span></div><div class="ob">%s</div></div>' % (E(title), body)
+
+CMAP = {'#9b3fb5': '#1f7a80', '#0b7a86': '#1f7a80', '#1e55c8': '#1f7a80', '#13733a': '#1f7a80', '#a35c00': '#d9822b', '#c9302c': '#c2452d', '#7a3fd6': '#d9822b', '#e8c37a': '#d9822b', '#fff8e6': '#fbf0e2'}
+
+def badge_of(kick, title, s):
+    if s.get('dash') and 'cyc' != s.get('dash'): return '현황 · 대시보드'
+    if '예시 출력' in kick: return 'AI · 출력'
+    if '프롬프트' in kick: return 'AI · 지시'
+    if '자료' in kick: return '실습 · 자료'
+    if '개념' in kick: return '개념 · 해설'
+    if '검수' in title or '검수' in kick: return '사람 · 검수'
+    if '정리' in title: return '정리 · 확인'
+    return '문서 자동화'
+
+def split_title(t, s):
+    sub = ''
+    if '<small>' in t:
+        t, sub = t.split('<small>', 1); sub = sub.replace('</small>', '')
+    if t.startswith('개념: '): k, h = '개념', t[4:]
+    elif ' — ' in t: k, h = t.split(' — ', 1)
+    else: k, h = s.get('tag', ''), t
+    h = re.sub(r'“([^”]+)”', r'<em>“\1”</em>', h)
+    return k, h, sub
 
 def render(slides):
     total = len(slides); secs = []
     for i, s in enumerate(slides, 1):
         sid = s.get('id', 's%d' % i)
         cls = 'sl ' + s.get('cls', '')
-        tag = s.get('tag', '')
-        chrome = '' if s.get('bare') else ('<div class="tag" style="--tc:%s">%s</div><div class="foot"><span>스마트 제조 · 문서 자동화 실습</span><span>%d / %d</span></div>' % (s.get('tc', '#1e55c8'), tag, i, total))
-        h = ('<h2>%s</h2>' % s['title']) if s.get('title') else ''
+        foot = '<div class="foot"><span>스마트 제조 · 문서 자동화 실습</span><span>%d / %d</span></div>' % (i, total)
+        chrome = foot if s.get('cls') == 'chcov' else ('' if s.get('bare') else foot)
+        head = ''
+        if s.get('title'):
+            k, h, sub = split_title(s['title'], s)
+            head = '<div class="head"><div class="kick">%s</div><span class="badge2">%s</span><h2>%s</h2>%s</div>' % (k, badge_of(k, s['title'], s), h, ('<p class="sub">%s</p>' % sub) if sub else '')
+        body = s['body']
+        for a, b in CMAP.items(): body = body.replace(a, b)
         secs.append('<section class="%s" id="%s" data-dash="%s" aria-label="%d번 슬라이드">%s%s<div class="body">%s</div></section>' % (
-            cls, sid, s.get('dash', ''), i, chrome, h, s['body']))
+            cls, sid, s.get('dash', ''), i, chrome, head, body))
     return '\n'.join(secs)
 
 CSS = r'''
@@ -178,6 +210,82 @@ ol.big-ol{margin:0;padding-left:26px}ol.big-ol li{font-size:20px;line-height:1.6
 .dash{flex:none}
 .quiz .qi{margin-bottom:12px}
 
+/* v3: 첨부 PDF 스타일 — 흰 바탕 · 틸 + 앰버 · 세리프 제목 · 옅은 틸 카드 */
+:root{--teal:#1f7a80;--teal-d:#165c61;--teal-s:#e7f2f2;--teal-l:#cfe4e4;--amber:#d9822b;--amber-d:#b8651a;--amber-s:#fbf0e2;--ink:#262b2b;--muted:#6b7676;--rule:#dbe6e6;--panel:#e7f2f2;--panel2:#eef5f5;--text:#262b2b;--info:#1f7a80;--gfp:#1f7a80;--eye:#c2452d;
+ --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif}
+html,body{background:#e9eeee}
+.sl{padding:44px 56px 40px;border-radius:4px}
+.tag{display:none}
+.kick{font-size:15px;font-weight:700;color:var(--teal);margin:0 0 10px;letter-spacing:.2px}
+.badge2{position:absolute;right:56px;top:36px;font-size:13px;font-weight:700;color:var(--teal);background:#f3f9f9;border:1px solid var(--teal-l);border-radius:99px;padding:4px 12px}
+.sl h2{font-family:var(--serif);font-weight:700;font-size:31px;line-height:1.3;letter-spacing:-.5px;border:0;padding:0;margin:0 0 4px;color:var(--ink)}
+.sl h2 em,.cover h1 em,.chcov h1 em{font-style:normal;color:var(--teal)}.sl h2 em.a,.cover h1 em.a{color:var(--amber)}
+.sub{font-size:16px;font-style:italic;color:var(--muted);margin:2px 0 0}
+.head{margin-bottom:16px}
+.foot{left:56px;right:56px;bottom:12px;font-size:12px;color:#9aa6a6}
+.card{background:var(--teal-s);border:0;border-radius:8px}
+.card h3{color:var(--teal-d);font-size:19px}
+.card.hl{background:var(--amber-s);border:1.5px solid var(--amber)}.card.hl h3{color:var(--amber-d)}
+.card.dk{background:var(--teal);color:#fff}.card.dk h3{color:#fff}
+.num{background:var(--teal)!important}
+.pts{background:#f3f9f9;border:1px solid var(--teal-l);border-left:1px solid var(--teal-l);border-radius:8px;padding:12px 18px}
+.pth{color:var(--teal);font-size:14px;text-transform:none;letter-spacing:0}
+.pts li{font-size:18px;margin:4px 0}
+.dlg{background:var(--amber-s);border:0;border-radius:8px}.dlg .pth{color:var(--amber-d)}
+.say .bub{background:#fff;border-color:#efe0cc}.say .bub::before{border-right-color:#efe0cc}
+.say .who{background:var(--teal)!important}
+.cbox,.obox{border:1px solid var(--teal-l);border-radius:8px}
+.cbh{background:var(--teal-s)!important;color:var(--teal-d)}
+.cbox.prompt .cbh{background:var(--teal)!important;color:#fff}.cbox.prompt .cbh .cp{border-color:#fff;color:var(--teal)}
+.cp{border-color:var(--teal);color:var(--teal)}.cp.done{background:var(--amber);border-color:var(--amber)}
+.badge{background:var(--amber)}
+.ptxt{flex:1;padding:10px 14px;font-size:14.5px;line-height:1.5;background:#fbfdfd;overflow:hidden}
+.ptxt div{min-height:1em}.ptxt .gap{height:6px;min-height:0}.ptxt .sec{color:var(--teal-d);font-weight:700;margin-top:2px}
+table.xtab th,.ob th,.tbl th{background:var(--teal)!important;color:#fff;font-weight:700}
+table.xtab td,.ob td{border-color:var(--rule)}
+table.kv th{color:var(--teal-d)}
+.xt{background:#fff;border:1px solid var(--teal-l)!important;border-top:1px solid var(--teal-l)!important}
+.mark{background:var(--amber-s);border-bottom-color:var(--amber)}
+.bad{background:#fbe6df;border-bottom-color:var(--eye)}
+.ok{color:var(--teal)}.ng{color:var(--eye)}
+ul.chk li::before{background:var(--teal)}
+.flow .st{background:var(--teal-s);border:0;border-radius:8px}.flow .st[style*="c9302c"],.flow .st.hl{background:var(--amber-s);border:1.5px solid var(--amber)!important}
+.strip{background:var(--amber-s);border-radius:8px}
+.quiz button.o{border-color:var(--teal-l)}.quiz button.o.y{background:var(--teal);color:#fff;border-color:var(--teal)}.quiz button.o.n{background:var(--amber-s);border-color:var(--amber)}
+.qi.card{background:#fff;border:1px solid var(--teal-l)}
+/* 표지 */
+.flow .st span.num{display:inline-grid;color:#fff;font-size:16px;margin:0 auto}
+.cover{background:#fff}
+.cover .ttl{left:64px;top:70px;right:560px}
+.cover .kick{color:var(--teal);font-size:16px}
+.cover h1{font-family:var(--serif);font-size:48px;line-height:1.28;letter-spacing:-1px;margin:16px 0 18px}
+.cover .ov{font-size:18px;font-style:italic;color:var(--muted);line-height:1.65}
+.cover .subj{border:0;background:var(--teal);color:#fff;border-radius:8px;font-size:18px;padding:8px 18px}
+.cv-cards{position:absolute;left:64px;right:64px;bottom:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cv-cards div{background:var(--teal-s);border-radius:8px;padding:12px 16px;font-size:15px;color:#3f4a4a;line-height:1.5}
+.cv-cards div b{display:block;font-family:var(--serif);font-size:20px;color:var(--teal-d);margin-bottom:2px}
+.cv-cards div.hl{background:var(--amber-s)}.cv-cards div.hl b{color:var(--amber-d)}
+.cv-art{position:absolute;right:56px;top:40px;width:470px;height:390px}
+.cover svg.line{display:none}
+/* 챕터 표지 (PART) */
+.chcov{color:var(--ink);background:#fff}
+.chcov .partk{font-size:17px;font-weight:800;letter-spacing:3px;color:var(--teal)}
+.chcov h1{max-width:700px;font-family:var(--serif);font-size:42px;line-height:1.3;margin:14px 0 16px;color:var(--ink)}
+.chcov .goal{background:none;border:0;padding:0;font-size:17px;font-style:italic;color:var(--muted);max-width:560px}
+.chcov .circle{position:absolute;right:70px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--teal-s)}
+.chcov .bignum{position:absolute;right:150px;top:70px;font-family:var(--serif);font-size:200px;font-weight:800;color:var(--teal);opacity:.9;line-height:1}
+.aglist{display:flex;flex-direction:column;gap:9px;margin-top:22px;max-width:640px}
+.aglist div{display:flex;align-items:center;gap:12px;background:var(--teal-s);border-radius:7px;padding:9px 16px;font-size:16.5px}
+.aglist div span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.aglist div i{font-style:normal;color:var(--teal-d);font-weight:700;width:70px;flex:none}
+.aglist div.last{background:var(--teal);color:#fff}.aglist div.last span{background:#f6c27a;color:var(--teal-d)}.aglist div.last i{color:#fff}
+.chcov .motto{margin-top:16px;color:var(--amber);font-weight:700;font-size:15px}
+.chcov .foot{color:#9aa6a6}
+/* 대시보드: 밝은 패널 */
+.dash{background:#f3f9f9;border:1px solid var(--teal-l);color:var(--ink);border-radius:10px}
+.kpi{background:#fff;border:1px solid var(--teal-l)}.kpi b{color:var(--ink)}.kpi span{color:var(--muted)}
+.kpi.warn b{color:var(--amber)}.kpi.alarm b{color:var(--eye)}
+
 @media print{html,body{overflow:visible;background:#fff}#ui,#bar{display:none}#stage{position:static;transform:none!important;width:auto;height:auto}
  .sl{display:block!important;position:relative;width:1280px;height:720px;page-break-after:always;box-shadow:none;border-radius:0}@page{size:1280px 720px;margin:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -215,7 +323,13 @@ go(fromHash(),false);
 })();
 '''
 
+JSMAP = {'#dfe8f1': '#262b2b', '#9fb3c6': '#6b7676', '#27425a': '#cfe4e4', '#4b6378': '#9db8b8', '#172838': '#ffffff', '#1f3a52': '#e2eeee', '#7fc8ff': '#1f7a80',
+ '#5b86c9': '#1f7a80', '#ff6b6b': '#c2452d', '#ffb347': '#d9822b', '#c8d6e5': '#b9caca', '#8aa0b4': '#9db8b8', '#4b5d6e': '#6b7676', '#c77dff': '#1f7a80', '#ff9f43': '#d9822b',
+ '#54a0ff': '#5fa3a7', '#1dd1a1': '#8cc5c8', '#3ecf6e': '#3aa17a', '#e07b39': '#d9822b', '#c9302c': '#c2452d', '#13733a': '#1f7a80', '#7a3fd6': '#165c61', '#c9d6e3': '#cfe4e4',
+ '#0b7a86': '#1f7a80', '#9b3fb5': '#1f7a80', '#a35c00': '#d9822b', '#1e55c8': '#1f7a80', '#d5dbe2': '#cfe4e4', '#eef4fb': '#e7f2f2'}
+
 def page(slides, dash_js):
+    for a, b in JSMAP.items(): dash_js = dash_js.replace(a, b)
     body = render(slides)
     for w in BANNED:
         if w in body:
@@ -223,7 +337,7 @@ def page(slides, dash_js):
     if '준비 중' in body: raise SystemExit('금지 표기: 준비 중')
     jumps = ''.join('<option value="%s">%s</option>' % (s['id'], s['jump']) for s in slides if s.get('jump'))
     return ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>%s</title><meta name="description" content="%s"><style>%s</style></head><body>'
+            '<title>%s</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;800&display=swap" rel="stylesheet"><meta name="description" content="%s"><style>%s</style></head><body>'
             '<div id="bar"></div><div id="stage">%s</div>'
             '<div id="ui"><select id="jump" aria-label="바로 가기"><option>바로 가기</option>%s</select><button id="prev" aria-label="이전">◀</button><span id="pg"></span><button id="next" aria-label="다음">▶</button></div>'
             '<script>var SP=%s;</script><script>%s</script><script>%s</script></body></html>') % (

@@ -19,11 +19,12 @@ AGENDA = {
 
 
 def chcover(add, ch, tc, num, title, goal, talkhtml, jump):
-    ag = ''.join('<tr><th>%s</th><td>%s</td></tr>' % r for r in AGENDA[num])
-    add(ch, '', ('<div style="position:absolute;inset:0;background:linear-gradient(135deg,%s 0%%,%s 100%%)"></div>'
-                 '<div style="position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;height:100%%">'
-                 '<div><div class="cn">%s</div><h1>%s</h1><div class="goal">%s</div></div>'
-                 '<div class="agenda"><h3>챕터 구성</h3><table>%s</table></div></div>') % (tc, shade(tc), num, title, goal, ag),
+    items = AGENDA[num]
+    ag = ''.join('<div class="%s"><span>%d</span><i>%s</i>%s</div>' % ('last' if k == len(items) - 1 else '', k + 1, a_, b_) for k, (a_, b_) in enumerate(items))
+    motto = {'12': '보고서의 첫 줄은 기준선에서 나온다.', '13': '모르는 것을 모른다고 쓰는 것이 좋은 품질 문서다.', '14': '안전 문장은 줄이지 않는다.'}[num]
+    add(ch, '', ('<div class="circle"></div><div class="bignum">%s</div>'
+                 '<div style="position:relative;margin-top:30px"><div class="partk">CHAPTER %s</div><h1>%s</h1><div class="goal">%s</div>'
+                 '<div class="aglist">%s</div><div class="motto">%s</div></div>') % (num, num, title, goal, ag, motto),
         cls='chcov', id='ch' + num, jump=jump)
 
 
@@ -567,7 +568,7 @@ def ch14(S, add, h, TC):
     a('안전 문장 검수 — 요약 과정에서 사라지는 경고', '<div class="cols">%s<div>%s</div></div>' % (
         outbox('규칙 없이 “짧게 요약해 줘”만 했을 때',
                '<p>1. 버너를 끄고 노즐을 뺀다.</p><p>2. 브러시로 청소하고 핀으로 뚫는다.</p><p>3. 다시 끼우고 점화한다.</p><p>4. 불꽃과 온도를 확인한다.</p>'
-               '<p class="ng" style="margin-top:10px">빠진 것: 30분 냉각 · 가스 밸브 잠금 · 내열 장갑 · 보안경 · 비눗물 누설 확인</p>'),
+               ''),
         dlg([('asst', 'smile', '네 줄로 줄이니 깔끔해요. 이대로 벽에 붙여도 될까요?'), ('doc', 'verdict', '냉각 · 가스 밸브 · 보호구 경고가 모두 빠졌습니다. 요약을 요청하면 AI는 안전 문장부터 줄입니다. “⚠는 줄이지 말 것” 규칙과 숙련자 · 안전 담당 서명이 필요합니다.')])))
 
     # 47 정리
@@ -798,7 +799,7 @@ def put(S, n, html_, where='L'):
         new = '<div>' + kid + html_ + '</div>'
     S[n - 1]['body'] = b[:a] + new + b[e:]
 
-MOVE_L = {9, 14, 46}
+MOVE_L = {8, 9, 14, 46}
 MORE = {
  18: ('L', _tbl('실습 중 자주 발견되는 오류', ['오류', '예'], [('분모 오류', '불량률을 목표 120으로 나눔'), ('휴식 시간 처리', '점심을 0본으로 넣어 평균 왜곡'), ('미점검 처리', '안 본 설비를 “정상”으로 기록'), ('단위 누락', '168 (°C인지 불명확)')], '#c9302c')),
  19: ('L', _kv('챕터 12 핵심 수치', [('생산 실적', '105 / 120본 (87.5%)'), ('불량률', '6.7% (기준 2%)'), ('오븐 최저', '168°C (정상 173.6~179.4)'), ('미점검', '포장기 · 크레인 2대')], '#0b7a86')),
