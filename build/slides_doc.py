@@ -28,6 +28,16 @@ def talk(lines, cls=''):
             face(who, mood), COLOR.get(who, '#555'), NAMES[who], text))
     return '<div class="talk %s">%s</div>' % (cls, ''.join(out))
 
+def pts(items, title='핵심 포인트'):
+    return '<div class="pts"><div class="pth">%s</div><ol>%s</ol></div>' % (title, ''.join('<li>%s</li>' % i for i in items))
+
+def dlg(lines):
+    out = []
+    for who, mood, text in lines:
+        out.append('<div class="say">%s<div class="bub"><span class="who" style="background:%s">%s</span><p>%s</p></div></div>' % (
+            face(who, mood, 60), COLOR.get(who, '#555'), NAMES[who], text))
+    return '<div class="dlg"><div class="pth">개념 이해 · 연구실 대화</div>%s</div>' % ''.join(out)
+
 def copybox(title, text, kind='prompt'):
     return ('<div class="cbox %s"><div class="cbh"><b>%s</b><button type="button" class="cp">복사</button></div><pre>%s</pre></div>'
             % (kind, E(title), E(text.strip('\n'))))
@@ -130,6 +140,44 @@ ul.chk li::before{content:"✓";position:absolute;left:4px;top:4px;width:22px;he
 #ui{position:fixed;right:14px;top:10px;opacity:.55;display:flex;gap:6px;align-items:center;z-index:9;font-size:13px}
 #ui:hover{opacity:1}#ui button,#ui select{font:inherit;font-size:13px;border:1px solid var(--rule);background:rgba(255,255,255,.95);border-radius:8px;padding:4px 10px;cursor:pointer}
 #bar{position:fixed;left:0;top:0;height:4px;background:var(--gfp);z-index:9;transition:width .2s}
+
+/* v2: 밀도 · 정돈 */
+.sl.on{display:flex;flex-direction:column}
+.sl{padding:60px 56px 46px}
+.sl h2{font-size:31px;padding-bottom:10px;border-bottom:2px solid var(--panel2);margin-bottom:16px}
+.sl h2 small{font-size:16px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;font-size:20px}
+.body>.cols,.body>.grow{flex:1;min-height:0}
+.cols{align-items:stretch}
+.cols>div{display:flex;flex-direction:column;gap:12px;min-height:0}
+.cols>.card,.cols>.cbox,.cols>.obox,.card.fill{min-height:0}
+.cols>div>.card:last-child{flex:1}
+.xt h3{font-size:18px;margin-bottom:6px}table.xtab{border-collapse:collapse;width:100%}table.xtab th,table.xtab td{border-bottom:1px solid var(--rule);padding:4px 7px;text-align:left;font-size:15.5px;line-height:1.45;vertical-align:top}table.xtab th{background:var(--panel2);font-size:14px}
+.card h3{font-size:20px;margin-bottom:8px}.card{padding:14px 18px}.card p{font-size:18px}
+.cbox,.obox{display:flex;flex-direction:column;min-height:0}
+.cbox pre{flex:1;max-height:none;font-size:15.5px;line-height:1.5}
+.ob{flex:1;font-size:17px;overflow:auto}.ob table{font-size:16px}.ob th,.ob td{padding:6px 9px}
+.pts{background:#f3f6fb;border:1px solid #c9d6e8;border-left:6px solid var(--info);border-radius:12px;padding:14px 18px}
+.pth{font-size:14px;font-weight:700;color:var(--info);letter-spacing:.3px;margin-bottom:6px;text-transform:uppercase}
+.pts ol{margin:0;padding-left:22px}.pts li{font-size:19px;line-height:1.55;margin:7px 0}
+.dlg{background:#faf8fd;border:1px solid #ddd2ee;border-left:6px solid #7a3fd6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.dlg .pth{color:#7a3fd6}
+.dlg .say .bub{background:#fff}.dlg .say .bub p{font-size:18px}
+table.kv{border-collapse:collapse;width:100%}table.kv th,table.kv td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top;font-size:17px;line-height:1.5}
+table.kv th{width:30%;color:var(--muted);font-weight:700;white-space:nowrap}
+ol.big-ol{margin:0;padding-left:26px}ol.big-ol li{font-size:20px;line-height:1.6;margin:10px 0}
+.strip{margin-top:14px;background:var(--panel2);border-radius:10px;padding:10px 16px;font-size:17px}
+.crewline{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:10px}
+.tbl{font-size:16px}.tbl th,.tbl td{padding:8px 10px}
+.flow .st{padding:16px 12px}.flow .st b{font-size:20px;margin-top:8px}.flow .st span{font-size:16px}
+.chcov{padding:56px}
+.chcov .goal{font-size:20px}
+.agenda{background:rgba(255,255,255,.96);color:var(--text);border-radius:16px;padding:20px 24px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.agenda h3{margin:0 0 8px;font-size:20px}.agenda table{border-collapse:collapse;width:100%}
+.agenda th,.agenda td{border-bottom:1px solid var(--rule);padding:9px 6px;text-align:left;font-size:17px}.agenda th{width:96px;color:var(--muted);white-space:nowrap}
+.dash{flex:none}
+.quiz .qi{margin-bottom:12px}
+
 @media print{html,body{overflow:visible;background:#fff}#ui,#bar{display:none}#stage{position:static;transform:none!important;width:auto;height:auto}
  .sl{display:block!important;position:relative;width:1280px;height:720px;page-break-after:always;box-shadow:none;border-radius:0}@page{size:1280px 720px;margin:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -182,7 +230,7 @@ def page(slides, dash_js):
         E(C.TITLE), E(C.DESC), CSS, body, jumps, json.dumps(SPRITES), dash_js, JS)
 
 def main():
-    slides = C.slides(dict(face=face, talk=talk, copybox=copybox, outbox=outbox))
+    slides = C.slides(dict(face=face, talk=talk, copybox=copybox, outbox=outbox, pts=pts, dlg=dlg))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, 'w', encoding='utf-8').write(page(slides, C.DASH_JS))
     print('slides:', len(slides), '→', os.path.relpath(OUT, ROOT), '%.0f KB' % (os.path.getsize(OUT) / 1024))

@@ -8,73 +8,76 @@ TAG = {'all': '문서 자동화 실습', '12': '챕터 12 · 생산일보·점�
 
 
 def slides(h):
-    face, talk, copybox, outbox = h['face'], h['talk'], h['copybox'], h['outbox']
+    face, talk, copybox, outbox, pts = h['face'], h['talk'], h['copybox'], h['outbox'], h['pts']
     S = []
 
     def add(ch, title, body, **kw):
         d = dict(tag=TAG[ch], tc=TC[ch], title=title, body=body); d.update(kw); S.append(d)
 
     # ── 1 표지 ───────────────────────────────
-    crew = ''.join(face(w, m, 64) for w, m in (('doc', 'front'), ('asst', 'smile'), ('fly', 'clip'), ('robo', 'coin'), ('sia', 'smile'), ('moa', 'cheer')))
     S.append(dict(id='cover', bare=True, cls='cover', dash='line', jump='표지', title='', body=(
-        '<div class="crew">%s</div>'
-        '<div class="ttl"><div class="kick">문서 자동화 실습 · 챕터 12 · 13 · 14</div>'
-        '<h1>생산일보에서 SOP까지<br>생성형 AI로 현장 문서 만들기</h1>'
-        '<div class="ov">교대 메모와 검사 기록을 생성형 AI에 넣어 생산일보 · 점검일지, 품질보고서 · 시정조치, 작업지시서 · SOP 초안을 만들고, '
-        '사람이 숫자와 안전 문장을 검수해 완성합니다.</div>'
+        '<div class="ttl"><div class="kick">SECTION 4 · 자동화 · 챕터 12 · 13 · 14</div>'
+        '<h1>생성형 AI를 활용한<br>제조 현장 문서 자동화 실습</h1>'
+        '<div class="ov">생산일보 · 점검일지, 품질보고서 · 시정조치, 작업지시서 · SOP를 생성형 AI로 작성하고, '
+        '기준 대조와 사람 검수로 현장에서 쓸 수 있는 문서로 완성하는 방법을 실습합니다.</div>'
         '<div class="subj">과목명 : 스마트 제조</div></div>'
-        '<svg class="line" id="cvline" viewBox="0 0 1280 210" preserveAspectRatio="none" aria-hidden="true"></svg>') % crew))
+        '<svg class="line" id="cvline" viewBox="0 0 1280 210" preserveAspectRatio="none" aria-hidden="true"></svg>')))
 
-    # ── 2 오늘의 개요 ─────────────────────────
-    def chcard(n, col, ttl, make, how):
-        return ('<div class="card" style="border-top:6px solid %s"><h3><span class="num" style="background:%s">%s</span>%s</h3>'
-                '<p><b>손에 쥐는 결과물</b><br>%s</p><p class="mut">%s</p></div>') % (col, col, n, ttl, make, how)
-    add('all', '오늘의 개요<small>세 챕터, 여섯 가지 현장 문서를 생성형 AI로 직접 만듭니다</small>', (
-        '<div class="cols c3">%s%s%s</div>'
-        '<p style="margin-top:22px">%s</p>') % (
-        chcard('12', TC['12'], '생산일보 · 점검일지', '① 생산일보 1장<br>② 설비 점검일지 1장', '교대 메모 · 시간대별 실적 → 기준선과 비교한 일일 보고'),
-        chcard('13', TC['13'], '품질보고서 · 시정조치', '③ 품질 주간보고 1장<br>④ 시정조치 보고서(8D 초안) 1장', '검사 기록 · 고객 클레임 → 파레토 요약과 근본 원인 정리'),
-        chcard('14', TC['14'], '작업지시서 · SOP', '⑤ 작업지시서 1장<br>⑥ SOP 1부 + 현장 게시용 한 장', '생산계획 · 숙련자 구술 → 누가 · 무엇을 · 어떻게'),
-        '<span class="pill">실습 도구</span> ChatGPT · Claude · Gemini 등 쓰고 있는 생성형 AI 대화창 하나면 됩니다. 슬라이드의 <b>[복사]</b> 버튼으로 자료와 프롬프트를 그대로 붙여 넣으세요.'),
-        id='overview', jump='오늘의 개요')
+    # ── 2 개요 ─────────────────────────────────
+    def chcard(n, col, ttl, rows):
+        return ('<div class="card fill" style="border-top:6px solid %s"><h3><span class="num" style="background:%s">%s</span>%s</h3>'
+                '<table class="kv">%s</table></div>') % (col, col, n, ttl, ''.join('<tr><th>%s</th><td>%s</td></tr>' % r for r in rows))
+    add('all', '과정 개요<small>세 챕터에서 여섯 종의 현장 문서를 생성형 AI로 작성합니다</small>', (
+        '<div class="cols c3 grow">%s%s%s</div>'
+        '<div class="strip"><b>실습 환경</b> ChatGPT · Claude · Gemini 등 생성형 AI 대화창 1개 &nbsp;|&nbsp; <b>자료</b> 슬라이드의 [복사] 버튼 &nbsp;|&nbsp; <b>공통 데이터</b> 가상 공장 「한빛금속」 H빔 라인</div>') % (
+        chcard('12', TC['12'], '생산일보 · 점검일지', [('입력', '교대 메모, 시간대별 실적표, 설비 점검 메모'), ('산출', '① 생산일보 ② 설비 점검일지'), ('핵심 개념', '정상 기준선, 프롬프트 5요소, 환각 검수'), ('검수 포인트', '합계 · 비율 재계산, 미점검 표기')]),
+        chcard('13', TC['13'], '품질보고서 · 시정조치', [('입력', '주간 검사 기록, 고객 클레임, 현장 조사 메모'), ('산출', '③ 품질 주간보고 ④ 시정조치 보고서(8D)'), ('핵심 개념', '판정 기준, 파레토, 8D, 5 Why'), ('검수 포인트', '[확인] · [추정] 구분, 근본 원인 깊이')]),
+        chcard('14', TC['14'], '작업지시서 · SOP', [('입력', '생산계획표, 설비 상태, 숙련자 구술 녹취'), ('산출', '⑤ 작업지시서 ⑥ SOP + 현장 게시용 요약'), ('핵심 개념', '템플릿 고정, 생산 능력 계산, SOP 7요소'), ('검수 포인트', '능력 초과 경고, 안전 문장 보존')])),
+        id='overview', jump='과정 개요')
 
-    # ── 3 연구실 식구 ─────────────────────────
-    def mem(w, m, name, role):
-        return '<div class="card" style="display:flex;gap:14px;align-items:center">%s<div><h3>%s</h3><p>%s</p></div></div>' % (face(w, m, 84), name, role)
-    add('all', '오늘 함께할 연구실 식구<small>어려운 개념은 이 여섯 명이 대화로 풀어 줍니다</small>', '<div class="cols c3">%s</div>' % ''.join([
-        mem('doc', 'front', '박사', '개념을 설명하고, AI가 쓴 문서를 마지막에 판정합니다.'),
-        mem('asst', 'smile', '조수 하루', '처음 배우는 사람의 눈높이로 “그게 무슨 뜻이에요?”를 대신 묻습니다.'),
-        mem('robo', 'coin', '주판봇', '“AI가 알아서 하겠지!” 흔한 실수를 먼저 해 봅니다.'),
-        mem('fly', 'clip', '초파리 연구원', '현장의 눈으로 그럴듯한 AI 답을 의심하고 바로잡습니다.'),
-        mem('sia', 'smile', '인턴 시아', '실습을 차근차근 따라 하며 막히는 곳을 짚습니다.'),
-        mem('moa', 'cheer', '인턴 모아', '기록을 모으고 결과물을 양식에 옮겨 정리합니다.')]), id='crew')
+    # ── 3 학습 목표 ────────────────────────────
+    add('all', '학습 목표와 진행 방식', (
+        '<div class="cols w64 grow"><div class="card fill"><h3>학습 목표</h3><ol class="big-ol">'
+        '<li>현장 자료와 판정 기준을 함께 제공하는 <b>문서 자동화 프롬프트</b>를 작성할 수 있다.</li>'
+        '<li>생성형 AI 초안에서 <b>계산 오류 · 근거 없는 내용 · 누락 항목</b>을 찾아낼 수 있다.</li>'
+        '<li>품질 문서에서 <b>확인된 사실과 추정</b>을 구분하고 근본 원인을 절차 수준까지 분석할 수 있다.</li>'
+        '<li>숙련자 지식을 <b>안전 문장을 보존한 SOP</b>로 표준화할 수 있다.</li></ol></div>'
+        '<div class="card fill"><h3>챕터 진행 구성</h3><table class="kv">'
+        '<tr><th>현황</th><td>움직이는 라인 대시보드로 오늘의 데이터 확인</td></tr>'
+        '<tr><th>개념</th><td>문서 작성에 필요한 기준 · 양식 · 분석 기법</td></tr>'
+        '<tr><th>실습</th><td>자료 → 프롬프트 → 예시 출력 비교 (2~3회)</td></tr>'
+        '<tr><th>검수</th><td>체크리스트로 AI 초안 검증</td></tr>'
+        '<tr><th>정리</th><td>요약 · 현장 적용 과제 · 확인 문제</td></tr></table>'
+        '<div class="crewline">%s%s<span>어려운 개념은 연구실의 <b>박사</b>와 <b>조수 하루</b>가 짧은 대화로 설명합니다.</span></div></div></div>') % (
+        face('doc', 'front', 56), face('asst', 'smile', 56)), id='goals')
 
     # ── 4 실습 공통 흐름 ───────────────────────
-    add('all', '모든 실습은 같은 다섯 단계로 진행합니다', (
-        '<div class="flow">'
-        '<div class="st"><div class="ic">📋</div><b>1 자료</b><span>메모 · 실적표 · 검사 기록을 그대로 복사</span></div>'
-        '<div class="st"><div class="ic">🧭</div><b>2 프롬프트</b><span>역할 · 기준 · 양식 · 금지를 함께 준다</span></div>'
-        '<div class="st"><div class="ic">🤖</div><b>3 AI 초안</b><span>생성형 AI가 문서 초안을 쓴다</span></div>'
-        '<div class="st" style="border-color:#c9302c"><div class="ic">🔍</div><b>4 사람 검수</b><span>숫자 대조 · 추측 표시 · 안전 문장</span></div>'
-        '<div class="st"><div class="ic">📄</div><b>5 양식 완성</b><span>회사 양식에 옮겨 결재</span></div></div>'
-        '<div style="margin-top:26px">%s</div>') % talk([
-            ('robo', 'happy', '3번에서 끝나는 거 아냐? AI가 썼으면 바로 결재 올리자!'),
-            ('fly', 'arms', 'AI는 그럴듯하게 쓰는 데는 선수지만, 우리 공장 숫자가 맞는지는 몰라. 4번 검수가 오늘 실습의 절반이야.')]),
+    def st(n, t, d, red=False):
+        return '<div class="st"%s><span class="num" style="background:%s;margin:0 auto">%d</span><b>%s</b><span>%s</span></div>' % (' style="border-color:#c9302c"' if red else '', '#c9302c' if red else '#1e55c8', n, t, d)
+    add('all', '실습 공통 절차 — 5단계', (
+        '<div class="flow">%s%s%s%s%s</div>'
+        '<div class="cols grow" style="margin-top:18px"><div class="card fill"><h3>단계별 책임</h3><table class="kv">'
+        '<tr><th>1 · 2</th><td>사람 — 원자료를 가공하지 않고 제공, 기준은 숫자로</td></tr>'
+        '<tr><th>3</th><td>AI — 계산 · 구조화 · 문장 작성</td></tr>'
+        '<tr><th>4 · 5</th><td>사람 — 숫자 대조, 근거 확인, 안전 문장 확인, 결재</td></tr></table></div>'
+        '%s</div>') % (st(1, '자료 준비', '메모 · 실적표 · 검사 기록 원문 그대로'), st(2, '프롬프트', '역할 · 자료 · 기준 · 양식 · 금지'),
+                        st(3, 'AI 초안', '생성형 AI가 양식에 맞춰 작성'), st(4, '사람 검수', '숫자 대조 · [추정] 확인 · 안전 문장', True), st(5, '양식 완성', '회사 양식 반영 · 결재'),
+                        pts(['AI는 문장은 만들지만 공장 데이터의 정합성은 보장하지 않는다', '4단계 검수가 실습의 핵심이며, 결재 책임은 작성자에게 있다', '같은 프롬프트를 표준으로 관리하면 매일 [자료]만 교체하면 된다'])),
         id='flow')
 
     # ── 5 가상 공장 ────────────────────────────
-    add('all', '오늘의 가상 공장 — 한빛금속 H빔 라인<small>세 챕터 모두 이 라인의 자료로 실습합니다 (모든 숫자는 실습용 예시)</small>', (
-        '<div class="dash"><svg id="fline" viewBox="0 0 1120 200" aria-label="H빔 라인 다섯 공정이 이어진 움직이는 그림"></svg>'
-        '<div class="kpis"><div class="kpi"><b id="f-n">0</b><span>오늘 생산(본)</span></div><div class="kpi"><b>240</b><span>하루 목표(본) · 2교대</span></div>'
+    add('all', '실습 대상 — 가상 공장 「한빛금속」 H빔 라인<small>세 챕터 모두 이 라인의 자료를 사용합니다 (모든 수치는 실습용 예시)</small>', (
+        '<div class="dash"><svg id="fline" viewBox="0 0 1120 170" aria-label="H빔 라인 다섯 공정이 이어진 움직이는 그림"></svg>'
+        '<div class="kpis"><div class="kpi"><b id="f-n">0</b><span>오늘 생산(본)</span></div><div class="kpi"><b>240</b><span>일 생산 능력(본) · 2교대</span></div>'
         '<div class="kpi"><b id="f-t">176.5</b><span>건조 오븐(°C) · 정상 173.6~179.4</span></div><div class="kpi"><b id="f-q">0</b><span>검사 NG(본)</span></div></div></div>'
-        '<div class="cols c3" style="margin-top:16px;font-size:17px">'
-        '<div><b style="color:%s">챕터 12</b> 시간대별 실적 · 교대 메모 · 설비 점검표</div>'
-        '<div><b style="color:%s">챕터 13</b> 일주일 검사 기록 · 고객 클레임 메일</div>'
-        '<div><b style="color:%s">챕터 14</b> 내일 생산계획 · 숙련자 구술 녹취</div></div>') % (TC['12'], TC['13'], TC['14']),
+        '<div class="tbl" style="margin-top:12px"><table><tr><th>공정</th><th>절단</th><th>용접</th><th>도장 · 건조</th><th>검사</th><th>포장</th></tr>'
+        '<tr><th>핵심 관리 항목</th><td>절삭유 · 톱날</td><td>와이어 · 송급 롤러</td><td>오븐 온도 · 도막 두께 80µm</td><td>불량률 목표 3%</td><td>로트 번호</td></tr>'
+        '<tr><th>관련 문서</th><td colspan="2">생산일보 · 점검일지 (ch12)</td><td>SOP-07 노즐 청소 (ch14)</td><td>품질보고서 · 8D (ch13)</td><td>작업지시서 (ch14)</td></tr></table></div>'),
         id='factory', dash='line')
 
     import slides_doc_ch as CH
     CH.ch12(S, add, h, TC); CH.ch13(S, add, h, TC); CH.ch14(S, add, h, TC); CH.closing(S, add, h, TC)
+    CH.enrich(S); CH.enrich2(S)
     return S
 
 
