@@ -170,6 +170,8 @@ ul.chk li::before{content:"✓";position:absolute;left:4px;top:4px;width:22px;he
 .quiz .why{font-size:16px;color:var(--muted);min-height:24px}
 /* 조작부 */
 #ui{position:fixed;right:14px;top:10px;opacity:.55;display:flex;gap:6px;align-items:center;z-index:9;font-size:13px}
+/* kg-fix: 지식 색인은 슬라이드 위를 덮지 않고 별도 화면으로 연다 */.kgx-sec{display:none}body.kg-open{overflow:auto;background:#fff}body.kg-open #stage,body.kg-open #bar{display:none}body.kg-open .kgx-sec{display:block}body.kg-open #ui{opacity:1;background:#fff;padding:4px 6px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}body.kg-open #jump,body.kg-open #prev,body.kg-open #next,body.kg-open #pg{display:none}#ui .i18n-pick{margin:0 2px}
+
 #ui:hover{opacity:1}#ui button,#ui select{font:inherit;font-size:13px;border:1px solid var(--rule);background:rgba(255,255,255,.95);border-radius:8px;padding:4px 10px;cursor:pointer}
 #bar{position:fixed;left:0;top:0;height:4px;background:var(--gfp);z-index:9;transition:width .2s}
 
@@ -303,8 +305,8 @@ function go(i,push){i=Math.max(0,Math.min(S.length-1,i));if(S[cur])S[cur].classL
  bar.style.width=((i+1)/S.length*100)+'%';pg.textContent=(i+1)+' / '+S.length;
  var d=s.dataset.dash;if(d&&window.DASH&&DASH[d]){running=DASH[d](s);}
  if(push!==false)history.replaceState(null,'','#'+s.id);}
-function fromHash(){var h=location.hash.slice(1);if(!h)return 0;if(/^\d+$/.test(h))return +h-1;var el=document.getElementById(h);return el?S.indexOf(el.closest('.sl')):0;}
-addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('select'))return;
+function fromHash(){var h=location.hash.slice(1);if(!h)return cur;if(/^\d+$/.test(h))return +h-1;var el=document.getElementById(h);var sl=el&&el.closest('.sl');return sl?S.indexOf(sl):cur;}var kb=document.getElementById('kgbtn');function kg(open){document.body.classList.toggle('kg-open',open);kb.textContent=open?kb.dataset.b:kb.dataset.a;if(open){if(running&&running.stop)running.stop();running=null;scrollTo(0,0);dispatchEvent(new Event('resize'));}else{scrollTo(0,0);go(cur,false);}}kb.onclick=function(){kg(!document.body.classList.contains('kg-open'));};function inKg(){var h=location.hash.slice(1),el=h&&document.getElementById(h);return !!(el&&el.closest('.kgx-sec'));}
+addEventListener('keydown',function(e){if(document.body.classList.contains('kg-open'))return;if(e.target.closest&&e.target.closest('select,input,textarea,.kgx-sec'))return;
  if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();go(cur+1);}
  else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();go(cur-1);}
  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);});
@@ -318,8 +320,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!
  function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(_){}ta.remove();}});
 document.addEventListener('click',function(e){var b=e.target.closest('.quiz button.o');if(!b)return;var q=b.closest('.qi');
  [].forEach.call(q.querySelectorAll('button.o'),function(x){x.classList.remove('y','n');});b.classList.add(b.dataset.a==='1'?'y':'n');q.querySelector('.why').textContent=(b.dataset.a==='1'?'맞아요. ':'다시 보세요. ')+q.dataset.why;});
-addEventListener('hashchange',function(){go(fromHash(),false);});
-go(fromHash(),false);
+addEventListener('hashchange',function(){if(inKg()){kg(true);return;}if(document.body.classList.contains('kg-open'))kg(false);go(fromHash(),false);});
+go(fromHash(),false);function kgInit(){if(inKg())kg(true);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kgInit);else kgInit();
 })();
 '''
 
@@ -339,7 +341,7 @@ def page(slides, dash_js):
     return ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@600;700;800&display=swap" rel="stylesheet"><meta name="description" content="%s"><style>%s</style></head><body>'
             '<div id="bar"></div><div id="stage">%s</div>'
-            '<div id="ui"><select id="jump" aria-label="바로 가기"><option>바로 가기</option>%s</select><button id="prev" aria-label="이전">◀</button><span id="pg"></span><button id="next" aria-label="다음">▶</button></div>'
+            '<div id="ui"><span id="langSw"></span><select id="jump" aria-label="바로 가기"><option>바로 가기</option>%s</select><button id="prev" aria-label="이전">◀</button><span id="pg"></span><button id="next" aria-label="다음">▶</button><button id="kgbtn" type="button" data-a="색인" data-b="슬라이드">색인</button></div>'
             '<script>var SP=%s;</script><script>%s</script><script>%s</script></body></html>') % (
         E(C.TITLE), E(C.DESC), CSS, body, jumps, json.dumps(SPRITES), dash_js, JS)
 
